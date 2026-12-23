@@ -81,7 +81,7 @@
             if (kingdom && validKingdoms.includes(kingdom)) {
                 document.documentElement.dataset.view = 'kingdom';
                 document.documentElement.dataset.kingdom = kingdom;
-            } else if (lesson === 'pertemuan1' || lesson === 'pertemuan2') {
+            } else if (lesson === 'pertemuan1' || lesson === 'pertemuan2' || lesson === 'pertemuan3') {
                 document.documentElement.dataset.view = lesson;
             } else {
                 document.documentElement.dataset.view = 'home';
@@ -116,12 +116,14 @@
 
         html[data-view="pertemuan1"] main > .home-section,
         html[data-view="pertemuan2"] main > .home-section,
+        html[data-view="pertemuan3"] main > .home-section,
         html[data-view="kingdom"] main > .home-section {
             display: none;
         }
 
         html[data-view="pertemuan1"] #hub-pertemuan1,
-        html[data-view="pertemuan2"] #hub-pertemuan2 {
+        html[data-view="pertemuan2"] #hub-pertemuan2,
+        html[data-view="pertemuan3"] #hub-pertemuan3 {
             display: block;
             animation: pageFadeIn 420ms var(--ease-out-expo) both;
         }
@@ -463,7 +465,7 @@
         <div id="mobile-menu" class="hidden md:hidden border-t border-ink-200 bg-white px-4 py-4 space-y-2">
             <a href="index.html#hero" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Beranda</a>
             <a href="index.html#galeri-kerajaan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">8 Kerajaan Nusantara</a>
-            <a href="index.html#menu-pertemuan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Materi Pertemuan 1 &amp; 2</a>
+            <a href="index.html#menu-pertemuan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Materi Pertemuan 1, 2 &amp; 3</a>
             <a href="index.html#buku-digital" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Buku Digital &amp; Fitur</a>
             <a href="index.html#portofolio" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">LKPD &amp; Portofolio</a>
             <a href="index.html#tim-pengembang" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Tim Pengembang</a>
@@ -647,10 +649,10 @@
                 <div class="mt-10 sm:mt-14 reveal reveal-delay-1">
                     <div id="fan-deck" class="fan-deck" aria-label="Dek kartu interaktif koleksi bahan ajar">
                         <div class="fan-card" data-pos="left" data-deck-card="0" role="button" tabindex="0" aria-label="Fokuskan kartu Pertemuan 1">
-                            <img src="./pertemuan1-cover.jpg" alt="Cover Pertemuan 1: Samudra Pasai, Malaka, Aceh Darussalam, dan Demak" class="w-full h-full object-cover">
+                            <img src="./pertemuan1-cover.jpg" alt="Cover Pertemuan 1: Samudra Pasai, Malaka, dan Aceh Darussalam" class="w-full h-full object-cover">
                             <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white">
                                 <span class="text-[10px] uppercase tracking-widest text-white/75">Pertemuan 01</span>
-                                <p class="font-display font-semibold text-sm leading-tight">Pasai, Malaka, Aceh &amp; Demak</p>
+                                <p class="font-display font-semibold text-sm leading-tight">Pasai, Malaka &amp; Aceh</p>
                             </div>
                         </div>
 
@@ -661,11 +663,11 @@
                             </a>
                         </div>
 
-                        <div class="fan-card" data-pos="right" data-deck-card="2" role="button" tabindex="0" aria-label="Fokuskan kartu Pertemuan 2">
-                            <img src="./pertemuan2-cover.jpg" alt="Cover Pertemuan 2: Mataram Islam, Banten, Gowa-Tallo, dan Ternate Tidore" class="w-full h-full object-cover">
+                        <div class="fan-card" data-pos="right" data-deck-card="2" role="button" tabindex="0" aria-label="Fokuskan kartu Pertemuan 2 dan 3">
+                            <img src="./pertemuan3-cover.jpg" alt="Cover Pertemuan 3: Gowa-Tallo dan Ternate Tidore" class="w-full h-full object-cover">
                             <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white">
-                                <span class="text-[10px] uppercase tracking-widest text-white/75">Pertemuan 02</span>
-                                <p class="font-display font-semibold text-sm leading-tight">Mataram, Banten, Gowa &amp; Maluku</p>
+                                <span class="text-[10px] uppercase tracking-widest text-white/75">Pertemuan 02 &amp; 03</span>
+                                <p class="font-display font-semibold text-sm leading-tight">Jawa, Gowa-Tallo &amp; Maluku</p>
                             </div>
                         </div>
                     </div>
@@ -717,23 +719,14 @@
                             <span class="block font-light text-ink-500 sm:pl-14 mt-1">PEMBELAJARAN</span>
                         </h2>
                     </div>
-
-                    <div class="flex items-center gap-2.5 self-start sm:self-end">
-                        <button type="button" id="tujuan-toggle-all" class="px-4 py-2 rounded-full border border-ink-200 text-xs font-semibold text-ink-700 hover:border-ink-900 hover:text-ink-900 transition">
-                            Lihat Semua (5)
-                        </button>
-                        <button type="button" id="tujuan-prev" aria-label="Tujuan sebelumnya" class="w-10 h-10 rounded-full border border-ink-200 bg-white text-ink-900 hover:bg-ink-100 flex items-center justify-center transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                        </button>
-                        <button type="button" id="tujuan-next" aria-label="Tujuan berikutnya" class="w-10 h-10 rounded-full bg-ink-900 text-white hover:bg-ink-700 flex items-center justify-center transition shadow-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </button>
-                    </div>
+                    <p class="text-xs sm:text-sm text-ink-500 max-w-sm">
+                        Seluruh Capaian dan 5 Tujuan Pembelajaran ditampilkan utuh sebagai panduan belajar interdisipliner Kelas X.
+                    </p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal reveal-delay-1">
                     <!-- Left Dark Card: Capaian Pembelajaran -->
-                    <article class="lg:col-span-6 rounded-[2rem] bg-ink-900 text-white p-8 sm:p-10 flex flex-col justify-between shadow-gallery">
+                    <article class="lg:col-span-5 rounded-[2rem] bg-ink-900 text-white p-8 sm:p-10 flex flex-col justify-between shadow-gallery">
                         <div>
                             <div class="flex items-center justify-between gap-4 mb-6">
                                 <span class="px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">Capaian Pembelajaran</span>
@@ -752,45 +745,49 @@
                         </div>
                     </article>
 
-                    <!-- Right White Bordered Card: Interactive Tujuan Pembelajaran Slider -->
-                    <article class="lg:col-span-6 rounded-[2rem] bg-white border border-ink-200 p-8 sm:p-10 flex flex-col justify-between shadow-sm">
-                        <div id="tujuan-carousel-view" class="flex flex-col justify-between h-full">
-                            <div>
-                                <div class="flex items-center justify-between gap-4 mb-6">
-                                    <span class="px-3.5 py-1 rounded-full bg-ink-100 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-700">Tujuan Pembelajaran</span>
-                                    <span id="tujuan-counter" class="text-xs font-mono font-semibold text-ink-400">01 / 05</span>
-                                </div>
-                                <div id="tujuan-slide-content" class="transition-opacity duration-300">
-                                    <div id="tujuan-num" class="font-display text-5xl sm:text-6xl font-extralight text-ink-200 leading-none mb-4">01</div>
-                                    <h3 id="tujuan-tag" class="font-display font-bold text-lg text-ink-900 mb-3">Konsep Dasar, Geografi &amp; Ekonomi</h3>
-                                    <p id="tujuan-text" class="text-sm sm:text-base text-ink-500 leading-[1.85]">
-                                        Menjelaskan konsep dasar kerajaan Islam di Nusantara beserta karakteristik dan keterkaitannya dengan geografi &amp; ekonomi.
-                                    </p>
-                                </div>
+                    <!-- Right White Bordered Card: All 5 Tujuan Pembelajaran Displayed Directly -->
+                    <article class="lg:col-span-7 rounded-[2rem] bg-white border border-ink-200 p-7 sm:p-10 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-6">
+                                <span class="px-3.5 py-1 rounded-full bg-ink-100 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-700">Tujuan Pembelajaran</span>
+                                <span class="text-xs font-mono font-semibold text-ink-400">5 Poin Utama</span>
                             </div>
-                            <div class="mt-8 pt-6 border-t border-ink-200 flex items-center justify-between gap-4">
-                                <div id="tujuan-dots" class="flex items-center gap-2">
-                                    <button type="button" data-tujuan-idx="0" aria-label="Tujuan 1" class="h-2 w-7 rounded-full bg-ink-900 transition-all"></button>
-                                    <button type="button" data-tujuan-idx="1" aria-label="Tujuan 2" class="h-2 w-2 rounded-full bg-ink-200 hover:bg-ink-400 transition-all"></button>
-                                    <button type="button" data-tujuan-idx="2" aria-label="Tujuan 3" class="h-2 w-2 rounded-full bg-ink-200 hover:bg-ink-400 transition-all"></button>
-                                    <button type="button" data-tujuan-idx="3" aria-label="Tujuan 4" class="h-2 w-2 rounded-full bg-ink-200 hover:bg-ink-400 transition-all"></button>
-                                    <button type="button" data-tujuan-idx="4" aria-label="Tujuan 5" class="h-2 w-2 rounded-full bg-ink-200 hover:bg-ink-400 transition-all"></button>
-                                </div>
-                                <span class="text-[11px] text-ink-400">Gunakan panah untuk menggeser</span>
-                            </div>
-                        </div>
-
-                        <div id="tujuan-all-view" class="hidden space-y-3.5">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="px-3.5 py-1 rounded-full bg-ink-100 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-700">Seluruh Tujuan Pembelajaran</span>
-                                <span class="text-xs font-mono text-ink-400">5 Poin</span>
-                            </div>
-                            <ol class="space-y-3 text-xs sm:text-sm text-ink-600 leading-relaxed">
-                                <li class="flex gap-3"><span class="font-display font-bold text-ink-900 shrink-0">01.</span><span>Menjelaskan konsep dasar kerajaan Islam di Nusantara beserta karakteristik dan keterkaitannya dengan geografi &amp; ekonomi.</span></li>
-                                <li class="flex gap-3"><span class="font-display font-bold text-ink-900 shrink-0">02.</span><span>Menganalisis peran tokoh-tokoh kerajaan dalam politik, ekonomi, agama serta kontribusinya terhadap masyarakat.</span></li>
-                                <li class="flex gap-3"><span class="font-display font-bold text-ink-900 shrink-0">03.</span><span>Menganalisis hubungan letak geografis, jalur perdagangan, dan sumber daya alam dengan perkembangan kerajaan Islam.</span></li>
-                                <li class="flex gap-3"><span class="font-display font-bold text-ink-900 shrink-0">04.</span><span>Menganalisis keterkaitan perkembangan kerajaan masa lalu dengan kondisi kini serta nilai sejarah untuk masa depan.</span></li>
-                                <li class="flex gap-3"><span class="font-display font-bold text-ink-900 shrink-0">05.</span><span>Mengevaluasi pola perkembangan, perubahan secara diakronis dan sinkronis dengan menghubungkan berbagai faktor berdasarkan bukti sejarah.</span></li>
+                            <ol class="space-y-4">
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-ink-100">
+                                    <span class="w-7 h-7 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-ink-900">Konsep Dasar, Geografi &amp; Ekonomi</h3>
+                                        <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-0.5">Menjelaskan konsep dasar kerajaan Islam di Nusantara beserta karakteristik dan keterkaitannya dengan geografi &amp; ekonomi.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-ink-100">
+                                    <span class="w-7 h-7 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-ink-900">Peran Tokoh &amp; Kontribusi Sosial</h3>
+                                        <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-0.5">Menganalisis peran tokoh-tokoh kerajaan dalam politik, ekonomi, agama serta kontribusinya terhadap masyarakat.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-ink-100">
+                                    <span class="w-7 h-7 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-ink-900">Letak Geografis &amp; Jalur Perdagangan</h3>
+                                        <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-0.5">Menganalisis hubungan letak geografis, jalur perdagangan, dan sumber daya alam dengan perkembangan kerajaan Islam.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-3.5 border-b border-ink-100">
+                                    <span class="w-7 h-7 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">04</span>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-ink-900">Dimensi Masa Lalu, Kini &amp; Masa Depan</h3>
+                                        <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-0.5">Menganalisis keterkaitan perkembangan kerajaan masa lalu dengan kondisi kini serta nilai sejarah untuk masa depan.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5">
+                                    <span class="w-7 h-7 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">05</span>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-ink-900">Evaluasi Diakronis &amp; Sinkronis</h3>
+                                        <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-0.5">Mengevaluasi pola perkembangan, perubahan secara diakronis dan sinkronis dengan menghubungkan berbagai faktor berdasarkan bukti sejarah.</p>
+                                    </div>
+                                </li>
                             </ol>
                         </div>
                     </article>
@@ -838,11 +835,11 @@
                 <!-- Phase 1 Badge -->
                 <div class="flex flex-col items-center my-2 reveal">
                     <span class="px-5 py-1.5 rounded-full bg-white border border-ink-900/20 text-[11px] font-bold uppercase tracking-[0.18em] text-ink-900 shadow-sm">
-                        Pertemuan 1 · Sumatra, Selat Malaka &amp; Pesisir Jawa (01 — 04)
+                        Pertemuan 1 · Sumatra &amp; Selat Malaka (01 — 03)
                     </span>
                 </div>
 
-                <!-- Vertical Dotted Spine Container: Pertemuan 1 (01 - 04) -->
+                <!-- Vertical Dotted Spine Container: Pertemuan 1 (01 - 03) -->
                 <div class="relative pt-6 pb-4">
                     <!-- Desktop Center Dotted Spine -->
                     <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 pk-spine" aria-hidden="true"></div>
@@ -971,10 +968,32 @@
                             </div>
                         </div>
 
+                    </div>
+                </div>
+
+                <!-- Checkpoint 1 & Phase 2 Divider -->
+                <div class="flex flex-col items-center my-2 reveal">
+                    <div class="w-1 h-6 pk-spine"></div>
+                    <a href="https://bit.ly/4lobCgK" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full bg-ink-100 border border-dashed border-ink-400 text-[11px] font-semibold text-ink-700 hover:bg-ink-900 hover:text-white hover:border-ink-900 transition text-center">
+                        ✦ Penutup Pertemuan 1 · LKPD 1, LKPD 2 &amp; Asesmen Formatif Gabungan ↗
+                    </a>
+                    <div class="w-1 h-6 pk-spine"></div>
+                    <span class="text-ink-400 text-xs leading-none -mt-1 mb-1">▾</span>
+                    <span class="px-5 py-1.5 rounded-full bg-white border border-ink-900/20 text-[11px] font-bold uppercase tracking-[0.18em] text-ink-900 shadow-sm">
+                        Pertemuan 2 · Pesisir, Pedalaman Jawa &amp; Selat Sunda (04 — 06)
+                    </span>
+                </div>
+
+                <!-- Vertical Dotted Spine Container: Pertemuan 2 (04 - 06) -->
+                <div class="relative pt-6 pb-4">
+                    <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 pk-spine" aria-hidden="true"></div>
+                    <div class="md:hidden absolute left-[1.15rem] top-0 bottom-0 w-1 pk-spine" aria-hidden="true"></div>
+
+                    <div class="space-y-7 md:space-y-8 relative z-10">
                         <!-- STEP 04: Kesultanan Demak (Left Focus, Right Kingdom) -->
                         <div class="grid grid-cols-[2.5rem_1fr] md:grid-cols-[1fr_auto_1fr] items-center gap-x-3 md:gap-x-0 reveal">
                             <div class="md:hidden flex flex-col items-center self-stretch justify-center">
-                                <div class="w-9 h-9 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center ring-4 ring-ink-50 shadow-md">04</div>
+                                <div class="w-9 h-9 rounded-full bg-white border-2 border-ink-900 text-ink-900 font-display font-bold text-xs flex items-center justify-center ring-4 ring-ink-50 shadow-sm">04</div>
                             </div>
                             <div class="hidden md:flex items-center">
                                 <div class="flex-1 rounded-2xl bg-white border border-ink-200 p-4 shadow-sm">
@@ -990,7 +1009,7 @@
                                 </div>
                             </div>
                             <div class="hidden md:flex flex-col items-center shrink-0 px-1">
-                                <div class="w-11 h-11 rounded-full bg-ink-900 text-white font-display font-bold text-sm flex items-center justify-center ring-[6px] ring-ink-50 shadow-md">04</div>
+                                <div class="w-11 h-11 rounded-full bg-white border-2 border-ink-900 text-ink-900 font-display font-bold text-sm flex items-center justify-center ring-[6px] ring-ink-50 shadow-sm">04</div>
                                 <span class="text-ink-400 text-[11px] leading-none mt-1">▾</span>
                             </div>
                             <div class="flex items-center">
@@ -998,38 +1017,17 @@
                                     <span class="flex-1 h-1 pk-arm"></span>
                                     <span class="w-2 h-2 rounded-full bg-ink-900 shrink-0 -mr-1"></span>
                                 </div>
-                                <a href="?kerajaan=demak" class="group flex-1 rounded-2xl bg-ink-900 text-white p-5 hover:-translate-y-0.5 hover:shadow-gallery transition-all duration-300">
-                                    <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-white/55">
+                                <a href="?kerajaan=demak" class="group flex-1 rounded-2xl bg-white border-2 border-ink-900 text-ink-900 p-5 hover:-translate-y-0.5 hover:bg-ink-900 hover:text-white hover:shadow-gallery transition-all duration-300">
+                                    <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] opacity-60">
                                         <span>Abad XV–XVI · Jawa Tengah</span>
                                         <span class="group-hover:translate-x-0.5 transition-transform">Buka →</span>
                                     </div>
                                     <h3 class="font-display font-bold text-lg mt-1">Kesultanan Demak</h3>
-                                    <p class="md:hidden text-xs text-white/70 mt-2 leading-relaxed">Selat Muria, Raden Patah, Wali Songo, Masjid Agung Demak &amp; transisi Pajang.</p>
+                                    <p class="md:hidden text-xs opacity-75 mt-2 leading-relaxed">Selat Muria, Raden Patah, Wali Songo, Masjid Agung Demak &amp; transisi Pajang.</p>
                                 </a>
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Midpoint Checkpoint & Phase 2 Divider -->
-                <div class="flex flex-col items-center my-2 reveal">
-                    <div class="w-1 h-6 pk-spine"></div>
-                    <a href="https://bit.ly/4lobCgK" target="_blank" rel="noopener noreferrer" class="px-5 py-1.5 rounded-full bg-ink-100 border border-dashed border-ink-400 text-[11px] font-semibold text-ink-700 hover:bg-ink-900 hover:text-white hover:border-ink-900 transition">
-                        ✦ Checkpoint · Asesmen Formatif &amp; LKPD Pertemuan 1 ↗
-                    </a>
-                    <div class="w-1 h-6 pk-spine"></div>
-                    <span class="text-ink-400 text-xs leading-none -mt-1 mb-1">▾</span>
-                    <span class="px-5 py-1.5 rounded-full bg-white border border-ink-900/20 text-[11px] font-bold uppercase tracking-[0.18em] text-ink-900 shadow-sm">
-                        Pertemuan 2 · Pedalaman Jawa, Selat Sunda &amp; Timur Nusantara (05 — 08)
-                    </span>
-                </div>
-
-                <!-- Vertical Dotted Spine Container: Pertemuan 2 (05 - 08) -->
-                <div class="relative pt-6 pb-4">
-                    <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 pk-spine" aria-hidden="true"></div>
-                    <div class="md:hidden absolute left-[1.15rem] top-0 bottom-0 w-1 pk-spine" aria-hidden="true"></div>
-
-                    <div class="space-y-7 md:space-y-8 relative z-10">
                         <!-- STEP 05: Mataram Islam (Left Kingdom, Right Focus) -->
                         <div class="grid grid-cols-[2.5rem_1fr] md:grid-cols-[1fr_auto_1fr] items-center gap-x-3 md:gap-x-0 reveal">
                             <div class="md:hidden flex flex-col items-center self-stretch justify-center">
@@ -1105,20 +1103,41 @@
                                 </a>
                             </div>
                         </div>
+                    </div>
+                </div>
 
+                <!-- Checkpoint 2 & Phase 3 Divider -->
+                <div class="flex flex-col items-center my-2 reveal">
+                    <div class="w-1 h-6 pk-spine"></div>
+                    <a href="https://bit.ly/4m01yur" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full bg-ink-100 border border-dashed border-ink-400 text-[11px] font-semibold text-ink-700 hover:bg-ink-900 hover:text-white hover:border-ink-900 transition text-center">
+                        ✦ Penutup Pertemuan 2 · Mengerjakan Soal Google Form (LKPD Pertemuan 2) ↗
+                    </a>
+                    <div class="w-1 h-6 pk-spine"></div>
+                    <span class="text-ink-400 text-xs leading-none -mt-1 mb-1">▾</span>
+                    <span class="px-5 py-1.5 rounded-full bg-ink-900 text-white text-[11px] font-bold uppercase tracking-[0.18em] shadow-sm">
+                        Pertemuan 3 · Sulawesi &amp; Kepulauan Maluku (07 — 08)
+                    </span>
+                </div>
+
+                <!-- Vertical Dotted Spine Container: Pertemuan 3 (07 - 08) -->
+                <div class="relative pt-6 pb-4">
+                    <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 pk-spine" aria-hidden="true"></div>
+                    <div class="md:hidden absolute left-[1.15rem] top-0 bottom-0 w-1 pk-spine" aria-hidden="true"></div>
+
+                    <div class="space-y-7 md:space-y-8 relative z-10">
                         <!-- STEP 07: Gowa-Tallo (Left Kingdom, Right Focus) -->
                         <div class="grid grid-cols-[2.5rem_1fr] md:grid-cols-[1fr_auto_1fr] items-center gap-x-3 md:gap-x-0 reveal">
                             <div class="md:hidden flex flex-col items-center self-stretch justify-center">
-                                <div class="w-9 h-9 rounded-full bg-white border-2 border-ink-900 text-ink-900 font-display font-bold text-xs flex items-center justify-center ring-4 ring-ink-50 shadow-sm">07</div>
+                                <div class="w-9 h-9 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center ring-4 ring-ink-50 shadow-md">07</div>
                             </div>
                             <div class="flex items-center">
-                                <a href="?kerajaan=gowa-tallo" class="group flex-1 rounded-2xl bg-white border-2 border-ink-900 text-ink-900 p-5 hover:-translate-y-0.5 hover:bg-ink-900 hover:text-white hover:shadow-gallery transition-all duration-300">
-                                    <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] opacity-60">
+                                <a href="?kerajaan=gowa-tallo" class="group flex-1 rounded-2xl bg-ink-900 text-white p-5 hover:-translate-y-0.5 hover:shadow-gallery transition-all duration-300">
+                                    <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-white/55">
                                         <span>Abad XIV–XVII · Sulawesi</span>
                                         <span class="group-hover:translate-x-0.5 transition-transform">Buka →</span>
                                     </div>
                                     <h3 class="font-display font-bold text-lg mt-1">Kerajaan Gowa-Tallo</h3>
-                                    <p class="md:hidden text-xs opacity-75 mt-2 leading-relaxed">Pelabuhan Somba Opu, Datuk Tallua, Sultan Hasanuddin &amp; Perjanjian Bongaya.</p>
+                                    <p class="md:hidden text-xs text-white/75 mt-2 leading-relaxed">Pelabuhan Somba Opu, Datuk Tallua, Sultan Hasanuddin &amp; Perjanjian Bongaya.</p>
                                 </a>
                                 <div class="hidden md:flex items-center w-10 shrink-0" aria-hidden="true">
                                     <span class="w-2 h-2 rounded-full bg-ink-900 shrink-0 -ml-1"></span>
@@ -1126,7 +1145,7 @@
                                 </div>
                             </div>
                             <div class="hidden md:flex flex-col items-center shrink-0 px-1">
-                                <div class="w-11 h-11 rounded-full bg-white border-2 border-ink-900 text-ink-900 font-display font-bold text-sm flex items-center justify-center ring-[6px] ring-ink-50 shadow-sm">07</div>
+                                <div class="w-11 h-11 rounded-full bg-ink-900 text-white font-display font-bold text-sm flex items-center justify-center ring-[6px] ring-ink-50 shadow-md">07</div>
                                 <span class="text-ink-400 text-[11px] leading-none mt-1">▾</span>
                             </div>
                             <div class="hidden md:flex items-center">
@@ -1147,7 +1166,7 @@
                         <!-- STEP 08: Ternate & Tidore (Left Focus, Right Kingdom) -->
                         <div class="grid grid-cols-[2.5rem_1fr] md:grid-cols-[1fr_auto_1fr] items-center gap-x-3 md:gap-x-0 reveal">
                             <div class="md:hidden flex flex-col items-center self-stretch justify-center">
-                                <div class="w-9 h-9 rounded-full bg-white border-2 border-ink-900 text-ink-900 font-display font-bold text-xs flex items-center justify-center ring-4 ring-ink-50 shadow-sm">08</div>
+                                <div class="w-9 h-9 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center ring-4 ring-ink-50 shadow-md">08</div>
                             </div>
                             <div class="hidden md:flex items-center">
                                 <div class="flex-1 rounded-2xl bg-white border border-ink-200 p-4 shadow-sm">
@@ -1163,7 +1182,7 @@
                                 </div>
                             </div>
                             <div class="hidden md:flex flex-col items-center shrink-0 px-1">
-                                <div class="w-11 h-11 rounded-full bg-white border-2 border-ink-900 text-ink-900 font-display font-bold text-sm flex items-center justify-center ring-[6px] ring-ink-50 shadow-sm">08</div>
+                                <div class="w-11 h-11 rounded-full bg-ink-900 text-white font-display font-bold text-sm flex items-center justify-center ring-[6px] ring-ink-50 shadow-md">08</div>
                                 <span class="text-ink-400 text-[11px] leading-none mt-1">▾</span>
                             </div>
                             <div class="flex items-center">
@@ -1171,25 +1190,29 @@
                                     <span class="flex-1 h-1 pk-arm"></span>
                                     <span class="w-2 h-2 rounded-full bg-ink-900 shrink-0 -mr-1"></span>
                                 </div>
-                                <a href="?kerajaan=ternate-tidore" class="group flex-1 rounded-2xl bg-white border-2 border-ink-900 text-ink-900 p-5 hover:-translate-y-0.5 hover:bg-ink-900 hover:text-white hover:shadow-gallery transition-all duration-300">
-                                    <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] opacity-60">
+                                <a href="?kerajaan=ternate-tidore" class="group flex-1 rounded-2xl bg-ink-900 text-white p-5 hover:-translate-y-0.5 hover:shadow-gallery transition-all duration-300">
+                                    <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-white/55">
                                         <span>Abad XV–XIX · Maluku Utara</span>
                                         <span class="group-hover:translate-x-0.5 transition-transform">Buka →</span>
                                     </div>
                                     <h3 class="font-display font-bold text-lg mt-1">Kerajaan Ternate &amp; Tidore</h3>
-                                    <p class="md:hidden text-xs opacity-75 mt-2 leading-relaxed">Cengkih-pala, Moloku Kie Raha, Sultan Baabullah &amp; perlawanan Sultan Nuku.</p>
+                                    <p class="md:hidden text-xs text-white/75 mt-2 leading-relaxed">Cengkih-pala, Moloku Kie Raha, Sultan Baabullah &amp; perlawanan Sultan Nuku.</p>
                                 </a>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Finish Node -->
+                <!-- Checkpoint 3 & Finish Node -->
                 <div class="flex flex-col items-center reveal">
-                    <div class="w-1 h-8 pk-spine"></div>
+                    <div class="w-1 h-6 pk-spine"></div>
+                    <a href="https://bit.ly/4jWgI2w" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full bg-ink-100 border border-dashed border-ink-400 text-[11px] font-semibold text-ink-700 hover:bg-ink-900 hover:text-white hover:border-ink-900 transition text-center">
+                        ✦ Penutup Pertemuan 3 · LKPD Diskusi Gowa-Tallo, Ternate &amp; Tidore ↗
+                    </a>
+                    <div class="w-1 h-6 pk-spine"></div>
                     <span class="text-ink-400 text-xs leading-none -mt-1 mb-1">▾</span>
                     <a href="#portofolio" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-ink-900 text-white text-xs font-bold uppercase tracking-[0.16em] shadow-gallery hover:bg-ink-700 transition">
-                        Selesai · Kumpulkan LKPD &amp; Postest →
+                        Selesai · Kumpulkan Portofolio &amp; Postest →
                     </a>
                 </div>
             </div>
@@ -1216,16 +1239,19 @@
 
                     <!-- Interactive Gallery Filter -->
                     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter galeri kerajaan dan infografis">
-                        <button type="button" data-filter="all" aria-pressed="true" class="filter-pill px-5 py-2 rounded-full border border-white/25 text-xs font-semibold tracking-wide text-white/80 hover:border-white transition">
+                        <button type="button" data-filter="all" aria-pressed="true" class="filter-pill px-4 sm:px-5 py-2 rounded-full border border-white/25 text-xs font-semibold tracking-wide text-white/80 hover:border-white transition">
                             Semua (8)
                         </button>
-                        <button type="button" data-filter="p1" aria-pressed="false" class="filter-pill px-5 py-2 rounded-full border border-white/25 text-xs font-semibold tracking-wide text-white/80 hover:border-white transition">
-                            Pertemuan 1 (4)
+                        <button type="button" data-filter="p1" aria-pressed="false" class="filter-pill px-4 sm:px-5 py-2 rounded-full border border-white/25 text-xs font-semibold tracking-wide text-white/80 hover:border-white transition">
+                            Pertemuan 1 (3)
                         </button>
-                        <button type="button" data-filter="p2" aria-pressed="false" class="filter-pill px-5 py-2 rounded-full border border-white/25 text-xs font-semibold tracking-wide text-white/80 hover:border-white transition">
-                            Pertemuan 2 (4)
+                        <button type="button" data-filter="p2" aria-pressed="false" class="filter-pill px-4 sm:px-5 py-2 rounded-full border border-white/25 text-xs font-semibold tracking-wide text-white/80 hover:border-white transition">
+                            Pertemuan 2 (3)
                         </button>
-                        <button type="button" data-filter="infografis" aria-pressed="false" class="filter-pill px-5 py-2 rounded-full border border-white/25 text-xs font-semibold tracking-wide text-white/80 hover:border-white transition">
+                        <button type="button" data-filter="p3" aria-pressed="false" class="filter-pill px-4 sm:px-5 py-2 rounded-full border border-white/25 text-xs font-semibold tracking-wide text-white/80 hover:border-white transition">
+                            Pertemuan 3 (2)
+                        </button>
+                        <button type="button" data-filter="infografis" aria-pressed="false" class="filter-pill px-4 sm:px-5 py-2 rounded-full border border-white/25 text-xs font-semibold tracking-wide text-white/80 hover:border-white transition">
                             Infografis (9)
                         </button>
                     </div>
@@ -1297,12 +1323,12 @@
                     </article>
 
                     <!-- 04: Kesultanan Demak (Staggered Down) -->
-                    <article data-group="p1" class="kingdom-card group lg:mt-10 reveal reveal-delay-3">
+                    <article data-group="p2" class="kingdom-card group lg:mt-10 reveal reveal-delay-3">
                         <a href="?kerajaan=demak" class="block">
                             <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-ink-800 border border-white/10">
                                 <img src="./demak.jpg" alt="Masjid Agung Kesultanan Demak" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
-                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-semibold uppercase tracking-widest text-white/90 border border-white/15">04 · Pertemuan 1</span>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-semibold uppercase tracking-widest text-white/90 border border-white/15">04 · Pertemuan 2</span>
                             </div>
                             <div class="mt-4 flex items-center justify-between gap-2">
                                 <div>
@@ -1360,12 +1386,12 @@
                     </article>
 
                     <!-- 07: Kerajaan Gowa-Tallo -->
-                    <article data-group="p2" class="kingdom-card group reveal reveal-delay-2">
+                    <article data-group="p3" class="kingdom-card group reveal reveal-delay-2">
                         <a href="?kerajaan=gowa-tallo" class="block">
                             <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-ink-800 border border-white/10">
                                 <img src="./p33_2.jpg" alt="Istana Raja Gowa" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
-                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-semibold uppercase tracking-widest text-white/90 border border-white/15">07 · Pertemuan 2</span>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-semibold uppercase tracking-widest text-white/90 border border-white/15">07 · Pertemuan 3</span>
                             </div>
                             <div class="mt-4 flex items-center justify-between gap-2">
                                 <div>
@@ -1381,12 +1407,12 @@
                     </article>
 
                     <!-- 08: Kerajaan Ternate dan Tidore (Staggered Down) -->
-                    <article data-group="p2" class="kingdom-card group lg:mt-10 reveal reveal-delay-3">
+                    <article data-group="p3" class="kingdom-card group lg:mt-10 reveal reveal-delay-3">
                         <a href="?kerajaan=ternate-tidore" class="block">
                             <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-ink-800 border border-white/10">
                                 <img src="./ternate-tidore.jpg" alt="Istana Sultan Ternate dan Tidore" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
-                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-semibold uppercase tracking-widest text-white/90 border border-white/15">08 · Pertemuan 2</span>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-semibold uppercase tracking-widest text-white/90 border border-white/15">08 · Pertemuan 3</span>
                             </div>
                             <div class="mt-4 flex items-center justify-between gap-2">
                                 <div>
@@ -1563,7 +1589,7 @@
         </section>
 
         <!-- ====================================== -->
-        <!-- 4. PILIH PERTEMUAN (2-COLUMN BANNERS)  -->
+        <!-- 4. PILIH PERTEMUAN (3-COLUMN BANNERS)  -->
         <!-- ====================================== -->
         <section id="menu-pertemuan" class="home-section py-16 sm:py-24 scroll-mt-24">
             <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -1571,50 +1597,70 @@
                     <div class="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] uppercase text-ink-400 mb-3">
                         <span>MODUL</span>
                         <span class="w-10 h-px bg-ink-300"></span>
-                        <span>PEMBELAJARAN</span>
+                        <span>3 PERTEMUAN TERSTRUKTUR</span>
                     </div>
                     <h2 class="font-display uppercase text-3xl sm:text-5xl text-ink-900 leading-[1.08] tracking-tight">
                         <span class="font-semibold">PILIH</span> <span class="font-light">PERTEMUAN</span>
                     </h2>
-                    <p class="mt-3 text-sm sm:text-base text-ink-500">8 kerajaan terbagi dalam 2 pertemuan terstruktur—masing-masing dengan 4 kerajaan, 4 video YouTube, dan aktivitas LKPD.</p>
+                    <p class="mt-3 text-sm sm:text-base text-ink-500">8 kerajaan terbagi dalam 3 pertemuan terstruktur—lengkap dengan infografis, materi interdisipliner, 8 video YouTube, dan aktivitas LKPD.</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                    <!-- Banner Pertemuan 1 (New Realistic Merged Cover of 4 Kingdoms) -->
-                    <a href="?lesson=pertemuan1" aria-label="Mulai belajar Pertemuan 1: Samudra Pasai, Malaka, Aceh Darussalam, dan Demak" class="group relative block h-80 sm:h-[26rem] rounded-[2rem] overflow-hidden shadow-gallery hover:shadow-card-hover transition-all duration-500 reveal">
-                        <img src="./pertemuan1-cover.jpg" alt="Perpaduan arsitektur Samudra Pasai, Malaka, Aceh Darussalam, dan Kesultanan Demak" class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20 group-hover:from-black/80 transition-colors"></div>
-                        <div class="relative z-10 h-full p-8 sm:p-10 flex flex-col items-center justify-center text-center text-white">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Banner Pertemuan 1 (3 Kerajaan: Samudra Pasai, Malaka, Aceh Darussalam) -->
+                    <a href="?lesson=pertemuan1" aria-label="Mulai belajar Pertemuan 1: Samudra Pasai, Malaka, dan Aceh Darussalam" class="group relative block h-80 sm:h-[26rem] rounded-[2rem] overflow-hidden shadow-gallery hover:shadow-card-hover transition-all duration-500 reveal">
+                        <img src="./pertemuan1-cover.jpg" alt="Perpaduan arsitektur Samudra Pasai, Malaka, dan Aceh Darussalam" class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/20 group-hover:from-black/80 transition-colors"></div>
+                        <div class="relative z-10 h-full p-7 sm:p-8 flex flex-col items-center justify-center text-center text-white">
                             <span class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-semibold uppercase tracking-[0.2em]">
-                                Pertemuan 01 · 4 Kerajaan
+                                Pertemuan 01 · 3 Kerajaan
                             </span>
-                            <h3 class="font-display text-2xl sm:text-4xl font-bold leading-tight mt-4 drop-shadow-md">
-                                Samudra Pasai, Malaka<br><span class="font-light">Aceh &amp; Kesultanan Demak</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold leading-tight mt-4 drop-shadow-md">
+                                Samudra Pasai, Malaka<br><span class="font-light">&amp; Aceh Darussalam</span>
                             </h3>
-                            <p class="text-xs sm:text-sm text-white/85 mt-3 max-w-sm drop-shadow">
-                                Poros maritim Selat Malaka hingga pesisir utara Jawa · 4 video YouTube, LKPD 1–2, &amp; Asesmen Formatif.
+                            <p class="text-xs sm:text-sm text-white/85 mt-3 max-w-xs drop-shadow">
+                                Sumatra &amp; Selat Malaka · Tugas Individu LKPD 1–2 &amp; Asesmen Formatif gabungan.
                             </p>
-                            <span class="mt-6 inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-[0.14em] shadow-lg group-hover:scale-105 transition-transform">
+                            <span class="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-[0.14em] shadow-lg group-hover:scale-105 transition-transform">
                                 Mulai Belajar <span aria-hidden="true">→</span>
                             </span>
                         </div>
                     </a>
 
-                    <!-- Banner Pertemuan 2 (New Realistic Merged Cover of 4 Kingdoms) -->
-                    <a href="?lesson=pertemuan2" aria-label="Mulai belajar Pertemuan 2: Mataram Islam, Banten, Gowa-Tallo, dan Ternate Tidore" class="group relative block h-80 sm:h-[26rem] rounded-[2rem] overflow-hidden shadow-gallery hover:shadow-card-hover transition-all duration-500 reveal reveal-delay-1">
-                        <img src="./pertemuan2-cover.jpg" alt="Perpaduan arsitektur Mataram Islam, Banten, Gowa-Tallo, dan Ternate Tidore" class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20 group-hover:from-black/80 transition-colors"></div>
-                        <div class="relative z-10 h-full p-8 sm:p-10 flex flex-col items-center justify-center text-center text-white">
+                    <!-- Banner Pertemuan 2 (3 Kerajaan: Demak, Mataram Islam, Banten) -->
+                    <a href="?lesson=pertemuan2" aria-label="Mulai belajar Pertemuan 2: Demak, Mataram Islam, dan Banten" class="group relative block h-80 sm:h-[26rem] rounded-[2rem] overflow-hidden shadow-gallery hover:shadow-card-hover transition-all duration-500 reveal reveal-delay-1">
+                        <img src="./pertemuan2-cover.jpg" alt="Perpaduan arsitektur Kesultanan Demak, Mataram Islam, dan Banten" class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/20 group-hover:from-black/80 transition-colors"></div>
+                        <div class="relative z-10 h-full p-7 sm:p-8 flex flex-col items-center justify-center text-center text-white">
                             <span class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-semibold uppercase tracking-[0.2em]">
-                                Pertemuan 02 · 4 Kerajaan
+                                Pertemuan 02 · 3 Kerajaan
                             </span>
-                            <h3 class="font-display text-2xl sm:text-4xl font-bold leading-tight mt-4 drop-shadow-md">
-                                Mataram Islam, Banten<br><span class="font-light">Gowa-Tallo &amp; Ternate-Tidore</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold leading-tight mt-4 drop-shadow-md">
+                                Demak, Mataram Islam<br><span class="font-light">&amp; Kesultanan Banten</span>
                             </h3>
-                            <p class="text-xs sm:text-sm text-white/85 mt-3 max-w-sm drop-shadow">
-                                Pedalaman agraris Jawa, geopolitik Selat Sunda, hingga bandar rempah timur Nusantara · 4 video YouTube &amp; LKPD.
+                            <p class="text-xs sm:text-sm text-white/85 mt-3 max-w-xs drop-shadow">
+                                Pesisir, pedalaman Jawa &amp; Selat Sunda · 1 Aktivitas: Mengerjakan Soal Google Form (LKPD).
                             </p>
-                            <span class="mt-6 inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-[0.14em] shadow-lg group-hover:scale-105 transition-transform">
+                            <span class="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-[0.14em] shadow-lg group-hover:scale-105 transition-transform">
+                                Mulai Belajar <span aria-hidden="true">→</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Banner Pertemuan 3 (2 Kerajaan: Gowa-Tallo & Ternate-Tidore) -->
+                    <a href="?lesson=pertemuan3" aria-label="Mulai belajar Pertemuan 3: Gowa-Tallo dan Ternate-Tidore" class="group relative block h-80 sm:h-[26rem] rounded-[2rem] overflow-hidden shadow-gallery hover:shadow-card-hover transition-all duration-500 reveal reveal-delay-2">
+                        <img src="./pertemuan3-cover.jpg" alt="Perpaduan arsitektur maritim Kerajaan Gowa-Tallo serta Ternate dan Tidore" class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/20 group-hover:from-black/80 transition-colors"></div>
+                        <div class="relative z-10 h-full p-7 sm:p-8 flex flex-col items-center justify-center text-center text-white">
+                            <span class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-semibold uppercase tracking-[0.2em]">
+                                Pertemuan 03 · 2 Kerajaan
+                            </span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold leading-tight mt-4 drop-shadow-md">
+                                Gowa-Tallo &amp;<br><span class="font-light">Ternate-Tidore</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-white/85 mt-3 max-w-xs drop-shadow">
+                                Maritim Sulawesi &amp; rempah Maluku · 1 Aktivitas: LKPD Diskusi Gabungan.
+                            </p>
+                            <span class="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-[0.14em] shadow-lg group-hover:scale-105 transition-transform">
                                 Mulai Belajar <span aria-hidden="true">→</span>
                             </span>
                         </div>
@@ -1723,7 +1769,7 @@
                     <article class="group rounded-[2rem] border border-ink-200 bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-ink-900 hover:shadow-gallery transition-all duration-300">
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">LKPD 01 · Individu</span>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">Pertemuan 1 · LKPD 1 (Individu)</span>
                                 <span class="font-display font-light text-2xl text-ink-200 group-hover:text-ink-900 transition-colors">01</span>
                             </div>
                             <h3 class="font-display font-bold text-lg text-ink-900 mt-3">Analisis Samudra Pasai</h3>
@@ -1739,7 +1785,7 @@
                     <article class="group rounded-[2rem] border border-ink-200 bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-ink-900 hover:shadow-gallery transition-all duration-300">
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">LKPD 02 · Individu</span>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">Pertemuan 1 · LKPD 2 (Individu)</span>
                                 <span class="font-display font-light text-2xl text-ink-200 group-hover:text-ink-900 transition-colors">02</span>
                             </div>
                             <h3 class="font-display font-bold text-lg text-ink-900 mt-3">Analisis Kerajaan Malaka</h3>
@@ -1755,11 +1801,11 @@
                     <article class="group rounded-[2rem] border border-ink-200 bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-ink-900 hover:shadow-gallery transition-all duration-300">
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">Asesmen Formatif</span>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">Pertemuan 1 · Asesmen Formatif</span>
                                 <span class="font-display font-light text-2xl text-ink-200 group-hover:text-ink-900 transition-colors">03</span>
                             </div>
                             <h3 class="font-display font-bold text-lg text-ink-900 mt-3">Pasai, Malaka &amp; Aceh</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-2">Evaluasi formatif mandiri mencakup Samudra Pasai, Malaka, dan Aceh Darussalam.</p>
+                            <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-2">Asesmen formatif gabungan penutup Pertemuan 1 mencakup Samudra Pasai, Malaka, dan Aceh Darussalam.</p>
                         </div>
                         <div class="flex flex-wrap gap-2 mt-6">
                             <a href="https://bit.ly/4lobCgK" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink-900 text-white hover:bg-ink-700 transition text-xs font-semibold">Kerjakan Soal ↗</a>
@@ -1767,50 +1813,34 @@
                         </div>
                     </article>
 
-                    <!-- LKPD Demak -->
+                    <!-- Pertemuan 2: 1 Aktivitas (Soal Google Form / LKPD) -->
                     <article class="group rounded-[2rem] border border-ink-200 bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-ink-900 hover:shadow-gallery transition-all duration-300">
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">LKPD · Individu</span>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">Pertemuan 2 · Soal Google Form</span>
                                 <span class="font-display font-light text-2xl text-ink-200 group-hover:text-ink-900 transition-colors">04</span>
                             </div>
-                            <h3 class="font-display font-bold text-lg text-ink-900 mt-3">Analisis Kesultanan Demak</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-2">Keterkaitan letak strategis pesisir, perdagangan, dan politik Kesultanan Demak.</p>
+                            <h3 class="font-display font-bold text-lg text-ink-900 mt-3">Soal G-Form (Demak, Mataram &amp; Banten)</h3>
+                            <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-2">Satu aktivitas penutup Pertemuan 2: mengerjakan soal Google Form yang diarahkan langsung ke tautan LKPD.</p>
                         </div>
                         <div class="flex flex-wrap gap-2 mt-6">
-                            <a href="https://bit.ly/4ilcVLy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink-900 text-white hover:bg-ink-700 transition text-xs font-semibold">Buka LKPD ↗</a>
-                            <a href="https://drive.google.com/drive/folders/1Zmk5Rj90t7eP1L6M4j6-7D9X9Yrad6xU?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-ink-200 text-ink-900 hover:border-ink-900 transition text-xs font-semibold">Drive ↗</a>
-                        </div>
-                    </article>
-
-                    <!-- LKPD Banten -->
-                    <article class="group rounded-[2rem] border border-ink-200 bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-ink-900 hover:shadow-gallery transition-all duration-300">
-                        <div>
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">LKPD · Kelompok</span>
-                                <span class="font-display font-light text-2xl text-ink-200 group-hover:text-ink-900 transition-colors">05</span>
-                            </div>
-                            <h3 class="font-display font-bold text-lg text-ink-900 mt-3">Film Tirtayasa (Banten)</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-2">Diskusi kelompok analisis kemunduran Banten &amp; kepemimpinan Sultan Ageng Tirtayasa.</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mt-6">
-                            <a href="https://bit.ly/4m01yur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink-900 text-white hover:bg-ink-700 transition text-xs font-semibold">Buka LKPD ↗</a>
+                            <a href="https://bit.ly/4m01yur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink-900 text-white hover:bg-ink-700 transition text-xs font-semibold">Buka Soal / LKPD ↗</a>
                             <a href="https://drive.google.com/drive/folders/1YjZ4-KJA4GaDyXcTgLz5GRj-H2EZ6MTd?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-ink-200 text-ink-900 hover:border-ink-900 transition text-xs font-semibold">Drive ↗</a>
                         </div>
                     </article>
 
-                    <!-- LKPD Gowa-Tallo, Ternate & Tidore -->
+                    <!-- Pertemuan 3: 1 Aktivitas (LKPD Diskusi Gowa-Tallo, Ternate & Tidore) -->
                     <article class="group rounded-[2rem] border border-ink-200 bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-ink-900 hover:shadow-gallery transition-all duration-300">
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">LKPD · Timur Nusantara</span>
-                                <span class="font-display font-light text-2xl text-ink-200 group-hover:text-ink-900 transition-colors">06</span>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400">Pertemuan 3 · LKPD Diskusi</span>
+                                <span class="font-display font-light text-2xl text-ink-200 group-hover:text-ink-900 transition-colors">05</span>
                             </div>
-                            <h3 class="font-display font-bold text-lg text-ink-900 mt-3">Gowa-Tallo, Ternate &amp; Tidore</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-2">Analisis interdisipliner pusat perdagangan &amp; penyebaran Islam Indonesia Timur.</p>
+                            <h3 class="font-display font-bold text-lg text-ink-900 mt-3">Diskusi Gowa-Tallo, Ternate &amp; Tidore</h3>
+                            <p class="text-xs sm:text-sm text-ink-500 leading-relaxed mt-2">Satu aktivitas penutup Pertemuan 3: LKPD khusus diskusi kelompok perbandingan kerajaan Islam Timur Nusantara.</p>
                         </div>
                         <div class="flex flex-wrap gap-2 mt-6">
-                            <a href="https://bit.ly/4jWgI2w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink-900 text-white hover:bg-ink-700 transition text-xs font-semibold">Buka LKPD ↗</a>
+                            <a href="https://bit.ly/4jWgI2w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink-900 text-white hover:bg-ink-700 transition text-xs font-semibold">Buka LKPD Diskusi ↗</a>
                             <a href="https://drive.google.com/drive/folders/1JGd8BRhTROJSoUw5wyR687HS_fQ-dnMB?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-ink-200 text-ink-900 hover:border-ink-900 transition text-xs font-semibold">Drive ↗</a>
                         </div>
                     </article>
@@ -1929,7 +1959,7 @@
 
 
         <!-- ======================================================= -->
-        <!-- PERTEMUAN 1 HUB (4 KARTU MENU -> HALAMAN MASING-MASING) -->
+        <!-- PERTEMUAN 1 HUB (3 KARTU MENU -> HALAMAN MASING-MASING) -->
         <!-- ======================================================= -->
         <div id="hub-pertemuan1" class="pertemuan-hub max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1938,16 +1968,16 @@
             </div>
 
             <div class="rounded-[2.25rem] bg-ink-900 dark-dot-pattern text-white p-8 sm:p-12 shadow-gallery">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Pertemuan 01 · Pilih Halaman Kerajaan</span>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Pertemuan 01 · 3 Kerajaan · Sumatra &amp; Selat Malaka</span>
                 <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mt-4 leading-tight">
-                    Samudra Pasai, Malaka, <span class="font-extralight text-white/80">Aceh Darussalam &amp; Demak</span>
+                    Samudra Pasai, Malaka <span class="font-extralight text-white/80">&amp; Aceh Darussalam</span>
                 </h2>
                 <p class="text-sm sm:text-base text-white/70 mt-3 max-w-2xl leading-relaxed">
-                    Pilih salah satu kerajaan di bawah untuk membuka halaman materinya secara terpisah dan fokus (lengkap dengan video YouTube, galeri foto, serta LKPD).
+                    Pilih salah satu kerajaan di bawah untuk membuka halaman materinya secara terpisah dan fokus (infografis, materi interdisipliner, video YouTube, daftar pustaka, serta LKPD).
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <a href="?kerajaan=samudra-pasai" class="group rounded-[2rem] border border-ink-200 bg-white overflow-hidden hover:border-ink-900 hover:shadow-gallery transition-all duration-300 flex flex-col">
                     <div class="h-52 overflow-hidden bg-ink-900 relative">
                         <img src="./image2.png" alt="Samudra Pasai" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -1956,7 +1986,7 @@
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <h3 class="font-display font-bold text-xl text-ink-900">Kerajaan Samudra Pasai</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Gerbang awal Islamisasi, Selat Malaka, dirham emas, Sultan Malik al-Saleh, &amp; LKPD 1.</p>
+                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Gerbang awal Islamisasi, Selat Malaka, dirham emas, Sultan Malik al-Saleh, &amp; Tugas Individu LKPD 1.</p>
                         </div>
                         <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-900 group-hover:translate-x-1 transition-transform">Buka Halaman Samudra Pasai →</span>
                     </div>
@@ -1970,7 +2000,7 @@
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <h3 class="font-display font-bold text-xl text-ink-900">Kerajaan Malaka</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Poros maritim lintas bangsa, diplomasi Dinasti Ming, Sulalat-us-Salatin, &amp; LKPD 2.</p>
+                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Poros maritim lintas bangsa, diplomasi Dinasti Ming, Sulalat-us-Salatin, &amp; Tugas Individu LKPD 2.</p>
                         </div>
                         <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-900 group-hover:translate-x-1 transition-transform">Buka Halaman Malaka →</span>
                     </div>
@@ -1984,12 +2014,51 @@
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <h3 class="font-display font-bold text-xl text-ink-900">Kerajaan Aceh Darussalam</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Sultan Iskandar Muda, perdagangan lada, ulama besar, era Sultanah, &amp; Asesmen Formatif.</p>
+                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Sultan Iskandar Muda, perdagangan lada, ulama besar, era Sultanah, &amp; Asesmen Formatif gabungan.</p>
                         </div>
                         <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-900 group-hover:translate-x-1 transition-transform">Buka Halaman Aceh Darussalam →</span>
                     </div>
                 </a>
+            </div>
 
+            <!-- Penutup Blok Materi Pertemuan 1 -->
+            <div class="rounded-[2rem] bg-white border border-ink-200 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-sm">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-400">Aktivitas &amp; Penutup Blok Materi · Pertemuan 1</span>
+                    <h3 class="font-display font-bold text-lg text-ink-900 mt-1">LKPD 1, LKPD 2 &amp; Asesmen Formatif Gabungan</h3>
+                    <p class="text-xs sm:text-sm text-ink-500 mt-1">Kerjakan Tugas Individu LKPD 1 (Samudra Pasai), LKPD 2 (Malaka), dan Asesmen Formatif gabungan (Samudra Pasai, Malaka, &amp; Aceh Darussalam).</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 shrink-0">
+                    <a href="https://bit.ly/4jKblDG" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full border border-ink-200 text-ink-900 hover:border-ink-900 text-xs font-semibold transition">LKPD 1 ↗</a>
+                    <a href="https://bit.ly/4AygVOh" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full border border-ink-200 text-ink-900 hover:border-ink-900 text-xs font-semibold transition">LKPD 2 ↗</a>
+                    <a href="https://bit.ly/4lobCgK" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-ink-900 text-white hover:bg-ink-700 text-xs font-semibold transition">Asesmen Formatif ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- PERTEMUAN 2 HUB (3 KARTU MENU -> HALAMAN MASING-MASING) -->
+        <!-- ======================================================= -->
+        <div id="hub-pertemuan2" class="pertemuan-hub max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="index.html#menu-pertemuan" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ink-200 bg-white text-ink-900 font-semibold text-xs hover:border-ink-900 transition">← Beranda</a>
+                    <a href="?lesson=pertemuan1" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-ink-200 text-ink-700 font-semibold text-xs hover:border-ink-900 transition">← Pertemuan 1</a>
+                </div>
+                <a href="?lesson=pertemuan3" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink-900 text-white font-semibold text-xs hover:bg-ink-700 transition">Buka Pertemuan 3 →</a>
+            </div>
+
+            <div class="rounded-[2.25rem] bg-ink-900 dark-dot-pattern text-white p-8 sm:p-12 shadow-gallery">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Pertemuan 02 · 3 Kerajaan · Pesisir, Pedalaman Jawa &amp; Selat Sunda</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mt-4 leading-tight">
+                    Demak, Mataram Islam <span class="font-extralight text-white/80">&amp; Kesultanan Banten</span>
+                </h2>
+                <p class="text-sm sm:text-base text-white/70 mt-3 max-w-2xl leading-relaxed">
+                    Pilih salah satu kerajaan di bawah untuk membuka halaman materinya secara terpisah dan fokus (infografis, materi interdisipliner, video YouTube, daftar pustaka, serta LKPD).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <a href="?kerajaan=demak" class="group rounded-[2rem] border border-ink-200 bg-white overflow-hidden hover:border-ink-900 hover:shadow-gallery transition-all duration-300 flex flex-col">
                     <div class="h-52 overflow-hidden bg-ink-900 relative">
                         <img src="./demak.jpg" alt="Kesultanan Demak" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -1998,34 +2067,12 @@
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <h3 class="font-display font-bold text-xl text-ink-900">Kesultanan Demak</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Selat Muria, Raden Patah, Wali Songo, Masjid Agung Demak, video terbaru, &amp; LKPD.</p>
+                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Selat Muria, Raden Patah, Wali Songo, Masjid Agung Demak, serta video pembelajaran YouTube.</p>
                         </div>
                         <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-900 group-hover:translate-x-1 transition-transform">Buka Halaman Demak →</span>
                     </div>
                 </a>
-            </div>
-        </div>
 
-        <!-- ======================================================= -->
-        <!-- PERTEMUAN 2 HUB (4 KARTU MENU -> HALAMAN MASING-MASING) -->
-        <!-- ======================================================= -->
-        <div id="hub-pertemuan2" class="pertemuan-hub max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <a href="index.html#menu-pertemuan" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ink-200 bg-white text-ink-900 font-semibold text-xs hover:border-ink-900 transition">← Kembali ke Beranda</a>
-                <a href="?lesson=pertemuan1" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink-100 text-ink-900 font-semibold text-xs hover:bg-ink-200 transition">← Buka Pertemuan 1</a>
-            </div>
-
-            <div class="rounded-[2.25rem] bg-ink-900 dark-dot-pattern text-white p-8 sm:p-12 shadow-gallery">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Pertemuan 02 · Pilih Halaman Kerajaan</span>
-                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mt-4 leading-tight">
-                    Mataram Islam, Banten, <span class="font-extralight text-white/80">Gowa-Tallo &amp; Ternate-Tidore</span>
-                </h2>
-                <p class="text-sm sm:text-base text-white/70 mt-3 max-w-2xl leading-relaxed">
-                    Pilih salah satu kerajaan di bawah untuk membuka halaman materinya secara terpisah dan fokus (lengkap dengan video YouTube, galeri foto, serta LKPD).
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <a href="?kerajaan=mataram-islam" class="group rounded-[2rem] border border-ink-200 bg-white overflow-hidden hover:border-ink-900 hover:shadow-gallery transition-all duration-300 flex flex-col">
                     <div class="h-52 overflow-hidden bg-ink-900 relative">
                         <img src="./p25_3.jpg" alt="Kerajaan Mataram Islam" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -2048,39 +2095,90 @@
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <h3 class="font-display font-bold text-xl text-ink-900">Kesultanan Banten</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Geopolitik Selat Sunda, perdagangan lada, nobar film Tirtayasa, &amp; LKPD Kelompok.</p>
+                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Geopolitik Selat Sunda, perdagangan lada, film <em>Tirtayasa the Sultan of Banten</em>, &amp; Soal G-Form Pertemuan 2.</p>
                         </div>
                         <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-900 group-hover:translate-x-1 transition-transform">Buka Halaman Banten →</span>
                     </div>
                 </a>
+            </div>
 
+            <!-- Penutup Blok Materi Pertemuan 2 -->
+            <div class="rounded-[2rem] bg-white border border-ink-200 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-sm">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-400">Aktivitas Tunggal · Penutup Pertemuan 2</span>
+                    <h3 class="font-display font-bold text-lg text-ink-900 mt-1">Mengerjakan Soal Google Form (LKPD Pertemuan 2)</h3>
+                    <p class="text-xs sm:text-sm text-ink-500 mt-1">Aktivitas Pertemuan 2 (Demak, Mataram Islam, dan Banten) cukup satu kegiatan: mengerjakan soal Google Form melalui tautan LKPD di samping.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 shrink-0">
+                    <a href="https://bit.ly/4m01yur" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-ink-900 text-white hover:bg-ink-700 text-xs font-semibold transition">Buka Soal G-Form / LKPD ↗</a>
+                    <a href="https://drive.google.com/drive/folders/1YjZ4-KJA4GaDyXcTgLz5GRj-H2EZ6MTd?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full border border-ink-200 text-ink-900 hover:border-ink-900 text-xs font-semibold transition">Google Drive ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- PERTEMUAN 3 HUB (2 KARTU MENU -> HALAMAN MASING-MASING) -->
+        <!-- ======================================================= -->
+        <div id="hub-pertemuan3" class="pertemuan-hub max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="index.html#menu-pertemuan" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ink-200 bg-white text-ink-900 font-semibold text-xs hover:border-ink-900 transition">← Beranda</a>
+                    <a href="?lesson=pertemuan2" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink-100 text-ink-900 font-semibold text-xs hover:bg-ink-200 transition">← Pertemuan 2</a>
+                </div>
+                <a href="index.html#portofolio" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink-900 text-white font-semibold text-xs hover:bg-ink-700 transition">Portofolio &amp; Postest →</a>
+            </div>
+
+            <div class="rounded-[2.25rem] bg-ink-900 dark-dot-pattern text-white p-8 sm:p-12 shadow-gallery">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Pertemuan 03 · 2 Kerajaan · Sulawesi &amp; Kepulauan Maluku</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mt-4 leading-tight">
+                    Kerajaan Gowa-Tallo <span class="font-extralight text-white/80">&amp; Ternate-Tidore</span>
+                </h2>
+                <p class="text-sm sm:text-base text-white/70 mt-3 max-w-2xl leading-relaxed">
+                    Jelajahi pusat maritim dan perdagangan rempah di Timur Nusantara—buka halaman masing-masing kerajaan lalu tutup dengan 1 aktivitas LKPD untuk diskusi kelompok.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <a href="?kerajaan=gowa-tallo" class="group rounded-[2rem] border border-ink-200 bg-white overflow-hidden hover:border-ink-900 hover:shadow-gallery transition-all duration-300 flex flex-col">
-                    <div class="h-52 overflow-hidden bg-ink-900 relative">
+                    <div class="h-56 overflow-hidden bg-ink-900 relative">
                         <img src="./p33_2.jpg" alt="Kerajaan Gowa-Tallo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/70 text-white text-[10px] font-bold uppercase tracking-widest">07 · Abad XIV–XVII</span>
                     </div>
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <h3 class="font-display font-bold text-xl text-ink-900">Kerajaan Gowa-Tallo</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Pelabuhan Somba Opu, Datuk Tallua, Musu Selleng, Sultan Hasanuddin, &amp; Perjanjian Bongaya.</p>
+                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Pelabuhan Somba Opu, Datuk Tallua, Musu Selleng, Sultan Hasanuddin, &amp; Perjanjian Bongaya 1667.</p>
                         </div>
                         <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-900 group-hover:translate-x-1 transition-transform">Buka Halaman Gowa-Tallo →</span>
                     </div>
                 </a>
 
                 <a href="?kerajaan=ternate-tidore" class="group rounded-[2rem] border border-ink-200 bg-white overflow-hidden hover:border-ink-900 hover:shadow-gallery transition-all duration-300 flex flex-col">
-                    <div class="h-52 overflow-hidden bg-ink-900 relative">
+                    <div class="h-56 overflow-hidden bg-ink-900 relative">
                         <img src="./ternate-tidore.jpg" alt="Kerajaan Ternate dan Tidore" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/70 text-white text-[10px] font-bold uppercase tracking-widest">08 · Abad XV–XIX</span>
                     </div>
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <h3 class="font-display font-bold text-xl text-ink-900">Kerajaan Ternate &amp; Tidore</h3>
-                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Bandar cengkih dunia, Moloku Kie Raha, Sultan Baabullah, Sultan Nuku, &amp; LKPD Timur Nusantara.</p>
+                            <p class="text-xs sm:text-sm text-ink-500 mt-2">Bandar cengkih dunia, Moloku Kie Raha, Sultan Baabullah, Sultan Nuku, &amp; LKPD Diskusi Timur Nusantara.</p>
                         </div>
                         <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-900 group-hover:translate-x-1 transition-transform">Buka Halaman Ternate &amp; Tidore →</span>
                     </div>
                 </a>
+            </div>
+
+            <!-- Penutup Blok Materi Pertemuan 3 -->
+            <div class="rounded-[2rem] bg-white border border-ink-200 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-sm">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-400">Aktivitas Tunggal · Penutup Pertemuan 3</span>
+                    <h3 class="font-display font-bold text-lg text-ink-900 mt-1">LKPD Diskusi: Gowa-Tallo, Ternate &amp; Tidore</h3>
+                    <p class="text-xs sm:text-sm text-ink-500 mt-1">Aktivitas Pertemuan 3 cukup satu kegiatan: diskusi kelompok menggunakan panduan LKPD gabungan Timur Nusantara.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 shrink-0">
+                    <a href="https://bit.ly/4jWgI2w" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-ink-900 text-white hover:bg-ink-700 text-xs font-semibold transition">Buka LKPD Diskusi ↗</a>
+                    <a href="https://drive.google.com/drive/folders/1JGd8BRhTROJSoUw5wyR687HS_fQ-dnMB?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full border border-ink-200 text-ink-900 hover:border-ink-900 text-xs font-semibold transition">Google Drive ↗</a>
+                </div>
             </div>
         </div>
 
@@ -2491,7 +2589,7 @@
             <section id="demak" class="kingdom-page space-y-8 scroll-mt-28">
                 <div class="rounded-[2.25rem] bg-ink-900 dark-dot-pattern text-white p-7 sm:p-11 shadow-gallery flex flex-col md:flex-row md:items-end justify-between gap-6">
                     <div>
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Kerajaan 04 · Pertemuan 1 · Abad XV–XVI</span>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Kerajaan 04 · Pertemuan 2 · Abad XV–XVI</span>
                         <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mt-3 leading-tight">Kesultanan Demak</h2>
                         <p class="text-sm sm:text-base text-white/75 italic mt-2">“Menjaga Laut Jawa, Menantang Penjajah: Strategi Maritim dan Diplomasi Demak.”</p>
                     </div>
@@ -2561,19 +2659,21 @@
                 </div>
 
                 <div id="aktivitas-demak" class="grid grid-cols-1 lg:grid-cols-5 gap-6 scroll-mt-28">
-                    <section class="lg:col-span-3 rounded-[2rem] bg-ink-900 text-white p-7 sm:p-8">
-                        <div class="flex items-center gap-3 flex-wrap mb-4">
-                            <span class="px-3 py-1 rounded-full bg-white text-ink-900 text-[11px] font-bold uppercase tracking-wider">Tugas Individu</span>
-                            <h4 class="font-display font-bold text-xl">Aktivitas Analisis Kesultanan Demak</h4>
-                        </div>
-                        <p class="text-sm text-white/75 mb-4">Jawablah pertanyaan secara mandiri berdasarkan materi yang telah kamu pelajari.</p>
-                        <div class="bg-white/10 border border-white/15 p-5 rounded-2xl">
-                            <h5 class="font-semibold text-xs uppercase tracking-widest text-white/60 mb-1.5">Pertanyaan Analisis</h5>
-                            <p class="text-sm text-white leading-relaxed">Kesultanan Demak berkembang karena didukung oleh letak geografis yang strategis, aktivitas perdagangan, dan kekuatan politik. Analisislah hubungan ketiga faktor tersebut dalam mendukung perkembangan Demak sebagai pusat kekuasaan Islam di Jawa. Mengapa letak geografis yang strategis saja tidak cukup untuk menjamin kejayaan suatu kerajaan?</p>
+                    <section class="lg:col-span-3 rounded-[2rem] bg-ink-900 text-white p-7 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 flex-wrap mb-4">
+                                <span class="px-3 py-1 rounded-full bg-white text-ink-900 text-[11px] font-bold uppercase tracking-wider">Aktivitas Pertemuan 2 · Soal Google Form</span>
+                                <h4 class="font-display font-bold text-xl">Lanjut Materi &amp; Kerjakan Soal Pertemuan 2</h4>
+                            </div>
+                            <p class="text-sm text-white/75 mb-4">Aktivitas Pertemuan 2 (Demak, Mataram Islam, dan Banten) dipusatkan dalam satu kegiatan mengerjakan soal Google Form melalui tautan LKPD setelah mempelajari seluruh bab Pertemuan 2.</p>
+                            <div class="bg-white/10 border border-white/15 p-5 rounded-2xl">
+                                <h5 class="font-semibold text-xs uppercase tracking-widest text-white/60 mb-1.5">Poin Pemahaman Demak</h5>
+                                <p class="text-sm text-white leading-relaxed">Perhatikan keterkaitan letak strategis pesisir Selat Muria, jaringan perdagangan maritim, serta peran Wali Songo dan kekuatan politik dalam menjadikan Demak pusat Islam pertama di Jawa.</p>
+                            </div>
                         </div>
                         <div class="flex flex-wrap gap-3 mt-6">
-                            <a href="https://bit.ly/4ilcVLy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-ink-900 rounded-full hover:bg-white/85 transition text-xs font-bold uppercase tracking-wider">Buka Tugas Demak ↗</a>
-                            <a href="https://drive.google.com/drive/folders/1Zmk5Rj90t7eP1L6M4j6-7D9X9Yrad6xU?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 border border-white/30 text-white rounded-full hover:bg-white/10 transition text-xs font-semibold">Folder Drive ↗</a>
+                            <a href="https://bit.ly/4m01yur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-ink-900 rounded-full hover:bg-white/85 transition text-xs font-bold uppercase tracking-wider">Buka Soal G-Form / LKPD ↗</a>
+                            <a href="?kerajaan=mataram-islam" class="inline-flex items-center gap-2 px-5 py-3 border border-white/30 text-white rounded-full hover:bg-white/10 transition text-xs font-semibold">Lanjut ke Mataram Islam →</a>
                         </div>
                     </section>
 
@@ -2784,16 +2884,16 @@
                 <div id="aktivitas-banten" class="grid grid-cols-1 lg:grid-cols-5 gap-6 scroll-mt-28">
                     <section class="lg:col-span-3 rounded-[2rem] bg-ink-100 border border-ink-200 p-7 sm:p-8">
                         <div class="flex items-center gap-3 flex-wrap mb-4">
-                            <span class="px-3 py-1 rounded-full bg-ink-900 text-white text-[11px] font-bold uppercase tracking-wider">Tugas Kelompok (5–6 Siswa)</span>
-                            <h4 class="font-display font-bold text-xl text-ink-900">LKPD Analisis Film Tirtayasa</h4>
+                            <span class="px-3 py-1 rounded-full bg-ink-900 text-white text-[11px] font-bold uppercase tracking-wider">Aktivitas Pertemuan 2 · Soal Google Form</span>
+                            <h4 class="font-display font-bold text-xl text-ink-900">Mengerjakan Soal G-Form (LKPD Pertemuan 2)</h4>
                         </div>
-                        <p class="text-sm text-ink-600 mb-4">Bentuk kelompok beranggotakan 5–6 siswa (ketua, pencatat, pencari bukti, penyaji). Simak video dan baca bahan ajar, lalu diskusikan keterkaitan aspek geografi, ekonomi, politik, dan sosial berdasarkan bukti sejarah.</p>
+                        <p class="text-sm text-ink-600 mb-4">Setelah mempelajari Kesultanan Demak, Mataram Islam, dan Banten serta menyimak film <em>Tirtayasa the Sultan of Banten</em>, kerjakan satu aktivitas soal Google Form melalui tautan LKPD di bawah ini.</p>
                         <div class="bg-white border border-ink-200 p-5 rounded-2xl">
-                            <h5 class="font-semibold text-xs uppercase tracking-widest text-ink-400 mb-1.5">Masalah Utama</h5>
-                            <p class="text-sm text-ink-900 leading-relaxed font-medium">Mengapa Banten yang memiliki letak strategis dan jaringan perdagangan luas justru mengalami kemunduran? Kaitkan pula hikmah film “Tirtayasa the Sultan of Banten” dengan nilai kepemimpinan Sultan Ageng Tirtayasa.</p>
+                            <h5 class="font-semibold text-xs uppercase tracking-widest text-ink-400 mb-1.5">Fokus Analisis Soal</h5>
+                            <p class="text-sm text-ink-900 leading-relaxed font-medium">Keterkaitan geografi, ekonomi perdagangan, dinamika politik Demak–Mataram Islam–Banten, serta hikmah kepemimpinan Sultan Ageng Tirtayasa.</p>
                         </div>
                         <div class="flex flex-wrap gap-3 mt-6">
-                            <a href="https://bit.ly/4m01yur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-ink-900 text-white rounded-full hover:bg-ink-700 transition text-xs font-bold uppercase tracking-wider">Buka LKPD Banten ↗</a>
+                            <a href="https://bit.ly/4m01yur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-ink-900 text-white rounded-full hover:bg-ink-700 transition text-xs font-bold uppercase tracking-wider">Kerjakan Soal G-Form / LKPD ↗</a>
                             <a href="https://drive.google.com/drive/folders/1YjZ4-KJA4GaDyXcTgLz5GRj-H2EZ6MTd?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 border border-ink-900/25 bg-white text-ink-900 rounded-full hover:border-ink-900 transition text-xs font-semibold">Folder Drive ↗</a>
                         </div>
                     </section>
@@ -2817,7 +2917,7 @@
             <!-- ==================== PAGE 07: KERAJAAN GOWA-TALLO ==================== -->
             <section id="gowa-tallo" class="kingdom-page space-y-8 scroll-mt-28">
                 <div class="rounded-[2.25rem] bg-ink-900 dark-dot-pattern text-white p-7 sm:p-11 shadow-gallery">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Kerajaan 07 · Pertemuan 2 · Abad XIV–XVII</span>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Kerajaan 07 · Pertemuan 3 · Abad XIV–XVII</span>
                     <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mt-3 leading-tight">Kerajaan Gowa-Tallo</h2>
                     <p class="text-sm sm:text-base text-white/75 italic mt-2">“Belajar Gowa-Tallo Lintas Disiplin: Menghubungkan Masa Lalu Maritim dengan Nalar Kritis Masa Kini.”</p>
                 </div>
@@ -2914,7 +3014,7 @@
             <section id="ternate-tidore" class="kingdom-page space-y-8 scroll-mt-28">
                 <div class="rounded-[2.25rem] bg-ink-900 dark-dot-pattern text-white p-7 sm:p-11 shadow-gallery flex flex-col md:flex-row md:items-end justify-between gap-6">
                     <div>
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Kerajaan 08 · Pertemuan 2 · Abad XV–XIX</span>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Kerajaan 08 · Pertemuan 3 · Abad XV–XIX</span>
                         <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mt-3 leading-tight">Kerajaan Ternate &amp; Tidore</h2>
                         <p class="text-sm sm:text-base text-white/75 italic mt-2">“Belajar Ternate-Tidore Lintas Disiplin: Dari Aroma Cengkih Menuju Pemahaman Geopolitik Global.”</p>
                     </div>
@@ -2994,26 +3094,26 @@
                     </div>
                 </div>
 
-                <!-- Aktivitas LKPD Gowa-Tallo, Ternate & Tidore (PDF Page 46 + Diskusi Kelompok) -->
+                <!-- Aktivitas Pertemuan 3: LKPD Diskusi Kelompok (Gowa-Tallo, Ternate & Tidore) -->
                 <div id="aktivitas-ternate" class="space-y-6 scroll-mt-28">
                     <section class="rounded-[2rem] bg-ink-900 text-white p-7 sm:p-9">
                         <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
                             <div class="flex items-center gap-3 flex-wrap">
-                                <span class="px-3 py-1 rounded-full bg-white text-ink-900 text-[11px] font-bold uppercase tracking-wider">LKPD Analisis Interdisipliner</span>
-                                <h4 class="font-display text-xl font-bold">Gowa-Tallo, Ternate, dan Tidore</h4>
+                                <span class="px-3 py-1 rounded-full bg-white text-ink-900 text-[11px] font-bold uppercase tracking-wider">Aktivitas Pertemuan 3 · LKPD Diskusi</span>
+                                <h4 class="font-display text-xl font-bold">Diskusi Gowa-Tallo, Ternate, dan Tidore</h4>
                             </div>
                             <div class="flex flex-wrap gap-2">
-                                <a href="https://bit.ly/4jWgI2w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-wider hover:bg-white/85 transition">Buka LKPD (PDF) ↗</a>
+                                <a href="https://bit.ly/4jWgI2w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-wider hover:bg-white/85 transition">Buka LKPD Diskusi ↗</a>
                                 <a href="https://drive.google.com/drive/folders/1JGd8BRhTROJSoUw5wyR687HS_fQ-dnMB?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/30 text-white text-xs font-semibold hover:bg-white/10 transition">Folder Drive ↗</a>
                             </div>
                         </div>
 
                         <div class="bg-white/10 border border-white/15 p-5 rounded-2xl mb-6">
-                            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">Aktivitas Individu (PDF Hal. 46)</span>
-                            <p class="text-sm text-white leading-relaxed mt-2">Bagaimana keterkaitan antara letak geografis, aktivitas perdagangan, penyebaran Islam, dan kebijakan penguasa memengaruhi perkembangan Kesultanan Gowa-Tallo, Ternate, dan Tidore? Bandingkan peran faktor-faktor tersebut pada ketiga kesultanan, lalu simpulkan faktor yang paling berpengaruh menggunakan bukti sejarah.</p>
+                            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">Panduan Diskusi LKPD Pertemuan 3</span>
+                            <p class="text-sm text-white leading-relaxed mt-2">Diskusikan secara berkelompok bagaimana letak geografis, aktivitas perdagangan, penyebaran Islam, dan kebijakan penguasa memengaruhi perkembangan Kesultanan Gowa-Tallo, Ternate, dan Tidore. Gunakan tautan LKPD di atas sebagai lembar kerja diskusi.</p>
                         </div>
 
-                        <p class="text-xs uppercase tracking-[0.18em] text-white/55 mb-3">Pertanyaan Diskusi Kelompok Kesultanan Ternate</p>
+                        <p class="text-xs uppercase tracking-[0.18em] text-white/55 mb-3">Pertanyaan Diskusi Kelompok</p>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <article class="bg-white/10 border border-white/15 p-5 rounded-2xl">
                                 <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/60">Kelompok 01</span>
@@ -3147,14 +3247,14 @@
                     <span class="w-8 h-8 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0">01</span>
                     <div>
                         <h4 class="font-display font-bold text-sm text-ink-900">Pahami Capaian, Tujuan, &amp; Peta Konsep 8 Kerajaan</h4>
-                        <p class="text-xs sm:text-sm text-ink-500 mt-1 leading-relaxed">Mulailah dengan membaca Capaian Pembelajaran, menggeser 5 Tujuan Pembelajaran, serta meninjau alur Peta Konsep interdisipliner.</p>
+                        <p class="text-xs sm:text-sm text-ink-500 mt-1 leading-relaxed">Mulailah dengan membaca Capaian Pembelajaran, 5 Tujuan Pembelajaran, serta meninjau alur Peta Konsep interdisipliner.</p>
                     </div>
                 </div>
                 <div class="flex gap-4 p-4 rounded-2xl bg-ink-50 border border-ink-200/70">
                     <span class="w-8 h-8 rounded-full bg-ink-900 text-white font-display font-bold text-xs flex items-center justify-center shrink-0">02</span>
                     <div>
-                        <h4 class="font-display font-bold text-sm text-ink-900">Jelajahi Pertemuan 1 &amp; Pertemuan 2</h4>
-                        <p class="text-xs sm:text-sm text-ink-500 mt-1 leading-relaxed"><strong>Pertemuan 1</strong> membahas Samudra Pasai, Malaka, Aceh Darussalam, dan Demak. <strong>Pertemuan 2</strong> membahas Mataram Islam, Banten, Gowa-Tallo, serta Ternate &amp; Tidore. Klik gambar atau infografis untuk memperbesar.</p>
+                        <h4 class="font-display font-bold text-sm text-ink-900">Jelajahi Pertemuan 1, 2 &amp; 3</h4>
+                        <p class="text-xs sm:text-sm text-ink-500 mt-1 leading-relaxed"><strong>Pertemuan 1</strong> membahas Samudra Pasai, Malaka, dan Aceh Darussalam. <strong>Pertemuan 2</strong> membahas Demak, Mataram Islam, dan Banten. <strong>Pertemuan 3</strong> membahas Gowa-Tallo serta Ternate &amp; Tidore. Klik gambar atau infografis untuk memperbesar.</p>
                     </div>
                 </div>
                 <div class="flex gap-4 p-4 rounded-2xl bg-ink-50 border border-ink-200/70">
@@ -3372,11 +3472,11 @@
                 { slug: 'samudra-pasai', num: '01', name: 'Kerajaan Samudra Pasai', pertemuan: 'pertemuan1', pLabel: 'Pertemuan 1' },
                 { slug: 'malaka', num: '02', name: 'Kerajaan Malaka', pertemuan: 'pertemuan1', pLabel: 'Pertemuan 1' },
                 { slug: 'aceh-darussalam', num: '03', name: 'Kerajaan Aceh Darussalam', pertemuan: 'pertemuan1', pLabel: 'Pertemuan 1' },
-                { slug: 'demak', num: '04', name: 'Kesultanan Demak', pertemuan: 'pertemuan1', pLabel: 'Pertemuan 1' },
+                { slug: 'demak', num: '04', name: 'Kesultanan Demak', pertemuan: 'pertemuan2', pLabel: 'Pertemuan 2' },
                 { slug: 'mataram-islam', num: '05', name: 'Kerajaan Mataram Islam', pertemuan: 'pertemuan2', pLabel: 'Pertemuan 2' },
                 { slug: 'banten', num: '06', name: 'Kesultanan Banten', pertemuan: 'pertemuan2', pLabel: 'Pertemuan 2' },
-                { slug: 'gowa-tallo', num: '07', name: 'Kerajaan Gowa-Tallo', pertemuan: 'pertemuan2', pLabel: 'Pertemuan 2' },
-                { slug: 'ternate-tidore', num: '08', name: 'Kerajaan Ternate & Tidore', pertemuan: 'pertemuan2', pLabel: 'Pertemuan 2' }
+                { slug: 'gowa-tallo', num: '07', name: 'Kerajaan Gowa-Tallo', pertemuan: 'pertemuan3', pLabel: 'Pertemuan 3' },
+                { slug: 'ternate-tidore', num: '08', name: 'Kerajaan Ternate & Tidore', pertemuan: 'pertemuan3', pLabel: 'Pertemuan 3' }
             ];
 
             if (view === 'kingdom' && activeKingdom) {
@@ -3450,7 +3550,7 @@
                 });
             };
             const updateActiveNav = () => {
-                if (view === 'kingdom' || view === 'pertemuan1' || view === 'pertemuan2') {
+                if (view === 'kingdom' || view === 'pertemuan1' || view === 'pertemuan2' || view === 'pertemuan3') {
                     setActiveNav('materi');
                     return;
                 }
@@ -3673,88 +3773,7 @@
                 });
             }
 
-            /* 8. Tujuan Pembelajaran Interactive Carousel */
-            const tujuanItems = [
-                {
-                    num: '01',
-                    tag: 'Konsep Dasar, Geografi & Ekonomi',
-                    text: 'Menjelaskan konsep dasar kerajaan Islam di Nusantara beserta karakteristik dan keterkaitannya dengan geografi & ekonomi.'
-                },
-                {
-                    num: '02',
-                    tag: 'Peran Tokoh & Kontribusi Sosial',
-                    text: 'Menganalisis peran tokoh-tokoh kerajaan dalam politik, ekonomi, agama serta kontribusinya terhadap masyarakat.'
-                },
-                {
-                    num: '03',
-                    tag: 'Letak Geografis & Jalur Perdagangan',
-                    text: 'Menganalisis hubungan letak geografis, jalur perdagangan, dan sumber daya alam dengan perkembangan kerajaan Islam.'
-                },
-                {
-                    num: '04',
-                    tag: 'Dimensi Masa Lalu, Kini & Masa Depan',
-                    text: 'Menganalisis keterkaitan perkembangan kerajaan masa lalu dengan kondisi kini serta nilai sejarah untuk masa depan.'
-                },
-                {
-                    num: '05',
-                    tag: 'Evaluasi Diakronis & Sinkronis',
-                    text: 'Mengevaluasi pola perkembangan, perubahan secara diakronis dan sinkronis dengan menghubungkan berbagai faktor berdasarkan bukti sejarah.'
-                }
-            ];
-
-            let currentTujuan = 0;
-            const tNum = document.getElementById('tujuan-num');
-            const tTag = document.getElementById('tujuan-tag');
-            const tText = document.getElementById('tujuan-text');
-            const tCounter = document.getElementById('tujuan-counter');
-            const tSlide = document.getElementById('tujuan-slide-content');
-            const tDots = document.querySelectorAll('[data-tujuan-idx]');
-            const tCarouselView = document.getElementById('tujuan-carousel-view');
-            const tAllView = document.getElementById('tujuan-all-view');
-            const tToggleBtn = document.getElementById('tujuan-toggle-all');
-
-            const renderTujuan = (idx) => {
-                currentTujuan = (idx + tujuanItems.length) % tujuanItems.length;
-                if (!tSlide) return;
-                tSlide.style.opacity = '0';
-                setTimeout(() => {
-                    const item = tujuanItems[currentTujuan];
-                    tNum.textContent = item.num;
-                    tTag.textContent = item.tag;
-                    tText.textContent = item.text;
-                    tCounter.textContent = `${item.num} / 0${tujuanItems.length}`;
-                    tDots.forEach((dot, i) => {
-                        dot.className = i === currentTujuan
-                            ? 'h-2 w-7 rounded-full bg-ink-900 transition-all'
-                            : 'h-2 w-2 rounded-full bg-ink-200 hover:bg-ink-400 transition-all';
-                    });
-                    tSlide.style.opacity = '1';
-                }, 150);
-            };
-
-            const toggleAllTujuan = () => {
-                if (!tAllView || !tCarouselView || !tToggleBtn) return;
-                const showingAll = !tAllView.classList.contains('hidden');
-                tAllView.classList.toggle('hidden', showingAll);
-                tCarouselView.classList.toggle('hidden', !showingAll);
-                tToggleBtn.textContent = showingAll ? 'Lihat Semua (5)' : 'Mode Geser';
-            };
-            const btnPrev = document.getElementById('tujuan-prev');
-            const btnNext = document.getElementById('tujuan-next');
-            if (btnPrev) btnPrev.addEventListener('click', () => {
-                if (tAllView && !tAllView.classList.contains('hidden')) toggleAllTujuan();
-                renderTujuan(currentTujuan - 1);
-            });
-            if (btnNext) btnNext.addEventListener('click', () => {
-                if (tAllView && !tAllView.classList.contains('hidden')) toggleAllTujuan();
-                renderTujuan(currentTujuan + 1);
-            });
-            tDots.forEach((dot) => {
-                dot.addEventListener('click', () => renderTujuan(Number(dot.dataset.tujuanIdx)));
-            });
-            if (tToggleBtn) tToggleBtn.addEventListener('click', toggleAllTujuan);
-
-            /* 9. Modals & Image Lightbox */
+            /* 8. Modals & Image Lightbox */
             const openModal = (id) => {
                 const modal = document.getElementById(id);
                 if (!modal) return;
