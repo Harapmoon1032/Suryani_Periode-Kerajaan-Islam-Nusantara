@@ -252,50 +252,70 @@
             transform: scale(1.08);
         }
 
-        /* Interactive Fanned 3-Card Deck */
+        /* Interactive Fanned 4-Card Deck (Buku Digital + Pertemuan 1, 2, 3) */
         .fan-deck {
             position: relative;
-            height: 320px;
+            height: 270px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         @media (min-width: 640px) {
-            .fan-deck { height: 380px; }
+            .fan-deck { height: 340px; }
+        }
+        @media (min-width: 768px) {
+            .fan-deck { height: 385px; }
         }
         .fan-card {
             position: absolute;
-            width: 210px;
-            height: 280px;
-            border-radius: 1.25rem;
+            width: 146px;
+            height: 202px;
+            border-radius: 1.15rem;
             overflow: hidden;
-            box-shadow: 0 24px 50px -15px rgba(14, 14, 14, 0.28);
+            box-shadow: 0 22px 46px -14px rgba(14, 14, 14, 0.28);
             transition: transform 600ms var(--ease-spring), box-shadow 400ms ease, z-index 0s;
             cursor: pointer;
             border: 3px solid #FFFFFF;
             background: #141414;
         }
         @media (min-width: 640px) {
-            .fan-card { width: 250px; height: 335px; }
+            .fan-card { width: 192px; height: 264px; border-radius: 1.25rem; }
         }
-        .fan-card[data-pos="left"] {
-            transform: translateX(-115px) translateY(14px) rotate(-13deg) scale(0.94);
+        @media (min-width: 768px) {
+            .fan-card { width: 228px; height: 312px; }
+        }
+        .fan-card[data-pos="0"] {
+            transform: translateX(-104px) translateY(18px) rotate(-13deg) scale(0.92);
             z-index: 10;
         }
-        .fan-card[data-pos="center"] {
-            transform: translateX(0) translateY(-6px) rotate(0deg) scale(1.03);
+        .fan-card[data-pos="1"] {
+            transform: translateX(-34px) translateY(-6px) rotate(-4deg) scale(1.02);
             z-index: 30;
             box-shadow: 0 32px 65px -16px rgba(14, 14, 14, 0.36);
         }
-        .fan-card[data-pos="right"] {
-            transform: translateX(115px) translateY(14px) rotate(13deg) scale(0.94);
-            z-index: 20;
+        .fan-card[data-pos="2"] {
+            transform: translateX(34px) translateY(-2px) rotate(4deg) scale(0.99);
+            z-index: 25;
+        }
+        .fan-card[data-pos="3"] {
+            transform: translateX(104px) translateY(18px) rotate(13deg) scale(0.92);
+            z-index: 15;
         }
         @media (min-width: 640px) {
-            .fan-card[data-pos="left"] { transform: translateX(-165px) translateY(18px) rotate(-14deg) scale(0.94); }
-            .fan-card[data-pos="right"] { transform: translateX(165px) translateY(18px) rotate(14deg) scale(0.94); }
-            .fan-deck:hover .fan-card[data-pos="left"] { transform: translateX(-195px) translateY(12px) rotate(-16deg) scale(0.96); }
-            .fan-deck:hover .fan-card[data-pos="right"] { transform: translateX(195px) translateY(12px) rotate(16deg) scale(0.96); }
+            .fan-card[data-pos="0"] { transform: translateX(-182px) translateY(22px) rotate(-13deg) scale(0.92); }
+            .fan-card[data-pos="1"] { transform: translateX(-62px) translateY(-6px) rotate(-4deg) scale(1.02); }
+            .fan-card[data-pos="2"] { transform: translateX(62px) translateY(-2px) rotate(4deg) scale(0.99); }
+            .fan-card[data-pos="3"] { transform: translateX(182px) translateY(22px) rotate(13deg) scale(0.92); }
+        }
+        @media (min-width: 768px) {
+            .fan-card[data-pos="0"] { transform: translateX(-268px) translateY(22px) rotate(-13deg) scale(0.92); }
+            .fan-card[data-pos="1"] { transform: translateX(-92px) translateY(-8px) rotate(-4deg) scale(1.03); }
+            .fan-card[data-pos="2"] { transform: translateX(92px) translateY(-4px) rotate(4deg) scale(1.0); }
+            .fan-card[data-pos="3"] { transform: translateX(268px) translateY(22px) rotate(13deg) scale(0.92); }
+            .fan-deck:hover .fan-card[data-pos="0"] { transform: translateX(-292px) translateY(16px) rotate(-15deg) scale(0.94); }
+            .fan-deck:hover .fan-card[data-pos="1"] { transform: translateX(-100px) translateY(-10px) rotate(-4.5deg) scale(1.04); }
+            .fan-deck:hover .fan-card[data-pos="2"] { transform: translateX(100px) translateY(-6px) rotate(4.5deg) scale(1.01); }
+            .fan-deck:hover .fan-card[data-pos="3"] { transform: translateX(292px) translateY(16px) rotate(15deg) scale(0.94); }
         }
         .fan-card:hover {
             box-shadow: 0 36px 70px -15px rgba(14, 14, 14, 0.42);
@@ -425,7 +445,7 @@
     <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-ink-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
             <!-- Brand Left -->
-            <a href="index.html#hero" class="flex items-center gap-3 group shrink-0">
+            <a href="#hero" data-home-link="#hero" class="flex items-center gap-3 group shrink-0">
                 <img src="./logo uns.png" alt="Logo UNS" class="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105">
                 <div class="leading-tight">
                     <span class="block font-display font-bold text-sm sm:text-base tracking-tight text-ink-900">Nusantara Islam</span>
@@ -434,12 +454,13 @@
             </a>
 
             <!-- Center Floating Pill Navigation -->
-            <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-ink-100/90 border border-ink-200/80 shadow-pill">
-                <a href="index.html#hero" data-nav-key="beranda" class="nav-pill-link px-5 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900">Beranda</a>
-                <a href="index.html#galeri-kerajaan" data-nav-key="kerajaan" class="nav-pill-link px-5 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900">8 Kerajaan</a>
-                <a href="index.html#menu-pertemuan" data-nav-key="materi" class="nav-pill-link px-5 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900">Materi</a>
-                <a href="index.html#portofolio" data-nav-key="portofolio" class="nav-pill-link px-5 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900">LKPD</a>
-                <a href="index.html#tim-pengembang" data-nav-key="tim" class="nav-pill-link px-5 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900">Tim</a>
+            <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-0.5 lg:gap-1 p-1.5 rounded-full bg-ink-100/90 border border-ink-200/80 shadow-pill">
+                <a href="#hero" data-home-link="#hero" data-nav-key="beranda" class="nav-pill-link px-3 lg:px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900 whitespace-nowrap">Beranda</a>
+                <a href="#pendekatan-interdisipliner" data-home-link="#pendekatan-interdisipliner" data-nav-key="interdisipliner" class="nav-pill-link px-3 lg:px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900 whitespace-nowrap">Pendekatan Interdisipliner</a>
+                <a href="#galeri-kerajaan" data-home-link="#galeri-kerajaan" data-nav-key="kerajaan" class="nav-pill-link px-3 lg:px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900 whitespace-nowrap">8 Kerajaan</a>
+                <a href="#menu-pertemuan" data-home-link="#menu-pertemuan" data-nav-key="materi" class="nav-pill-link px-3 lg:px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900 whitespace-nowrap">Materi</a>
+                <a href="#portofolio" data-home-link="#portofolio" data-nav-key="portofolio" class="nav-pill-link px-3 lg:px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900 whitespace-nowrap">LKPD</a>
+                <a href="#tim-pengembang" data-home-link="#tim-pengembang" data-nav-key="tim" class="nav-pill-link px-3 lg:px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-ink-500 hover:text-ink-900 whitespace-nowrap">Tim</a>
             </nav>
 
             <!-- Right Circular Action Icons -->
@@ -463,12 +484,13 @@
 
         <!-- Mobile Dropdown Nav -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-ink-200 bg-white px-4 py-4 space-y-2">
-            <a href="index.html#hero" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Beranda</a>
-            <a href="index.html#galeri-kerajaan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">8 Kerajaan Nusantara</a>
-            <a href="index.html#menu-pertemuan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Materi Pertemuan 1, 2 &amp; 3</a>
-            <a href="index.html#buku-digital" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Buku Digital &amp; Fitur</a>
-            <a href="index.html#portofolio" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">LKPD &amp; Portofolio</a>
-            <a href="index.html#tim-pengembang" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Tim Pengembang</a>
+            <a href="#hero" data-home-link="#hero" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Beranda</a>
+            <a href="#pendekatan-interdisipliner" data-home-link="#pendekatan-interdisipliner" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Pendekatan Interdisipliner</a>
+            <a href="#galeri-kerajaan" data-home-link="#galeri-kerajaan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">8 Kerajaan Nusantara</a>
+            <a href="#menu-pertemuan" data-home-link="#menu-pertemuan" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Materi Pertemuan 1, 2 &amp; 3</a>
+            <a href="#buku-digital" data-home-link="#buku-digital" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Buku Digital &amp; Fitur</a>
+            <a href="#portofolio" data-home-link="#portofolio" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">LKPD, Pre-Test &amp; Post-Test</a>
+            <a href="#tim-pengembang" data-home-link="#tim-pengembang" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-ink-900 hover:bg-ink-100">Tim Pengembang</a>
             <div class="pt-2 flex gap-2">
                 <button type="button" data-open-modal="modal-pedoman" class="flex-1 py-2.5 rounded-full border border-ink-900 text-xs font-semibold">Pedoman</button>
                 <button type="button" data-open-modal="modal-sumber" class="flex-1 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold">Sumber &amp; Video</button>
@@ -513,13 +535,13 @@
 
                         <!-- Adventure CTAs -->
                         <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 shrink-0">
-                            <a href="#galeri-kerajaan" class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink-900 text-white text-xs sm:text-sm font-semibold tracking-wide hover:bg-ink-700 hover:-translate-y-0.5 transition-all duration-300 shadow-gallery">
-                                Mulai Petualangan
+                            <button type="button" data-open-assessment="pretest" class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink-900 text-white text-xs sm:text-sm font-semibold tracking-wide hover:bg-ink-700 hover:-translate-y-0.5 transition-all duration-300 shadow-gallery">
+                                Mulai Pre-Test Awal
                                 <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                            </a>
-                            <button type="button" data-open-modal="modal-pedoman" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-ink-900/20 bg-white text-ink-900 text-xs sm:text-sm font-semibold tracking-wide hover:border-ink-900 hover:bg-ink-50 transition-all duration-300">
-                                Pedoman Penggunaan
                             </button>
+                            <a href="#galeri-kerajaan" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-ink-900/20 bg-white text-ink-900 text-xs sm:text-sm font-semibold tracking-wide hover:border-ink-900 hover:bg-ink-50 transition-all duration-300">
+                                Jelajahi 8 Kerajaan
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -621,6 +643,82 @@
         </section>
 
         <!-- ====================================== -->
+        <!-- 1B. PENDEKATAN INTERDISIPLINER &       -->
+        <!--     KETERAMPILAN BERPIKIR KRITIS       -->
+        <!-- ====================================== -->
+        <section id="pendekatan-interdisipliner" class="home-section py-14 sm:py-20 bg-ink-50 border-y border-ink-200/80 scroll-mt-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                    <!-- Left Column: Title + Discipline & Facione Highlights -->
+                    <div class="lg:col-span-5 space-y-6 reveal">
+                        <div>
+                            <div class="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] uppercase text-ink-400 mb-3">
+                                <span>LANDASAN BELAJAR</span>
+                                <span class="w-10 h-px bg-ink-300"></span>
+                                <span>ABAD KE-21</span>
+                            </div>
+                            <h2 class="font-display uppercase text-3xl sm:text-4xl text-ink-900 leading-[1.08] tracking-tight">
+                                <span class="font-semibold">PENDEKATAN INTERDISIPLINER</span>
+                                <span class="block font-light text-ink-500 mt-1">&amp; BERPIKIR KRITIS</span>
+                            </h2>
+                        </div>
+
+                        <div class="rounded-3xl bg-ink-900 text-white p-6 space-y-4 shadow-gallery">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">6 Perspektif Ilmu</span>
+                                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium">Sejarah</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium">Geografi</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium">Ekonomi</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium">Politik</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium">Sosiologi</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium">Budaya</span>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-white/15">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">6 Indikator Berpikir Kritis (Facione)</span>
+                                <div class="mt-2.5 grid grid-cols-2 gap-2 text-xs text-white/85">
+                                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>Interpretasi</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>Analisis</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>Evaluasi</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>Inferensi</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>Eksplanasi</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>Regulasi Diri</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Concise 2-Paragraph Paraphrased Explanation -->
+                    <article class="lg:col-span-7 rounded-[2rem] bg-white border border-ink-200 p-7 sm:p-10 shadow-sm space-y-5 reveal reveal-delay-1">
+                        <div class="flex items-center justify-between gap-3 pb-4 border-b border-ink-100">
+                            <span class="px-3.5 py-1 rounded-full bg-ink-100 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-700">Pendekatan Interdisipliner &amp; Berpikir Kritis</span>
+                            <span class="text-[11px] font-mono text-ink-400">Ringkasan Konsep</span>
+                        </div>
+
+                        <div class="space-y-4 text-sm sm:text-[15px] text-ink-600 leading-[1.85] text-justify-custom">
+                            <p>
+                                Keterampilan berpikir kritis merupakan kompetensi penting abad ke-21 yang menuntut peserta didik tidak sekadar menerima informasi, tetapi mampu menafsirkan, menganalisis, mengevaluasi bukti, dan menarik kesimpulan secara logis (Facione, 1990). Untuk menumbuhkan kemampuan tersebut, <strong class="text-ink-900">pendekatan interdisipliner</strong> memadukan konsep dan sudut pandang dari berbagai bidang ilmu agar suatu fenomena dipahami secara lebih utuh (Klein, 1990). Melalui pertemuan beragam perspektif ini, siswa dilatih membandingkan informasi, menelaah hubungan sebab-akibat, serta menyusun argumen yang matang dan dapat dipertanggungjawabkan (Repko &amp; Szostak, 2021).
+                            </p>
+                            <p>
+                                Dalam pembelajaran sejarah, pendekatan interdisipliner diterapkan dengan mengkaji suatu peristiwa dari berbagai sisi—seperti sejarah, geografi, ekonomi, politik, sosiologi, dan budaya—sehingga siswa tidak hanya menghafal kronologi, tetapi juga memahami latar belakang serta dampaknya bagi masyarakat. Cara belajar yang aktif ini membiasakan siswa berpikir layaknya seorang sejarawan dalam menguji keandalan sumber dan mengevaluasi bukti (Wineburg, 2001; Hattie, 2012). Dengan desain pembelajaran yang terarah, integrasi lintas ilmu tersebut efektif memperkuat nalar kritis dan kemampuan pemecahan masalah agar siswa lebih reflektif, terbuka, dan siap menghadapi tantangan nyata yang kompleks (Trilling &amp; Fadel, 2009).
+                            </p>
+                        </div>
+
+                        <div class="pt-3 flex flex-wrap items-center gap-3">
+                            <button type="button" data-open-assessment="pretest" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold hover:bg-ink-700 transition">
+                                Kerjakan Pre-Test Facione (16 Soal) →
+                            </button>
+                            <a href="#capaian-tujuan" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ink-200 text-ink-900 text-xs font-semibold hover:border-ink-900 transition">
+                                Lihat Capaian &amp; Tujuan
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================== -->
         <!-- 2. MENGAPA BUKU DIGITAL + FANNED DECK  -->
         <!-- ====================================== -->
         <section id="fitur" class="home-section relative py-14 sm:py-24 overflow-hidden">
@@ -645,32 +743,47 @@
                     </div>
                 </div>
 
-                <!-- Interactive Fanned 3-Card Deck -->
+                <!-- Interactive Fanned 4-Card Deck (Buku Digital + Pertemuan 1, 2, 3) -->
                 <div class="mt-10 sm:mt-14 reveal reveal-delay-1">
-                    <div id="fan-deck" class="fan-deck" aria-label="Dek kartu interaktif koleksi bahan ajar">
-                        <div class="fan-card" data-pos="left" data-deck-card="0" role="button" tabindex="0" aria-label="Fokuskan kartu Pertemuan 1">
-                            <img src="./pertemuan1-cover.jpg" alt="Cover Pertemuan 1: Samudra Pasai, Malaka, dan Aceh Darussalam" class="w-full h-full object-cover">
-                            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white">
-                                <span class="text-[10px] uppercase tracking-widest text-white/75">Pertemuan 01</span>
-                                <p class="font-display font-semibold text-sm leading-tight">Pasai, Malaka &amp; Aceh</p>
-                            </div>
-                        </div>
-
-                        <div class="fan-card" data-pos="center" data-deck-card="1" role="button" tabindex="0" aria-label="Fokuskan kartu Sampul Buku Digital">
+                    <div id="fan-deck" class="fan-deck" aria-label="Dek kartu interaktif 4 sampul bahan ajar dan pertemuan">
+                        <!-- Kartu 0: Sampul Buku Digital -->
+                        <div class="fan-card" data-pos="0" data-deck-card="0" role="button" tabindex="0" aria-label="Fokuskan kartu Sampul Buku Digital">
                             <img src="./cover-buku-digital.jpg" alt="Sampul Buku Digital Jelajah Kerajaan-Kerajaan Islam di Nusantara" class="w-full h-full object-cover">
-                            <a href="https://canva.link/4swfls07563dt3y" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-ink-900/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider whitespace-nowrap border border-white/25 hover:bg-white hover:text-ink-900 transition shadow-lg">
+                            <a href="https://canva.link/4swfls07563dt3y" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-ink-900/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider whitespace-nowrap border border-white/25 hover:bg-white hover:text-ink-900 transition shadow-lg">
                                 Buka Bahan Ajar ↗
                             </a>
                         </div>
 
-                        <div class="fan-card" data-pos="right" data-deck-card="2" role="button" tabindex="0" aria-label="Fokuskan kartu Pertemuan 2 dan 3">
+                        <!-- Kartu 1: Pertemuan 01 -->
+                        <div class="fan-card" data-pos="1" data-deck-card="1" role="button" tabindex="0" aria-label="Fokuskan kartu Pertemuan 1: Samudra Pasai, Malaka, dan Aceh Darussalam">
+                            <img src="./pertemuan1-cover.jpg" alt="Cover Pertemuan 1: Samudra Pasai, Malaka, dan Aceh Darussalam" class="w-full h-full object-cover">
+                            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/88 via-black/45 to-transparent text-white">
+                                <span class="text-[10px] uppercase tracking-widest text-white/75">Pertemuan 01</span>
+                                <p class="font-display font-semibold text-xs sm:text-sm leading-tight">Pasai, Malaka &amp; Aceh</p>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 2: Pertemuan 02 -->
+                        <div class="fan-card" data-pos="2" data-deck-card="2" role="button" tabindex="0" aria-label="Fokuskan kartu Pertemuan 2: Demak, Mataram Islam, dan Banten">
+                            <img src="./pertemuan2-cover.jpg" alt="Cover Pertemuan 2: Demak, Mataram Islam, dan Kesultanan Banten" class="w-full h-full object-cover">
+                            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/88 via-black/45 to-transparent text-white">
+                                <span class="text-[10px] uppercase tracking-widest text-white/75">Pertemuan 02</span>
+                                <p class="font-display font-semibold text-xs sm:text-sm leading-tight">Demak, Mataram Islam &amp; Banten</p>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 3: Pertemuan 03 -->
+                        <div class="fan-card" data-pos="3" data-deck-card="3" role="button" tabindex="0" aria-label="Fokuskan kartu Pertemuan 3: Gowa-Tallo dan Ternate-Tidore">
                             <img src="./pertemuan3-cover.jpg" alt="Cover Pertemuan 3: Gowa-Tallo dan Ternate Tidore" class="w-full h-full object-cover">
-                            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white">
-                                <span class="text-[10px] uppercase tracking-widest text-white/75">Pertemuan 02 &amp; 03</span>
-                                <p class="font-display font-semibold text-sm leading-tight">Jawa, Gowa-Tallo &amp; Maluku</p>
+                            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/88 via-black/45 to-transparent text-white">
+                                <span class="text-[10px] uppercase tracking-widest text-white/75">Pertemuan 03</span>
+                                <p class="font-display font-semibold text-xs sm:text-sm leading-tight">Gowa-Tallo &amp; Ternate-Tidore</p>
                             </div>
                         </div>
                     </div>
+                    <p class="mt-3 text-center text-[11px] uppercase tracking-[0.18em] text-ink-400">
+                        4 Koleksi Visual (Sampul Buku Digital &amp; Pertemuan 1–3) · Klik kartu untuk memfokuskan
+                    </p>
                 </div>
 
                 <!-- 3 Highlight Pillars -->
@@ -1846,28 +1959,54 @@
                     </article>
                 </div>
 
-                <!-- Pretest & Postest Asesmen Strip -->
-                <div id="asesmen" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 scroll-mt-24 reveal reveal-delay-2">
-                    <div id="pretest" class="rounded-3xl bg-ink-900 text-white p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-[0.22em] text-white/55">Asesmen Awal</span>
-                            <h3 class="font-display font-bold text-xl mt-1">Kerjakan Pretest</h3>
-                            <p class="text-xs text-white/65 mt-1">Uji pemahaman awal sebelum memulai penjelajahan 8 kerajaan.</p>
+                <!-- Pretest & Postest Asesmen Strip (Paket Asesmen Berpikir Kritis Facione) -->
+                <div id="asesmen" class="mt-10 space-y-5 scroll-mt-24 reveal reveal-delay-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div id="pretest" class="rounded-3xl bg-ink-900 text-white p-7 flex flex-col justify-between gap-5 shadow-gallery">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[10px] uppercase tracking-[0.22em] text-white/55">Asesmen Awal · 16 Soal · 30 Menit</span>
+                                    <span id="badge-score-pretest" class="hidden px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold text-white"></span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl mt-2">Pre-Test Berpikir Kritis (Facione)</h3>
+                                <p class="text-xs sm:text-sm text-white/70 mt-1.5 leading-relaxed">Ukur pemahaman awal Anda sebelum mempelajari 8 kerajaan Islam di Nusantara melalui 16 soal pilihan ganda berbasis 6 indikator Facione.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" data-open-assessment="pretest" class="px-6 py-3 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-wider hover:bg-white/85 transition">
+                                    Mulai Pre-Test →
+                                </button>
+                                <span class="text-[11px] text-white/55">Skala 0–100 · Rekap 6 Indikator</span>
+                            </div>
                         </div>
-                        <button type="button" data-toast="Tautan Pretest sedang disiapkan dan akan diaktifkan oleh guru saat pembelajaran dimulai." class="shrink-0 px-6 py-3 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-wider hover:bg-white/85 transition">
-                            Pretest · Segera
-                        </button>
+
+                        <div id="postest" class="rounded-3xl bg-ink-100 border border-ink-200 text-ink-900 p-7 flex flex-col justify-between gap-5">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[10px] uppercase tracking-[0.22em] text-ink-400">Asesmen Akhir · Versi Acak · 16 Soal</span>
+                                    <span id="badge-score-postest" class="hidden px-3 py-1 rounded-full bg-ink-900 text-[11px] font-bold text-white"></span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl mt-2">Post-Test Berpikir Kritis (Facione)</h3>
+                                <p class="text-xs sm:text-sm text-ink-500 mt-1.5 leading-relaxed">Evaluasi peningkatan keterampilan berpikir kritis Anda setelah menyelesaikan seluruh materi &amp; aktivitas (urutan soal dan opsi jawaban diacak).</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" data-open-assessment="postest" class="px-6 py-3 rounded-full bg-ink-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-ink-700 transition">
+                                    Mulai Post-Test →
+                                </button>
+                                <span class="text-[11px] text-ink-500">Lengkap dengan Pembahasan</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div id="postest" class="rounded-3xl bg-ink-100 border border-ink-200 text-ink-900 p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                        <div>
-                            <span class="text-[10px] uppercase tracking-[0.22em] text-ink-400">Asesmen Akhir</span>
-                            <h3 class="font-display font-bold text-xl mt-1">Kerjakan Postest</h3>
-                            <p class="text-xs text-ink-500 mt-1">Evaluasi penguasaan materi setelah menyelesaikan seluruh 8 kerajaan.</p>
+                    <!-- Ringkasan Perbandingan Pre-Test vs Post-Test (otomatis muncul jika salah satu/keduanya selesai) -->
+                    <div id="assessment-summary-strip" class="hidden rounded-3xl bg-white border border-ink-200 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-400">Rekam Hasil Tersimpan di Perangkat Ini</span>
+                            <p id="assessment-summary-text" class="text-sm font-semibold text-ink-900"></p>
                         </div>
-                        <button type="button" data-toast="Tautan Postest sedang disiapkan dan akan diaktifkan setelah seluruh materi selesai." class="shrink-0 px-6 py-3 rounded-full bg-ink-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-ink-700 transition">
-                            Postest · Segera
-                        </button>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button type="button" data-open-assessment="pretest" class="px-4 py-2 rounded-full border border-ink-200 text-xs font-semibold text-ink-900 hover:border-ink-900 transition">Buka Pre-Test</button>
+                            <button type="button" data-open-assessment="postest" class="px-4 py-2 rounded-full bg-ink-900 text-white text-xs font-semibold hover:bg-ink-700 transition">Buka Post-Test</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3446,6 +3585,199 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- MODAL 3B: PRE-TEST & POST-TEST FACIONE     -->
+    <!-- ========================================== -->
+    <div id="modal-assessment" class="modal-backdrop fixed inset-0 z-[75] bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="assess-modal-title">
+        <div class="modal-panel bg-white rounded-[1.75rem] sm:rounded-[2rem] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+            <!-- Modal Header -->
+            <div class="px-5 sm:px-8 py-4 sm:py-5 border-b border-ink-200 bg-ink-50 flex items-center justify-between gap-4 shrink-0">
+                <div class="min-w-0">
+                    <span id="assess-badge" class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-400">Asesmen Berpikir Kritis Facione</span>
+                    <h3 id="assess-modal-title" class="font-display font-bold text-lg sm:text-xl text-ink-900 truncate mt-0.5">Pre-Test Kerajaan Islam Nusantara</h3>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <div id="assess-timer-pill" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ink-900 text-white text-xs font-mono font-bold">
+                        <span>⏱</span>
+                        <span id="assess-timer-text">30:00</span>
+                    </div>
+                    <button type="button" id="assess-close-btn" aria-label="Tutup Asesmen" class="w-9 h-9 rounded-full border border-ink-200 bg-white flex items-center justify-center text-ink-700 hover:bg-ink-900 hover:text-white transition">✕</button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div id="assess-body" class="flex-1 overflow-y-auto p-5 sm:p-8">
+                <!-- SCREEN 1: INTRO & IDENTITAS -->
+                <div id="assess-screen-intro" class="space-y-6">
+                    <div class="rounded-3xl bg-ink-900 text-white p-6 sm:p-7 space-y-3">
+                        <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                            <span class="px-3 py-1 rounded-full bg-white/15">16 Soal Pilihan Ganda (A–E)</span>
+                            <span class="px-3 py-1 rounded-full bg-white/15">Waktu: 30 Menit</span>
+                            <span class="px-3 py-1 rounded-full bg-white/15">8 Kerajaan · 6 Indikator Facione</span>
+                        </div>
+                        <p id="assess-intro-desc" class="text-xs sm:text-sm text-white/80 leading-relaxed"></p>
+                    </div>
+
+                    <div class="rounded-2xl bg-ink-50 border border-ink-200 p-5 space-y-2.5">
+                        <h4 class="font-display font-bold text-xs uppercase tracking-[0.18em] text-ink-900">Petunjuk Pengerjaan</h4>
+                        <ol id="assess-instructions" class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-ink-600 leading-relaxed"></ol>
+                    </div>
+
+                    <form id="assess-identity-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                            <div class="sm:col-span-6">
+                                <label for="assess-nama" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">Nama Lengkap *</label>
+                                <input id="assess-nama" type="text" required placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label for="assess-kelas" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">Kelas *</label>
+                                <input id="assess-kelas" type="text" required placeholder="Contoh: X-1" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label for="assess-absen" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">No. Absen *</label>
+                                <input id="assess-absen" type="text" required placeholder="Contoh: 12" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
+                            </div>
+                        </div>
+
+                        <div id="assess-prev-result-box" class="hidden rounded-2xl border border-ink-200 bg-ink-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-400">Hasil Terakhir Tersimpan</span>
+                                <p id="assess-prev-result-text" class="text-xs sm:text-sm font-semibold text-ink-900 mt-0.5"></p>
+                            </div>
+                            <button type="button" id="assess-view-saved-btn" class="px-4 py-2 rounded-full border border-ink-900 text-xs font-bold text-ink-900 hover:bg-ink-900 hover:text-white transition shrink-0">
+                                Lihat Hasil Terakhir
+                            </button>
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+                            <button type="button" id="assess-cancel-intro" class="px-5 py-3 rounded-full border border-ink-200 text-xs font-semibold text-ink-600 hover:border-ink-900 hover:text-ink-900 transition">Batal</button>
+                            <button type="submit" class="px-7 py-3 rounded-full bg-ink-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-ink-700 transition shadow-sm">
+                                Mulai Mengerjakan →
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- SCREEN 2: ACTIVE QUIZ -->
+                <div id="assess-screen-quiz" class="hidden space-y-6">
+                    <!-- Student + Progress Strip -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-ink-200">
+                        <div class="text-xs text-ink-500">
+                            Peserta: <strong id="assess-student-label" class="text-ink-900"></strong>
+                        </div>
+                        <div class="text-xs font-semibold text-ink-700">
+                            Terjawab: <span id="assess-answered-count" class="font-mono font-bold text-ink-900">0 / 16</span>
+                        </div>
+                    </div>
+
+                    <!-- Number Grid Navigator (1-16) -->
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-400 mb-2">Navigasi Nomor Soal</p>
+                        <div id="assess-num-grid" class="grid grid-cols-8 sm:grid-cols-[repeat(16,minmax(0,1fr))] gap-1.5"></div>
+                    </div>
+
+                    <!-- Current Question Card -->
+                    <div class="rounded-3xl border border-ink-200 bg-white p-5 sm:p-7 space-y-5 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="assess-q-num" class="px-3 py-1 rounded-full bg-ink-900 text-white text-[11px] font-bold">Soal 1 / 16</span>
+                                <span id="assess-q-topic" class="px-3 py-1 rounded-full bg-ink-100 text-ink-700 text-[11px] font-semibold"></span>
+                            </div>
+                            <span id="assess-q-indicator" class="text-[11px] font-mono font-semibold text-ink-400"></span>
+                        </div>
+
+                        <!-- Stimulus -->
+                        <div class="rounded-2xl bg-ink-50 border-l-4 border-ink-900 p-4 sm:p-5">
+                            <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-ink-400 mb-1.5">Stimulus Sejarah</span>
+                            <p id="assess-q-stimulus" class="text-xs sm:text-sm text-ink-700 leading-relaxed text-justify-custom"></p>
+                        </div>
+
+                        <!-- Stem -->
+                        <p id="assess-q-stem" class="font-display font-semibold text-sm sm:text-base text-ink-900 leading-relaxed"></p>
+
+                        <!-- Options A-E -->
+                        <div id="assess-options" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Quiz Footer Nav -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button type="button" id="assess-prev-btn" class="px-5 py-2.5 rounded-full border border-ink-200 text-xs font-semibold text-ink-900 hover:border-ink-900 disabled:opacity-40 disabled:pointer-events-none transition">
+                            ← Sebelumnya
+                        </button>
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" id="assess-next-btn" class="px-6 py-2.5 rounded-full bg-ink-900 text-white text-xs font-bold hover:bg-ink-700 transition">
+                                Selanjutnya →
+                            </button>
+                            <button type="button" id="assess-submit-btn" class="px-6 py-2.5 rounded-full bg-ink-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-ink-700 transition shadow-sm">
+                                Selesai &amp; Kumpulkan ✓
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 3: RESULTS & FACIONE BREAKDOWN -->
+                <div id="assess-screen-result" class="hidden space-y-6">
+                    <!-- Score Hero -->
+                    <div class="rounded-3xl bg-ink-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div class="space-y-2">
+                            <span id="res-mode-label" class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Hasil Asesmen</span>
+                            <h4 id="res-student-name" class="font-display font-bold text-xl sm:text-2xl"></h4>
+                            <p id="res-meta" class="text-xs text-white/70"></p>
+                            <span id="res-category-badge" class="inline-block mt-1 px-4 py-1.5 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-wider"></span>
+                        </div>
+                        <div class="flex items-center gap-5 shrink-0">
+                            <div class="text-center px-6 py-4 rounded-2xl bg-white/10 border border-white/15">
+                                <span class="block text-[10px] uppercase tracking-widest text-white/60">Nilai Akhir</span>
+                                <span id="res-score" class="font-display font-bold text-4xl sm:text-5xl leading-none mt-1 block">0</span>
+                                <span id="res-correct-ratio" class="text-[11px] text-white/70 mt-1 block">0 / 16 Benar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Banner (if both Pre & Post done) -->
+                    <div id="res-compare-box" class="hidden rounded-2xl border border-ink-900 bg-ink-50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-400">Perbandingan Pre-Test vs Post-Test</span>
+                            <p id="res-compare-text" class="text-sm font-bold text-ink-900 mt-0.5"></p>
+                        </div>
+                        <span id="res-compare-delta" class="px-3.5 py-1.5 rounded-full bg-ink-900 text-white text-xs font-bold"></span>
+                    </div>
+
+                    <!-- 6 Facione Indicators Breakdown -->
+                    <div class="rounded-3xl border border-ink-200 bg-white p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h5 class="font-display font-bold text-sm uppercase tracking-wider text-ink-900">Profil 6 Indikator Berpikir Kritis (Facione)</h5>
+                            <span class="text-[11px] text-ink-400">Pedoman: ≥85 Sangat Kritis · 70–84 Kritis · 55–69 Cukup · &lt;55 Bimbingan</span>
+                        </div>
+                        <div id="res-indicators" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" id="res-copy-btn" class="px-5 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold hover:bg-ink-700 transition">
+                            Salin Ringkasan Hasil
+                        </button>
+                        <button type="button" id="res-download-btn" class="px-5 py-2.5 rounded-full border border-ink-900 text-ink-900 text-xs font-semibold hover:bg-ink-900 hover:text-white transition">
+                            Unduh Laporan (.txt) ↓
+                        </button>
+                        <button type="button" id="res-toggle-review-btn" class="px-5 py-2.5 rounded-full border border-ink-200 text-ink-900 text-xs font-semibold hover:border-ink-900 transition">
+                            Lihat Pembahasan (16 Soal)
+                        </button>
+                        <button type="button" id="res-retake-btn" class="px-5 py-2.5 rounded-full border border-ink-200 text-ink-600 text-xs font-semibold hover:border-ink-900 hover:text-ink-900 transition">
+                            Kerjakan Ulang
+                        </button>
+                    </div>
+
+                    <!-- Review & Pembahasan List (Toggleable) -->
+                    <div id="res-review-wrap" class="hidden space-y-3 pt-2">
+                        <h5 class="font-display font-bold text-sm uppercase tracking-wider text-ink-900">Pembahasan &amp; Kunci Jawaban</h5>
+                        <div id="res-review-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- MODAL 4: IMAGE / INFOGRAFIS LIGHTBOX       -->
     <!-- ========================================== -->
     <div id="modal-lightbox" class="modal-backdrop fixed inset-0 z-[80] bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Pratinjau Gambar">
@@ -3560,6 +3892,7 @@
                     { id: 'portofolio', key: 'portofolio' },
                     { id: 'menu-pertemuan', key: 'materi' },
                     { id: 'galeri-kerajaan', key: 'kerajaan' },
+                    { id: 'pendekatan-interdisipliner', key: 'interdisipliner' },
                 ];
                 for (const s of sections) {
                     const el = document.getElementById(s.id);
@@ -3573,6 +3906,23 @@
             window.addEventListener('scroll', updateActiveNav, { passive: true });
             window.addEventListener('hashchange', updateActiveNav);
             updateActiveNav();
+
+            /* 2b. Keep Home Anchor Links Inside Current HTML File (Works for index4.html & index.html) */
+            document.querySelectorAll('[data-home-link], a[href^="index.html#"]').forEach((link) => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href') || '';
+                    const hash = link.dataset.homeLink || (href.includes('#') ? '#' + href.split('#')[1] : '');
+                    if (!hash) return;
+                    e.preventDefault();
+                    if (view === 'home') {
+                        const targetEl = document.querySelector(hash);
+                        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+                        history.replaceState(null, '', window.location.pathname + hash);
+                    } else {
+                        window.location.href = window.location.pathname + hash;
+                    }
+                });
+            });
 
             /* 3. Mobile Menu Toggle */
             const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -3726,25 +4076,23 @@
                 requestAnimationFrame(tick);
             }
 
-            /* 6. Interactive Fanned 3-Card Deck */
+            /* 6. Interactive Fanned 4-Card Deck (Buku Digital + Pertemuan 1, 2, 3) */
             const deckCards = Array.from(document.querySelectorAll('[data-deck-card]'));
-            if (deckCards.length === 3) {
-                let order = [0, 1, 2];
+            if (deckCards.length === 4) {
+                let order = [0, 1, 2, 3];
                 const applyOrder = () => {
-                    const positions = ['left', 'center', 'right'];
                     order.forEach((cardIdx, posIdx) => {
-                        deckCards[cardIdx].dataset.pos = positions[posIdx];
+                        deckCards[cardIdx].dataset.pos = String(posIdx);
                     });
                 };
+                applyOrder();
                 deckCards.forEach((card) => {
                     const activate = () => {
                         const clicked = Number(card.dataset.deckCard);
-                        if (order[1] === clicked) return;
-                        if (order[0] === clicked) {
-                            order = [order[2], order[0], order[1]];
-                        } else if (order[2] === clicked) {
-                            order = [order[1], order[2], order[0]];
-                        }
+                        const currPos = order.indexOf(clicked);
+                        if (currPos === 1) return; // Already featured front-center
+                        const shift = (currPos - 1 + 4) % 4;
+                        order = [...order.slice(shift), ...order.slice(0, shift)];
                         applyOrder();
                     };
                     card.addEventListener('click', activate);
@@ -3793,11 +4141,24 @@
             });
             document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
                 backdrop.addEventListener('click', (e) => {
-                    if (e.target === backdrop) closeAllModals();
+                    if (e.target === backdrop) {
+                        if (backdrop.id === 'modal-assessment') {
+                            if (typeof handleCloseAssess === 'function') handleCloseAssess();
+                        } else {
+                            closeAllModals();
+                        }
+                    }
                 });
             });
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') closeAllModals();
+                if (e.key === 'Escape') {
+                    const assessOpen = document.getElementById('modal-assessment')?.classList.contains('is-open');
+                    if (assessOpen) {
+                        if (typeof handleCloseAssess === 'function') handleCloseAssess();
+                    } else {
+                        closeAllModals();
+                    }
+                }
             });
 
             const lbImg = document.getElementById('lightbox-img');
@@ -3829,6 +4190,840 @@
             document.querySelectorAll('[data-toast]').forEach((btn) => {
                 btn.addEventListener('click', () => showToast(btn.dataset.toast));
             });
+
+            /* 11. Interactive Pre-Test & Post-Test Facione Engine (16 Soal + Versi Acak) */
+            const PRETEST_QUESTIONS = [
+                {
+                    no: 1, topic: 'Kerajaan Samudra Pasai', indicator: 'Interpretation', level: 'C4', answer: 'A',
+                    stimulus: 'Kerajaan Samudra Pasai berdiri pada abad ke-13 di pesisir utara Aceh yang berhadapan langsung dengan Selat Malaka. Dalam aktivitas ekonominya, kesultanan ini mencetak dan menggunakan mata uang emas (dirham) yang mencantumkan nama penguasa setempat, sehingga transaksi tidak lagi bergantung sepenuhnya pada sistem barter.',
+                    stem: 'Berdasarkan stimulus tersebut, makna utama penerbitan mata uang dirham emas oleh Samudra Pasai dalam perspektif ekonomi dan politik adalah ...',
+                    options: {
+                        A: 'Menunjukkan kemajuan sistem perdagangan internasional sekaligus menegaskan kedaulatan dan identitas politik penguasa.',
+                        B: 'Menggambarkan upaya penguasa Pasai menghapuskan peran pelabuhan dagang agar pajak hanya ditarik dari sektor agraris.',
+                        C: 'Menunjukkan ketergantungan penuh Samudra Pasai pada sistem keuangan dan pemerintahan kerajaan-kerajaan di Eropa.',
+                        D: 'Menandakan bahwa masyarakat pesisir Aceh telah menolak seluruh komoditas pertanian dari wilayah pedalaman Sumatera.',
+                        E: 'Membuktikan bahwa Samudra Pasai mengisolasi diri dari jaringan dagang pedagang India, Arab, dan Tiongkok.'
+                    },
+                    explanation: 'Dirham emas berfungsi sebagai alat tukar standar dalam perdagangan internasional (ekonomi), sedangkan pencantuman nama penguasa pada mata uang menegaskan kewenangan dan identitas kedaulatan pemerintahan (politik).'
+                },
+                {
+                    no: 2, topic: 'Kerajaan Samudra Pasai', indicator: 'Evaluation', level: 'C5', answer: 'B',
+                    stimulus: 'Untuk merekonstruksi sejarah Samudra Pasai, sejarawan menggunakan bukti arkeologis berupa batu nisan Sultan Malik al-Saleh serta catatan perjalanan dan naskah klasik seperti Hikayat Raja-Raja Pasai. Namun, setiap jenis sumber sejarah memiliki karakteristik dan keterbatasan masing-masing.',
+                    stem: 'Langkah metodologis yang paling tepat untuk menilai kredibilitas kesimpulan sejarah mengenai hubungan perdagangan dan Islamisasi di Samudra Pasai adalah ...',
+                    options: {
+                        A: 'Mengabaikan seluruh naskah hikayat lokal karena hanya bukti fisik berupa mata uang yang dapat dipercaya dalam sejarah.',
+                        B: 'Membandingkan secara kritis bukti arkeologis, catatan perjalanan asing, dan naskah lokal guna membedakan fakta dan penafsiran.',
+                        C: 'Menyamakan seluruh penafsiran sejarawan modern sebagai fakta primer tanpa perlu verifikasi terhadap sumber sezaman.',
+                        D: 'Menyimpulkan proses Islamisasi semata-mata dari letak geografis Selat Malaka tanpa memeriksa bukti aktivitas pedagang.',
+                        E: 'Mengandalkan satu sumber tradisi lisan saja karena dianggap paling mewakili sudut pandang masyarakat asli Nusantara.'
+                    },
+                    explanation: 'Kajian sejarah kritis menuntut perbandingan lintas sumber (arkeologi, catatan perjalanan, naskah) untuk memverifikasi data dan membedakan fakta objektif dari penafsiran.'
+                },
+                {
+                    no: 3, topic: 'Kerajaan Malaka', indicator: 'Analysis', level: 'C4', answer: 'C',
+                    stimulus: 'Kesultanan Malaka terletak di pesisir barat Semenanjung Malaya yang menghubungkan Samudra Hindia dan Laut Cina Selatan. Pola angin monsun mengatur waktu pelayaran kapal dagang dari India, Arab, Persia, Nusantara, dan Cina, sementara pemerintah Malaka menerapkan tata kelola pelabuhan yang teratur.',
+                    stem: 'Keterkaitan sebab-akibat yang paling tepat antara faktor geografis dan kebijakan pemerintahan dalam mendorong kejayaan Malaka sebagai poros niaga abad ke-15 adalah ...',
+                    options: {
+                        A: 'Keberadaan angin monsun memutus komunikasi antara pedagang Muslim dari Gujarat dan masyarakat lokal Semenanjung Malaya.',
+                        B: 'Letak di muara Sungai Bertam membuat Malaka hanya mengandalkan pertanian padi untuk membiayai ekspansi militer ke Cina.',
+                        C: 'Posisi persinggahan angin monsun yang didukung keamanan dan tata kelola pelabuhan menumbuhkan kepercayaan pedagang lintas benua.',
+                        D: 'Pola angin monsun memaksa seluruh kapal dagang asing meninggalkan barang dagangannya secara gratis kepada pejabat bandar.',
+                        E: 'Kebijakan penutupan pelabuhan bagi pedagang non-Melayu membuat komoditas timah dan rempah hanya beredar di pasar lokal.'
+                    },
+                    explanation: 'Letak strategis di pertemuan angin monsun menjadi modal geografis, sedangkan regulasi dan keamanan pelabuhan menciptakan kepercayaan saudagar internasional sehingga Malaka tumbuh menjadi emporium utama.'
+                },
+                {
+                    no: 4, topic: 'Kerajaan Malaka', indicator: 'Explanation', level: 'C4', answer: 'E',
+                    stimulus: 'Pada tahun 1511, armada Portugis berhasil menaklukkan Kesultanan Malaka meskipun Malaka dikenal sebagai kerajaan maritim besar yang kaya. Kajian sejarah menyoroti adanya konflik internal antara Sultan Mahmud Syah dan Bendahara Seri Maharaja Tun Mutahir menjelang serangan tersebut.',
+                    stem: 'Penjelasan historis yang paling komprehensif mengenai jatuhnya Kesultanan Malaka ke tangan Portugis pada 1511 adalah ...',
+                    options: {
+                        A: 'Portugis menguasai Malaka karena seluruh pedagang Muslim di Asia Tenggara memilih mendukung monopoli perdagangan Eropa.',
+                        B: 'Penaklukan Portugis berhasil karena Sultan Mahmud Syah secara sukarela menyerahkan kendali Selat Malaka demi aliansi dagang.',
+                        C: 'Kejatuhan Malaka semata-mata disebabkan oleh ketiadaan senjata api di pelabuhan tanpa ada kaitan dengan kondisi pemerintahan istana.',
+                        D: 'Runtuhnya Malaka murni diakibatkan oleh krisis pangan berkepanjangan setelah Dinasti Ming memutus hubungan diplomatik.',
+                        E: 'Kejatuhan Malaka dipicu oleh kombinasi perpecahan politik internal yang melemahkan soliditas pertahanan serta keunggulan operasi laut dan ambisi monopoli Portugis.'
+                    },
+                    explanation: 'Peristiwa sejarah bersifat multikausal: konflik elite internal melemahkan persatuan pertahanan Malaka saat menghadapi keunggulan militer laut dan kepentingan ekonomi Portugis.'
+                },
+                {
+                    no: 5, topic: 'Kerajaan Aceh Darussalam', indicator: 'Inference', level: 'C4', answer: 'E',
+                    stimulus: 'Setelah Portugis menguasai Malaka pada tahun 1511 dan menerapkan monopoli perdagangan, para pedagang Muslim dari Arab, India, Persia, dan Nusantara mengalihkan jalur pelayarannya. Di bawah Sultan Ali Mughayat Syah hingga puncak kejayaan Sultan Iskandar Muda (1607–1636), Aceh menguasai wilayah penghasil lada serta menjalin hubungan diplomatik dengan Kesultanan Utsmaniyah.',
+                    stem: 'Kesimpulan logis yang paling tepat ditarik dari dinamika geopolitik di kawasan Selat Malaka pasca-1511 tersebut adalah ...',
+                    options: {
+                        A: 'Kejatuhan Malaka menyebabkan seluruh jaringan perdagangan maritim di bagian barat Nusantara terhenti total selama abad ke-16.',
+                        B: 'Kebijakan diplomasi luar negeri Aceh hanya bertujuan untuk mengisolasi masyarakat Aceh dari pengaruh ulama Timur Tengah.',
+                        C: 'Hubungan Aceh dengan Kesultanan Utsmaniyah membuktikan bahwa Aceh tidak memiliki komoditas lokal yang bernilai ekonomi tinggi.',
+                        D: 'Penguasaan Portugis di Malaka membuat Sultan Iskandar Muda memilih memindahkan pusat perdagangan Aceh ke pedalaman pegunungan.',
+                        E: 'Monopoli Portugis di Malaka justru mempercepat kebangkitan Aceh sebagai pusat perdagangan lada alternatif dan kekuatan diplomasi Islam global.'
+                    },
+                    explanation: 'Beralihnya pedagang Muslim dari Malaka ke bandar Aceh, dipadukan dengan kontrol wilayah lada dan diplomasi dengan Utsmaniyah, menjadikan Aceh kekuatan ekonomi-politik utama di barat Nusantara.'
+                },
+                {
+                    no: 6, topic: 'Kerajaan Aceh Darussalam', indicator: 'Interpretation', level: 'C4', answer: 'E',
+                    stimulus: 'Pada abad ke-17, Kesultanan Aceh Darussalam melahirkan ulama besar seperti Hamzah Fansuri, Syamsuddin as-Sumatrani, Nuruddin ar-Raniri, dan Abdurrauf as-Singkili. Selain itu, setelah wafatnya Sultan Iskandar Thani, Aceh dipimpin oleh penguasa perempuan, yakni Sultanah Tajul Alam Safiatuddin Syah (1641–1675).',
+                    stem: 'Berdasarkan fakta sejarah tersebut, gambaran yang paling tepat mengenai karakteristik peradaban Kesultanan Aceh Darussalam pada abad ke-17 adalah ...',
+                    options: {
+                        A: 'Munculnya empat ulama besar menandakan bahwa seluruh tradisi lokal masyarakat Aceh dihapuskan secara paksa oleh kesultanan.',
+                        B: 'Kehidupan politik Aceh sepenuhnya dikendalikan oleh kekuatan militer tanpa melibatkan kontribusi pemikiran para ulama istana.',
+                        C: 'Kepemimpinan Sultanah Tajul Alam Safiatuddin Syah membuktikan bahwa hukum Islam tidak lagi dijadikan rujukan dalam pemerintahan Aceh.',
+                        D: 'Perkembangan ilmu pengetahuan di Aceh hanya berlangsung secara tertutup tanpa ada interaksi dengan jaringan ulama internasional.',
+                        E: 'Aceh berkembang sebagai pusat intelektual Islam kosmopolitan yang terbuka pada jaringan keilmuan global serta mengakui peran penting perempuan dalam politik.'
+                    },
+                    explanation: 'Hadirnya ulama terkemuka yang terhubung dengan jaringan keilmuan dunia Islam serta naiknya Sultanah Safiatuddin Syah menunjukkan kematangan intelektual dan peran penting perempuan dalam politik Aceh.'
+                },
+                {
+                    no: 7, topic: 'Kerajaan Demak', indicator: 'Analysis', level: 'C4', answer: 'C',
+                    stimulus: 'Kesultanan Demak berdiri di pesisir utara Jawa yang dahulu berada di sekitar Selat Muria. Wilayah pesisirnya terhubung dengan pelabuhan Jepara dan Tuban, sementara kawasan pedalamannya menghasilkan beras dalam jumlah besar. Di sisi lain, Raden Patah membangun kemitraan erat dengan para ulama dan Wali Songo.',
+                    stem: 'Analisis yang paling tepat mengenai faktor pendorong utama kebangkitan Kesultanan Demak sebagai pusat kekuatan baru pasca-kemunduran Majapahit adalah ...',
+                    options: {
+                        A: 'Bantuan pasukan bersenjata dari kerajaan-kerajaan di Sumatera untuk mengalahkan seluruh kadipaten pesisir utara Jawa.',
+                        B: 'Keterisolasian wilayah Demak dari jalur perdagangan laut Jawa sehingga terhindar dari persaingan ekonomi antarbandar.',
+                        C: 'Sinergi antara jalur pelayaran Selat Muria, integrasi produksi beras pedalaman dengan pelabuhan pesisir, serta legitimasi sosial-keagamaan dari Wali Songo.',
+                        D: 'Penguasaan mutlak jalur rempah di Kepulauan Maluku melalui perjanjian dagang eksklusif antara Raden Patah dan Portugis.',
+                        E: 'Penghapusan seluruh aktivitas pertanian di pedalaman Jawa agar masyarakat beralih sepenuhnya menjadi pelaut.'
+                    },
+                    explanation: 'Kejayaan Demak ditopang oleh keunggulan sosio-ekologis (Selat Muria dan surplus beras pedalaman yang didistribusikan melalui pelabuhan pesisir) serta kolaborasi erat antara penguasa (Raden Patah) dan ulama (Wali Songo).'
+                },
+                {
+                    no: 8, topic: 'Kerajaan Demak', indicator: 'Inference', level: 'C4', answer: 'B',
+                    stimulus: 'Setelah Sultan Trenggana wafat pada tahun 1546 dalam ekspedisi ke Jawa Timur, terjadi persaingan tajam di lingkungan keluarga kerajaan Demak yang melibatkan pembunuhan Pangeran Sekar dan Sunan Prawata, hingga perebutan takhta oleh Arya Penangsang. Konflik ini berakhir setelah Hadiwijaya mengalahkan Arya Penangsang dan memindahkan pusat kekuasaan ke Pajang.',
+                    stem: 'Dampak strategis jangka panjang yang dapat disimpulkan dari konflik suksesi internal Kesultanan Demak tersebut adalah ...',
+                    options: {
+                        A: 'Meningkatnya kerja sama militer antara Kesultanan Demak dan VOC dalam menguasai perdagangan beras Nusantara.',
+                        B: 'Melemahnya hegemoni politik maritim pesisir utara Jawa dan bergesernya pusat kekuasaan Islam Jawa menuju wilayah pedalaman.',
+                        C: 'Menguatnya ekspedisi laut Demak untuk merebut kembali Malaka dari kekuasaan Portugis pada pertengahan abad ke-16.',
+                        D: 'Terbentuknya sistem pemerintahan federasi maritim yang menyatukan seluruh pelabuhan Jawa di bawah kendali Arya Penangsang.',
+                        E: 'Berakhirnya seluruh peran pesantren dan masjid sebagai pusat penyebaran agama Islam di Pulau Jawa.'
+                    },
+                    explanation: 'Konflik keluarga kerajaan melemahkan struktur politik Demak hingga akhirnya pusat kekuasaan berpindah ke Pajang di pedalaman, menandai pergeseran orientasi kekuasaan Jawa dari pesisir ke pedalaman.'
+                },
+                {
+                    no: 9, topic: 'Kerajaan Mataram Islam', indicator: 'Evaluation', level: 'C5', answer: 'C',
+                    stimulus: 'Pada masa Sultan Agung (1613–1645), Mataram Islam menolak keras kehadiran VOC di Batavia dan memadukan budaya Jawa-Islam seperti kalender Jawa-Islam (1633). Namun, pada masa Amangkurat I dan Amangkurat II, kebijakan sentralisasi yang keras terhadap penguasa daerah serta ketergantungan pada bantuan VOC untuk meredam pemberontakan Trunojoyo memperbesar campur tangan asing hingga berujung pada Perjanjian Giyanti (1755).',
+                    stem: 'Evaluasi historis yang paling tepat terhadap perubahan arah kebijakan politik Mataram Islam pasca-Sultan Agung adalah ...',
+                    options: {
+                        A: 'Kegagalan serangan Sultan Agung ke Batavia pada 1628–1629 menjadi penyebab tunggal pecahnya Mataram menjadi Surakarta dan Yogyakarta.',
+                        B: 'Kebijakan sentralisasi Amangkurat I terbukti paling efektif dalam menghilangkan seluruh konflik suksesi keluarga keraton.',
+                        C: 'Sentralisasi kekuasaan yang mengabaikan aspirasi daerah dan pelibatan VOC dalam konflik internal justru menggerus kedaulatan hingga memecah Mataram.',
+                        D: 'Kerja sama dengan VOC sejak tahun 1646 berhasil mengembalikan kedaulatan penuh pelabuhan pesisir utara kepada raja-raja Mataram.',
+                        E: 'Perjanjian Giyanti 1755 merupakan strategi politik Mataram untuk memperluas wilayah kekuasaan hingga ke luar Pulau Jawa.'
+                    },
+                    explanation: 'Pemusatan administrasi yang kaku memicu ketidakpuasan elite daerah (pemberontakan Trunojoyo), sementara ketergantungan pada bantuan VOC membuka campur tangan asing hingga memecah Mataram melalui Perjanjian Giyanti 1755.'
+                },
+                {
+                    no: 10, topic: 'Kerajaan Mataram Islam', indicator: 'Self-Regulation', level: 'C5', answer: 'C',
+                    stimulus: 'Kebudayaan Mataram Islam menunjukkan integrasi erat antara nilai keislaman dan tradisi lokal Jawa, seperti perayaan Grebeg Maulud dan Grebeg Syawal dengan gunungan hasil bumi, karya Sastra Gending, serta peran pesantren, langgar, dan surau dalam membina moral dan solidaritas sosial masyarakat.',
+                    stem: 'Jika direfleksikan dalam kehidupan masyarakat Indonesia yang majemuk saat ini, sikap kritis dan konstruktif yang paling relevan dari warisan budaya Mataram Islam tersebut adalah ...',
+                    options: {
+                        A: 'Menolak seluruh tradisi budaya daerah karena dianggap bertentangan secara mutlak dengan perkembangan ilmu pengetahuan modern.',
+                        B: 'Menganggap akulturasi budaya hanya relevan pada masa kerajaan tradisional dan tidak lagi dibutuhkan di era globalisasi.',
+                        C: 'Menghindari sikap eksklusif dengan memandang kearifan lokal dan nilai keagamaan sebagai unsur yang dapat berdialog untuk memperkuat solidaritas sosial.',
+                        D: 'Memaksakan penyeragaman tradisi budaya Jawa kepada seluruh daerah di Indonesia agar tercipta identitas nasional tunggal.',
+                        E: 'Memisahkan lembaga pendidikan keagamaan sepenuhnya dari kehidupan sosial masyarakat agar tidak terpengaruh budaya lokal.'
+                    },
+                    explanation: 'Indikator Self-Regulation melatih peserta didik merefleksikan bias eksklusivisme dan menerapkan semangat harmoni nilai keagamaan dengan kearifan lokal dalam kehidupan multikultural masa kini.'
+                },
+                {
+                    no: 11, topic: 'Kerajaan Banten', indicator: 'Analysis', level: 'C4', answer: 'B',
+                    stimulus: 'Terletak strategis di tepi Selat Sunda, Kesultanan Banten tumbuh menjadi pusat perdagangan lada internasional. Pada masa Sultan Ageng Tirtayasa (1651–1683), Banten membuka pelabuhannya secara bebas bagi pedagang berbagai bangsa untuk mencegah ketergantungan pada satu kekuatan dagang, sekaligus memperkuat irigasi pertanian dan pertahanan kerajaan.',
+                    stem: 'Analisis yang paling tepat mengenai hubungan antara kebijakan ekonomi Sultan Ageng Tirtayasa dan ketegangan politik dengan VOC adalah ...',
+                    options: {
+                        A: 'Persaingan Banten dan VOC hanya berkaitan dengan sengketa batas wilayah pedalaman tanpa menyangkut jalur perdagangan Selat Sunda.',
+                        B: 'Kebijakan perdagangan bebas Banten secara langsung mengancam ambisi monopoli lada VOC sehingga memicu persaingan ekonomi-politik yang tajam.',
+                        C: 'VOC mendukung penuh kebijakan perdagangan bebas Banten asalkan Sultan Ageng Tirtayasa bersedia memindahkan keraton ke Batavia.',
+                        D: 'Penguatan sektor irigasi pertanian membuat Banten menghentikan ekspor lada dan tidak lagi membutuhkan pelabuhan di Selat Sunda.',
+                        E: 'Pembukaan pelabuhan bagi pedagang asing melemahkan pendapatan Banten sehingga sultan terpaksa meminta perlindungan militer VOC.'
+                    },
+                    explanation: 'Kemandirian ekonomi Banten melalui kebijakan pelabuhan bebas bagi banyak bangsa bertentangan langsung dengan kepentingan monopoli VOC, membuktikan keterkaitan erat ekonomi dan kedaulatan politik.'
+                },
+                {
+                    no: 12, topic: 'Kerajaan Banten', indicator: 'Self-Regulation', level: 'C5', answer: 'A',
+                    stimulus: 'Kejayaan Kesultanan Banten mulai merosot ketika terjadi konflik internal antara Sultan Ageng Tirtayasa dan putranya, Sultan Haji. VOC memanfaatkan perbedaan kepentingan tersebut dengan mendukung Sultan Haji, yang akhirnya memberi VOC dominasi atas perdagangan lada dan urusan pemerintahan hingga kekuasaan kesultanan dihapuskan pada tahun 1813.',
+                    stem: 'Pelajaran reflektif yang paling esensial dari peristiwa kemunduran Kesultanan Banten bagi pengelolaan kedaulatan bangsa di masa kini dan masa depan adalah ...',
+                    options: {
+                        A: 'Persatuan internal dan kemandirian ekonomi harus dijaga agar perpecahan domestik tidak dimanfaatkan pihak luar untuk menguasai kepentingan strategis nasional.',
+                        B: 'Kerja sama ekonomi dengan pihak asing tidak perlu diatur oleh regulasi kedaulatan karena pasar bebas selalu menguntungkan pihak lokal.',
+                        C: 'Kedaulatan suatu negara hanya ditentukan oleh letak geografis yang strategis tanpa memerlukan kepemimpinan yang solid dan visioner.',
+                        D: 'Konflik antargenerasi pemimpin merupakan hal wajar yang selalu membawa keuntungan strategis jika diselesaikan dengan bantuan kekuatan asing.',
+                        E: 'Negara berkembang sebaiknya menutup diri secara total dari perdagangan internasional agar terhindar dari segala bentuk persaingan ekonomi.'
+                    },
+                    explanation: 'Refleksi sejarah Banten menegaskan pentingnya persatuan internal, kepemimpinan visioner, kemandirian ekonomi, serta kewaspadaan terhadap campur tangan asing dalam politik dan ekonomi.'
+                },
+                {
+                    no: 13, topic: 'Kerajaan Gowa-Tallo', indicator: 'Evaluation', level: 'C5', answer: 'D',
+                    stimulus: 'Setelah Raja Tallo dan Raja Gowa ke-14 (Sultan Alauddin) memeluk Islam melalui dakwah Datuk ri Bandang, proses Islamisasi menyebar ke kerajaan-kerajaan Bugis di pedalaman. Namun, penolakan beberapa kerajaan tetangga memicu serangkaian perang yang dikenal sebagai Musu Selleng (1608–1611) terhadap Sidenreng, Soppeng, Wajo, dan Bone.',
+                    stem: 'Penilaian historis yang paling objektif dan kritis dalam memahami peristiwa Musu Selleng di Sulawesi Selatan adalah ...',
+                    options: {
+                        A: 'Seluruh proses penyebaran Islam di Sulawesi Selatan berlangsung tanpa pernah melibatkan gesekan politik antarkerajaan lokal.',
+                        B: 'Peristiwa Musu Selleng murni merupakan konflik dagang antara pedagang Eropa dan kerajaan-kerajaan Bugis di pedalaman.',
+                        C: 'Keterlibatan unsur politik dalam Musu Selleng membuktikan bahwa para ulama seperti Datuk Tallua tidak memiliki peran apa pun di Gowa-Tallo.',
+                        D: 'Islamisasi di Sulawesi Selatan tidak dapat dilihat secara tunggal sebagai dakwah semata, melainkan berkelindan dengan dinamika politik dan ekspansi kekuasaan Gowa-Tallo.',
+                        E: 'Penolakan kerajaan-kerajaan Bugis terhadap ajakan Gowa disebabkan oleh larangan VOC terhadap aktivitas pelayaran di Makassar.'
+                    },
+                    explanation: 'Pendekatan interdisipliner menilai Musu Selleng secara kritis: penyebaran agama Islam pada periode tersebut berlangsung bersamaan dengan kepentingan politik dan perluasan hegemoni Gowa-Tallo.'
+                },
+                {
+                    no: 14, topic: 'Kerajaan Gowa-Tallo', indicator: 'Explanation', level: 'C4', answer: 'D',
+                    stimulus: 'Pelabuhan Somba Opu menjadikan Makassar sebagai bandar internasional penghubung perdagangan Indonesia bagian barat dan timur yang terbuka bagi pedagang asing. Sultan Hasanuddin gigih mempertahankan kebebasan perdagangan tersebut dari tuntutan monopoli VOC, hingga pecah perang yang melibatkan dukungan Arung Palakka dari Bone dan berujung pada Perjanjian Bongaya (1667).',
+                    stem: 'Alasan rasional yang paling tepat menjelaskan mengapa VOC memandang penaklukan Gowa-Tallo dan Benteng Somba Opu sebagai prioritas strategis adalah ...',
+                    options: {
+                        A: 'Wilayah Makassar merupakan satu-satunya daerah penghasil tanaman cengkih dan pala terbesar di seluruh kepulauan Nusantara.',
+                        B: 'Sultan Hasanuddin melarang seluruh kapal dagang dari Jawa dan Sumatera singgah di perairan Sulawesi Selatan.',
+                        C: 'Benteng Somba Opu berada di jalur utama Selat Malaka yang memutus akses pelayaran VOC menuju India dan Eropa.',
+                        D: 'Keterbukaan Pelabuhan Somba Opu sebagai bandar dagang bebas meruntuhkan upaya VOC memonopoli jalur rempah dari Indonesia timur.',
+                        E: 'Kerajaan Gowa-Tallo menolak seluruh bentuk interaksi sosial dan pertukaran budaya dengan pedagang dari luar Sulawesi.'
+                    },
+                    explanation: 'Makassar dengan Pelabuhan Somba Opu berfungsi sebagai bandar dagang bebas internasional yang menjadi celah bagi pedagang luar untuk membeli rempah di luar monopoli VOC.'
+                },
+                {
+                    no: 15, topic: 'Kerajaan Ternate dan Tidore', indicator: 'Interpretation', level: 'C4', answer: 'A',
+                    stimulus: 'Kedekatan geografis Ternate dan Tidore di Kepulauan Maluku Utara memicu persaingan pengaruh politik dan perdagangan cengkih. Pada abad ke-16, persaingan ini semakin kompleks ketika Ternate menjalin aliansi dengan Portugis dan Tidore bersekutu dengan Spanyol, sebelum akhirnya ketegangan memuncak lewat pembunuhan Sultan Khairun (1570) dan pengusiran Portugis oleh Sultan Baabullah (1575).',
+                    stem: 'Makna utama yang tergambar dari pola hubungan antara Ternate-Tidore dengan bangsa Eropa pada abad ke-16 tersebut adalah ...',
+                    options: {
+                        A: 'Aliansi dengan kekuatan Eropa awalnya dimanfaatkan penguasa lokal untuk unggul dalam persaingan regional, namun berisiko tinggi menggerogoti kedaulatan kesultanan.',
+                        B: 'Kerajaan Ternate dan Tidore tidak memiliki struktur politik lokal sebelum bangsa Eropa membangun benteng di Maluku.',
+                        C: 'Persaingan Ternate dan Tidore sepenuhnya dipicu oleh perbedaan agama setelah kedatangan pedagang Arab dan Persia.',
+                        D: 'Perlawanan Sultan Baabullah pada 1570–1575 membuktikan bahwa Ternate tidak pernah menjalin hubungan dagang dengan pihak asing.',
+                        E: 'Kedatangan Portugis dan Spanyol berhasil mendamaikan persaingan ekonomi antara Ternate dan Tidore secara permanen.'
+                    },
+                    explanation: 'Aliansi dengan bangsa Eropa memberi dukungan militer dan dagang jangka pendek dalam persaingan lokal, tetapi campur tangan dan ambisi monopoli Eropa pada akhirnya bertentangan dengan kedaulatan lokal.'
+                },
+                {
+                    no: 16, topic: 'Kerajaan Ternate dan Tidore', indicator: 'Inference', level: 'C4', answer: 'D',
+                    stimulus: 'Menghadapi campur tangan Belanda dalam pergantian penguasa serta monopoli perdagangan rempah yang merugikan rakyat Tidore, Sultan Nuku tidak hanya mengandalkan pertempuran fisik. Ia membangun jaringan dukungan lintas wilayah dan budaya bersama masyarakat Maluku dan Papua, serta memanfaatkan persaingan kolonial dengan menjalin hubungan bersama Inggris hingga berhasil merebut Tidore pada 1797.',
+                    stem: 'Kesimpulan yang paling tepat mengenai karakter perjuangan Sultan Nuku dalam mempertahankan kedaulatan Tidore adalah ...',
+                    options: {
+                        A: 'Kemenangan Sultan Nuku pada 1797 disebabkan oleh keputusan sukarela Belanda meninggalkan seluruh perdagangan rempah di Nusantara.',
+                        B: 'Strategi diplomasi Sultan Nuku menunjukkan bahwa perlawanan bersenjata tidak pernah terjadi di perairan Maluku pada akhir abad ke-18.',
+                        C: 'Perlawanan rakyat Maluku hanya dapat berhasil apabila seluruh kerajaan lokal tunduk sepenuhnya di bawah kekuasaan pemerintah kolonial Inggris.',
+                        D: 'Keberhasilan perlawanan terhadap kolonialisme ditentukan oleh perpaduan solidaritas lintas budaya, kecerdikan diplomasi, penguasaan informasi, dan pemanfaatan rivalitas kekuatan asing.',
+                        E: 'Sultan Nuku hanya memusatkan kekuatannya di dalam Pulau Tidore tanpa membangun jejaring komunikasi dengan wilayah Papua dan sekitarnya.'
+                    },
+                    explanation: 'Perjuangan Sultan Nuku menunjukkan bahwa mempertahankan kedaulatan melawan kolonialisme menuntut kecerdasan geopolitik: diplomasi, aliansi lintas etnis/wilayah (Maluku-Papua), dan memanfaatkan persaingan Belanda-Inggris.'
+                }
+            ];
+
+            // Post-Test (Versi Acak / Bolak-Balik) — Urutan Nomor & Opsi Persis Sesuai Bagian 3 & 4 Dokumen Asesmen Facione
+            const POSTTEST_MAP = [
+                { postNo: 1,  preIdx: 6,  order: ['A', 'C', 'B', 'E', 'D'], answer: 'B' },
+                { postNo: 2,  preIdx: 0,  order: ['E', 'C', 'A', 'B', 'D'], answer: 'C' },
+                { postNo: 3,  preIdx: 10, order: ['D', 'A', 'C', 'B', 'E'], answer: 'D' },
+                { postNo: 4,  preIdx: 5,  order: ['E', 'A', 'B', 'C', 'D'], answer: 'A' },
+                { postNo: 5,  preIdx: 15, order: ['E', 'C', 'B', 'A', 'D'], answer: 'E' },
+                { postNo: 6,  preIdx: 11, order: ['B', 'E', 'A', 'C', 'D'], answer: 'C' },
+                { postNo: 7,  preIdx: 8,  order: ['A', 'E', 'D', 'C', 'B'], answer: 'D' },
+                { postNo: 8,  preIdx: 4,  order: ['A', 'D', 'C', 'E', 'B'], answer: 'D' },
+                { postNo: 9,  preIdx: 9,  order: ['E', 'C', 'D', 'A', 'B'], answer: 'B' },
+                { postNo: 10, preIdx: 12, order: ['E', 'D', 'B', 'A', 'C'], answer: 'B' },
+                { postNo: 11, preIdx: 1,  order: ['E', 'A', 'C', 'D', 'B'], answer: 'E' },
+                { postNo: 12, preIdx: 3,  order: ['E', 'C', 'D', 'B', 'A'], answer: 'A' },
+                { postNo: 13, preIdx: 14, order: ['D', 'B', 'E', 'C', 'A'], answer: 'E' },
+                { postNo: 14, preIdx: 2,  order: ['A', 'C', 'D', 'B', 'E'], answer: 'B' },
+                { postNo: 15, preIdx: 7,  order: ['B', 'D', 'A', 'C', 'E'], answer: 'A' },
+                { postNo: 16, preIdx: 13, order: ['E', 'C', 'D', 'A', 'B'], answer: 'C' }
+            ];
+            const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+            const POSTTEST_QUESTIONS = POSTTEST_MAP.map((m) => {
+                const src = PRETEST_QUESTIONS[m.preIdx];
+                const shuffledOptions = {};
+                LETTERS.forEach((ltr, idx) => {
+                    shuffledOptions[ltr] = src.options[m.order[idx]];
+                });
+                return {
+                    no: m.postNo,
+                    topic: src.topic,
+                    indicator: src.indicator,
+                    level: src.level,
+                    stimulus: src.stimulus,
+                    stem: src.stem,
+                    options: shuffledOptions,
+                    answer: m.answer,
+                    explanation: src.explanation
+                };
+            });
+
+            const STORAGE_KEY_PRE = 'nusantara_facione_pretest_v1';
+            const STORAGE_KEY_POST = 'nusantara_facione_postest_v1';
+            const STORAGE_KEY_PROFILE = 'nusantara_facione_profile_v1';
+
+            const assessModal = document.getElementById('modal-assessment');
+            const assessBadge = document.getElementById('assess-badge');
+            const assessTitle = document.getElementById('assess-modal-title');
+            const assessTimerPill = document.getElementById('assess-timer-pill');
+            const assessTimerText = document.getElementById('assess-timer-text');
+            const assessIntroDesc = document.getElementById('assess-intro-desc');
+            const assessInstructions = document.getElementById('assess-instructions');
+            const assessScreenIntro = document.getElementById('assess-screen-intro');
+            const assessScreenQuiz = document.getElementById('assess-screen-quiz');
+            const assessScreenResult = document.getElementById('assess-screen-result');
+            const assessIdentityForm = document.getElementById('assess-identity-form');
+            const assessNama = document.getElementById('assess-nama');
+            const assessKelas = document.getElementById('assess-kelas');
+            const assessAbsen = document.getElementById('assess-absen');
+            const assessPrevResultBox = document.getElementById('assess-prev-result-box');
+            const assessPrevResultText = document.getElementById('assess-prev-result-text');
+            const assessViewSavedBtn = document.getElementById('assess-view-saved-btn');
+            const assessBody = document.getElementById('assess-body');
+
+            let assessState = {
+                mode: 'pretest',
+                questions: PRETEST_QUESTIONS,
+                currentIdx: 0,
+                answers: {},
+                student: { nama: '', kelas: '', absen: '' },
+                remainingSec: 1800,
+                timerId: null,
+                isRunning: false,
+                lastResult: null
+            };
+
+            const getSavedResult = (mode) => {
+                try {
+                    const raw = localStorage.getItem(mode === 'pretest' ? STORAGE_KEY_PRE : STORAGE_KEY_POST);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (_) { return null; }
+            };
+
+            const getCategory = (score) => {
+                if (score >= 85) return { label: 'Sangat Kritis', desc: '85–100' };
+                if (score >= 70) return { label: 'Kritis', desc: '70–84' };
+                if (score >= 55) return { label: 'Cukup Kritis', desc: '55–69' };
+                return { label: 'Perlu Bimbingan', desc: '< 55' };
+            };
+
+            const formatTime = (sec) => {
+                const m = Math.floor(sec / 60);
+                const s = sec % 60;
+                return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            };
+
+            const stopAssessTimer = () => {
+                if (assessState.timerId) {
+                    clearInterval(assessState.timerId);
+                    assessState.timerId = null;
+                }
+                assessState.isRunning = false;
+                if (assessTimerPill) {
+                    assessTimerPill.classList.add('hidden');
+                    assessTimerPill.classList.remove('flex');
+                }
+            };
+
+            const refreshHomeAssessmentBadges = () => {
+                const pre = getSavedResult('pretest');
+                const post = getSavedResult('postest');
+                const preBadge = document.getElementById('badge-score-pretest');
+                const postBadge = document.getElementById('badge-score-postest');
+                const strip = document.getElementById('assessment-summary-strip');
+                const stripText = document.getElementById('assessment-summary-text');
+
+                if (preBadge) {
+                    if (pre) {
+                        preBadge.textContent = `Nilai: ${pre.score} (${pre.category})`;
+                        preBadge.classList.remove('hidden');
+                    } else {
+                        preBadge.classList.add('hidden');
+                    }
+                }
+                if (postBadge) {
+                    if (post) {
+                        postBadge.textContent = `Nilai: ${post.score} (${post.category})`;
+                        postBadge.classList.remove('hidden');
+                    } else {
+                        postBadge.classList.add('hidden');
+                    }
+                }
+                if (strip && stripText) {
+                    if (pre || post) {
+                        strip.classList.remove('hidden');
+                        if (pre && post) {
+                            const diff = Number((post.score - pre.score).toFixed(1));
+                            const sign = diff > 0 ? '+' : '';
+                            stripText.textContent = `${post.student.nama} (${post.student.kelas}) — Pre-Test: ${pre.score} → Post-Test: ${post.score} (${sign}${diff} poin)`;
+                        } else if (pre) {
+                            stripText.textContent = `${pre.student.nama} (${pre.student.kelas}) — Pre-Test selesai: Nilai ${pre.score} (${pre.correct}/16 Benar · ${pre.category}). Lanjutkan mempelajari materi, lalu kerjakan Post-Test.`;
+                        } else {
+                            stripText.textContent = `${post.student.nama} (${post.student.kelas}) — Post-Test selesai: Nilai ${post.score} (${post.correct}/16 Benar · ${post.category}).`;
+                        }
+                    } else {
+                        strip.classList.add('hidden');
+                    }
+                }
+            };
+            refreshHomeAssessmentBadges();
+
+            const showAssessScreen = (screenName) => {
+                if (assessScreenIntro) assessScreenIntro.classList.toggle('hidden', screenName !== 'intro');
+                if (assessScreenQuiz) assessScreenQuiz.classList.toggle('hidden', screenName !== 'quiz');
+                if (assessScreenResult) assessScreenResult.classList.toggle('hidden', screenName !== 'result');
+                if (assessBody) assessBody.scrollTop = 0;
+            };
+
+            const openAssessment = (mode) => {
+                stopAssessTimer();
+                assessState.mode = mode;
+                assessState.questions = mode === 'pretest' ? PRETEST_QUESTIONS : POSTTEST_QUESTIONS;
+                assessState.currentIdx = 0;
+                assessState.answers = {};
+                assessState.remainingSec = 1800;
+
+                const isPre = mode === 'pretest';
+                if (assessBadge) assessBadge.textContent = isPre ? 'BAGIAN 2 · LAYAR DEPAN · ASESMEN AWAL' : 'BAGIAN 3 · HALAMAN AKHIR · VERSI ACAK';
+                if (assessTitle) assessTitle.textContent = isPre ? 'Soal Pre-Test Keterampilan Berpikir Kritis (Facione)' : 'Soal Post-Test Keterampilan Berpikir Kritis (Versi Acak)';
+                if (assessIntroDesc) {
+                    assessIntroDesc.textContent = isPre
+                        ? 'Kerjakan Pre-Test ini sebelum mempelajari materi 8 Kerajaan Islam di Nusantara untuk memetakan kemampuan awal berpikir kritis Anda berdasarkan 6 indikator Facione.'
+                        : 'Kerjakan Post-Test ini setelah menyelesaikan seluruh materi dan aktivitas pembelajaran. Urutan nomor soal dan pilihan jawaban telah diacak dari versi Pre-Test.';
+                }
+                if (assessInstructions) {
+                    const steps = isPre
+                        ? [
+                            'Isilah identitas diri (Nama Lengkap, Kelas, dan Nomor Absen) pada kolom yang tersedia sebelum memulai.',
+                            'Bacalah setiap stimulus (kutipan sejarah/studi kasus) dan pokok soal dengan cermat.',
+                            'Pilihlah satu jawaban yang paling tepat di antara opsi A, B, C, D, atau E berdasarkan penalaran kritis Anda.',
+                            'Kerjakan soal secara mandiri dan jujur untuk mengukur pemahaman awal Anda terhadap materi Kerajaan Islam di Nusantara.'
+                        ]
+                        : [
+                            'Isilah identitas diri (Nama Lengkap, Kelas, dan Nomor Absen) dengan lengkap dan benar.',
+                            'Soal Post-Test dirancang untuk mengukur peningkatan keterampilan berpikir kritis Anda setelah mempelajari seluruh bahan ajar digital.',
+                            'Bacalah kembali setiap stimulus dan opsi jawaban dengan teliti karena urutan soal dan pilihan jawaban telah diacak.',
+                            'Pilihlah satu jawaban yang paling tepat (A, B, C, D, atau E), lalu periksa kembali sebelum mengumpulkan.'
+                        ];
+                    assessInstructions.innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+                }
+
+                // Prefill saved student profile
+                try {
+                    const prof = JSON.parse(localStorage.getItem(STORAGE_KEY_PROFILE) || '{}');
+                    if (assessNama && prof.nama) assessNama.value = prof.nama;
+                    if (assessKelas && prof.kelas) assessKelas.value = prof.kelas;
+                    if (assessAbsen && prof.absen) assessAbsen.value = prof.absen;
+                } catch (_) {}
+
+                // Show previous saved result option if exists
+                const saved = getSavedResult(mode);
+                if (assessPrevResultBox && assessPrevResultText) {
+                    if (saved) {
+                        assessPrevResultBox.classList.remove('hidden');
+                        assessPrevResultText.textContent = `${saved.student.nama} (${saved.student.kelas}) · Nilai ${saved.score} (${saved.correct}/16 Benar · ${saved.category})`;
+                    } else {
+                        assessPrevResultBox.classList.add('hidden');
+                    }
+                }
+
+                showAssessScreen('intro');
+                openModal('modal-assessment');
+            };
+
+            const renderQuizQuestion = () => {
+                const q = assessState.questions[assessState.currentIdx];
+                const answeredKeys = Object.keys(assessState.answers);
+
+                const studentLabel = document.getElementById('assess-student-label');
+                const answeredCount = document.getElementById('assess-answered-count');
+                if (studentLabel) studentLabel.textContent = `${assessState.student.nama} · ${assessState.student.kelas} (No. ${assessState.student.absen})`;
+                if (answeredCount) answeredCount.textContent = `${answeredKeys.length} / ${assessState.questions.length}`;
+
+                // Render 1-16 number grid
+                const numGrid = document.getElementById('assess-num-grid');
+                if (numGrid) {
+                    numGrid.innerHTML = assessState.questions.map((item, idx) => {
+                        const isCurr = idx === assessState.currentIdx;
+                        const isAns = Boolean(assessState.answers[item.no]);
+                        let cls = 'h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ';
+                        if (isCurr) {
+                            cls += 'bg-ink-900 text-white border-ink-900 ring-2 ring-ink-900/25';
+                        } else if (isAns) {
+                            cls += 'bg-ink-200 text-ink-900 border-ink-400 hover:bg-ink-300';
+                        } else {
+                            cls += 'bg-white text-ink-500 border-ink-200 hover:border-ink-900 hover:text-ink-900';
+                        }
+                        return `<button type="button" data-q-jump="${idx}" class="${cls}" aria-label="Buka soal nomor ${item.no}">${item.no}</button>`;
+                    }).join('');
+                    numGrid.querySelectorAll('[data-q-jump]').forEach((b) => {
+                        b.addEventListener('click', () => {
+                            assessState.currentIdx = Number(b.dataset.qJump);
+                            renderQuizQuestion();
+                        });
+                    });
+                }
+
+                const qNumEl = document.getElementById('assess-q-num');
+                const qTopicEl = document.getElementById('assess-q-topic');
+                const qIndEl = document.getElementById('assess-q-indicator');
+                const qStimEl = document.getElementById('assess-q-stimulus');
+                const qStemEl = document.getElementById('assess-q-stem');
+                const optWrap = document.getElementById('assess-options');
+
+                if (qNumEl) qNumEl.textContent = `Soal ${q.no} / ${assessState.questions.length}`;
+                if (qTopicEl) qTopicEl.textContent = `Topik: ${q.topic}`;
+                if (qIndEl) qIndEl.textContent = `${q.indicator} · ${q.level}`;
+                if (qStimEl) qStimEl.textContent = q.stimulus;
+                if (qStemEl) qStemEl.textContent = q.stem;
+
+                const selected = assessState.answers[q.no] || '';
+                if (optWrap) {
+                    optWrap.innerHTML = LETTERS.map((ltr) => {
+                        const isSel = selected === ltr;
+                        const wrapCls = isSel
+                            ? 'w-full text-left p-4 rounded-2xl border-2 border-ink-900 bg-ink-900 text-white transition flex items-start gap-3.5 shadow-sm'
+                            : 'w-full text-left p-4 rounded-2xl border border-ink-200 bg-white text-ink-700 hover:border-ink-900 hover:bg-ink-50 transition flex items-start gap-3.5';
+                        const badgeCls = isSel
+                            ? 'w-7 h-7 rounded-full bg-white text-ink-900 font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5'
+                            : 'w-7 h-7 rounded-full bg-ink-100 text-ink-900 font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+                        return `
+                            <button type="button" data-q-opt="${ltr}" class="${wrapCls}">
+                                <span class="${badgeCls}">${ltr}</span>
+                                <span class="text-xs sm:text-sm leading-relaxed">${q.options[ltr]}</span>
+                            </button>
+                        `;
+                    }).join('');
+                    optWrap.querySelectorAll('[data-q-opt]').forEach((b) => {
+                        b.addEventListener('click', () => {
+                            assessState.answers[q.no] = b.dataset.qOpt;
+                            renderQuizQuestion();
+                        });
+                    });
+                }
+
+                const prevBtn = document.getElementById('assess-prev-btn');
+                const nextBtn = document.getElementById('assess-next-btn');
+                const submitBtn = document.getElementById('assess-submit-btn');
+                if (prevBtn) prevBtn.disabled = assessState.currentIdx === 0;
+                const isLast = assessState.currentIdx === assessState.questions.length - 1;
+                if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
+                if (submitBtn) submitBtn.classList.toggle('hidden', !isLast && answeredKeys.length < assessState.questions.length);
+            };
+
+            const renderAssessmentResult = (resultData) => {
+                assessState.lastResult = resultData;
+                const isPre = resultData.mode === 'pretest';
+                const questions = isPre ? PRETEST_QUESTIONS : POSTTEST_QUESTIONS;
+
+                const modeLbl = document.getElementById('res-mode-label');
+                const nameEl = document.getElementById('res-student-name');
+                const metaEl = document.getElementById('res-meta');
+                const catBadge = document.getElementById('res-category-badge');
+                const scoreEl = document.getElementById('res-score');
+                const ratioEl = document.getElementById('res-correct-ratio');
+
+                if (modeLbl) modeLbl.textContent = isPre ? 'HASIL PRE-TEST BERPIKIR KRITIS (FACIONE)' : 'HASIL POST-TEST BERPIKIR KRITIS (VERSI ACAK)';
+                if (nameEl) nameEl.textContent = resultData.student.nama;
+                if (metaEl) metaEl.textContent = `Kelas ${resultData.student.kelas} · No. Absen ${resultData.student.absen} · Durasi ${resultData.durationText} · ${resultData.timestamp}`;
+                if (catBadge) catBadge.textContent = `Kategori: ${resultData.category}`;
+                if (scoreEl) scoreEl.textContent = String(resultData.score);
+                if (ratioEl) ratioEl.textContent = `${resultData.correct} / 16 Benar`;
+
+                // Compare Pre vs Post if both exist
+                const preSaved = getSavedResult('pretest');
+                const postSaved = getSavedResult('postest');
+                const compareBox = document.getElementById('res-compare-box');
+                const compareText = document.getElementById('res-compare-text');
+                const compareDelta = document.getElementById('res-compare-delta');
+                if (compareBox && compareText && compareDelta) {
+                    if (preSaved && postSaved) {
+                        const diff = Number((postSaved.score - preSaved.score).toFixed(1));
+                        const sign = diff > 0 ? '+' : '';
+                        compareBox.classList.remove('hidden');
+                        compareText.textContent = `Pre-Test: ${preSaved.score} (${preSaved.category})  →  Post-Test: ${postSaved.score} (${postSaved.category})`;
+                        compareDelta.textContent = `Selisih: ${sign}${diff} poin`;
+                    } else {
+                        compareBox.classList.add('hidden');
+                    }
+                }
+
+                // 6 Facione Indicators Breakdown
+                const indicatorOrder = [
+                    { key: 'Interpretation', label: 'Interpretation (Interpretasi)' },
+                    { key: 'Analysis', label: 'Analysis (Analisis)' },
+                    { key: 'Evaluation', label: 'Evaluation (Evaluasi)' },
+                    { key: 'Inference', label: 'Inference (Inferensi)' },
+                    { key: 'Explanation', label: 'Explanation (Eksplanasi)' },
+                    { key: 'Self-Regulation', label: 'Self-Regulation (Regulasi Diri)' }
+                ];
+                const indWrap = document.getElementById('res-indicators');
+                if (indWrap) {
+                    indWrap.innerHTML = indicatorOrder.map((ind) => {
+                        const stat = resultData.byIndicator[ind.key] || { correct: 0, total: 0 };
+                        const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+                        return `
+                            <div class="p-3.5 rounded-2xl bg-ink-50 border border-ink-200/80 space-y-2">
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <span class="font-semibold text-ink-900">${ind.label}</span>
+                                    <span class="font-mono font-bold text-ink-700">${stat.correct}/${stat.total} (${pct}%)</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-ink-200 overflow-hidden">
+                                    <div class="h-full bg-ink-900 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                // Build Item-by-Item Review
+                const reviewWrap = document.getElementById('res-review-wrap');
+                const reviewList = document.getElementById('res-review-list');
+                const toggleReviewBtn = document.getElementById('res-toggle-review-btn');
+                if (reviewWrap) reviewWrap.classList.add('hidden');
+                if (toggleReviewBtn) toggleReviewBtn.textContent = 'Lihat Pembahasan (16 Soal)';
+
+                if (reviewList) {
+                    reviewList.innerHTML = questions.map((q) => {
+                        const userAns = resultData.answers[q.no] || '-';
+                        const isRight = userAns === q.answer;
+                        const statusPill = isRight
+                            ? '<span class="px-2.5 py-0.5 rounded-full bg-ink-900 text-white text-[10px] font-bold uppercase">Benar</span>'
+                            : '<span class="px-2.5 py-0.5 rounded-full bg-ink-200 text-ink-800 text-[10px] font-bold uppercase">Kurang Tepat</span>';
+                        return `
+                            <div class="rounded-2xl border border-ink-200 bg-white p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-display font-bold text-ink-900">Soal ${q.no}</span>
+                                        <span class="text-ink-400">·</span>
+                                        <span class="text-ink-600 font-medium">${q.topic}</span>
+                                        <span class="text-ink-400">·</span>
+                                        <span class="font-mono text-[11px] text-ink-500">${q.indicator} (${q.level})</span>
+                                    </div>
+                                    ${statusPill}
+                                </div>
+                                <p class="text-ink-900 font-medium">${q.stem}</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                    <div class="p-2.5 rounded-xl bg-ink-50 border border-ink-200">
+                                        <span class="font-bold text-ink-500">Jawaban Anda (${userAns}):</span>
+                                        <p class="text-ink-800 mt-0.5">${userAns !== '-' ? q.options[userAns] : 'Tidak dijawab'}</p>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-ink-900 text-white">
+                                        <span class="font-bold text-white/70">Kunci Jawaban (${q.answer}):</span>
+                                        <p class="text-white mt-0.5">${q.options[q.answer]}</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-ink-600 leading-relaxed pt-1"><strong class="text-ink-900">Pembahasan:</strong> ${q.explanation}</p>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                showAssessScreen('result');
+            };
+
+            const finishAssessment = (forceSubmit = false) => {
+                const unanswered = assessState.questions.filter((q) => !assessState.answers[q.no]);
+                if (!forceSubmit && unanswered.length > 0) {
+                    const nums = unanswered.map((q) => q.no).join(', ');
+                    const ok = window.confirm(`Masih ada ${unanswered.length} soal belum dijawab (Nomor: ${nums}). Tetap kumpulkan sekarang?`);
+                    if (!ok) {
+                        assessState.currentIdx = assessState.questions.findIndex((q) => q.no === unanswered[0].no);
+                        renderQuizQuestion();
+                        return;
+                    }
+                }
+
+                const usedSec = Math.max(1, 1800 - assessState.remainingSec);
+                stopAssessTimer();
+
+                let correct = 0;
+                const byIndicator = {};
+                assessState.questions.forEach((q) => {
+                    if (!byIndicator[q.indicator]) byIndicator[q.indicator] = { correct: 0, total: 0 };
+                    byIndicator[q.indicator].total += 1;
+                    if (assessState.answers[q.no] === q.answer) {
+                        correct += 1;
+                        byIndicator[q.indicator].correct += 1;
+                    }
+                });
+
+                const score = Number(((correct / assessState.questions.length) * 100).toFixed(1));
+                const cat = getCategory(score);
+                const now = new Date();
+                const resultData = {
+                    mode: assessState.mode,
+                    student: { ...assessState.student },
+                    answers: { ...assessState.answers },
+                    correct,
+                    total: assessState.questions.length,
+                    score,
+                    category: cat.label,
+                    byIndicator,
+                    durationText: formatTime(usedSec),
+                    timestamp: now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+                };
+
+                try {
+                    localStorage.setItem(assessState.mode === 'pretest' ? STORAGE_KEY_PRE : STORAGE_KEY_POST, JSON.stringify(resultData));
+                } catch (_) {}
+
+                refreshHomeAssessmentBadges();
+                renderAssessmentResult(resultData);
+            };
+
+            const buildReportText = (r) => {
+                const title = r.mode === 'pretest' ? 'PRE-TEST BERPIKIR KRITIS (FACIONE)' : 'POST-TEST BERPIKIR KRITIS (VERSI ACAK)';
+                const lines = [
+                    `LAPORAN HASIL ${title}`,
+                    'Bahan Ajar Digital: Kerajaan-Kerajaan Islam di Nusantara (Pendidikan Sejarah UNS)',
+                    '============================================================',
+                    `Nama Lengkap : ${r.student.nama}`,
+                    `Kelas        : ${r.student.kelas}`,
+                    `No. Absen    : ${r.student.absen}`,
+                    `Waktu Selesai: ${r.timestamp} (Durasi: ${r.durationText})`,
+                    '------------------------------------------------------------',
+                    `Skor Benar   : ${r.correct} / ${r.total}`,
+                    `Nilai Akhir  : ${r.score} / 100`,
+                    `Kategori     : ${r.category}`,
+                    '------------------------------------------------------------',
+                    'Rekap 6 Indikator Berpikir Kritis Facione:'
+                ];
+                Object.keys(r.byIndicator).forEach((k) => {
+                    const s = r.byIndicator[k];
+                    const p = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+                    lines.push(`- ${k}: ${s.correct}/${s.total} (${p}%)`);
+                });
+                const pre = getSavedResult('pretest');
+                const post = getSavedResult('postest');
+                if (pre && post) {
+                    const diff = Number((post.score - pre.score).toFixed(1));
+                    lines.push('------------------------------------------------------------');
+                    lines.push(`Perbandingan Pre-Test (${pre.score}) -> Post-Test (${post.score}) | Selisih: ${diff > 0 ? '+' : ''}${diff} poin`);
+                }
+                return lines.join('\n');
+            };
+
+            // Event Bindings for Assessment Engine
+            document.querySelectorAll('[data-open-assessment]').forEach((btn) => {
+                btn.addEventListener('click', () => openAssessment(btn.dataset.openAssessment));
+            });
+
+            if (assessIdentityForm) {
+                assessIdentityForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const nama = (assessNama ? assessNama.value : '').trim();
+                    const kelas = (assessKelas ? assessKelas.value : '').trim();
+                    const absen = (assessAbsen ? assessAbsen.value : '').trim();
+                    if (!nama || !kelas || !absen) {
+                        showToast('Mohon lengkapi Nama Lengkap, Kelas, dan Nomor Absen terlebih dahulu.');
+                        return;
+                    }
+                    assessState.student = { nama, kelas, absen };
+                    try {
+                        localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(assessState.student));
+                    } catch (_) {}
+
+                    assessState.currentIdx = 0;
+                    assessState.answers = {};
+                    assessState.remainingSec = 1800;
+                    assessState.isRunning = true;
+
+                    if (assessTimerPill && assessTimerText) {
+                        assessTimerText.textContent = formatTime(assessState.remainingSec);
+                        assessTimerPill.classList.remove('hidden');
+                        assessTimerPill.classList.add('flex');
+                    }
+                    assessState.timerId = setInterval(() => {
+                        assessState.remainingSec -= 1;
+                        if (assessTimerText) assessTimerText.textContent = formatTime(Math.max(0, assessState.remainingSec));
+                        if (assessState.remainingSec <= 0) {
+                            showToast('Waktu pengerjaan 30 menit telah habis. Jawaban otomatis dikumpulkan.');
+                            finishAssessment(true);
+                        }
+                    }, 1000);
+
+                    showAssessScreen('quiz');
+                    renderQuizQuestion();
+                });
+            }
+
+            const prevQBtn = document.getElementById('assess-prev-btn');
+            const nextQBtn = document.getElementById('assess-next-btn');
+            const submitQBtn = document.getElementById('assess-submit-btn');
+            const closeAssessBtn = document.getElementById('assess-close-btn');
+            const cancelIntroBtn = document.getElementById('assess-cancel-intro');
+
+            if (prevQBtn) {
+                prevQBtn.addEventListener('click', () => {
+                    if (assessState.currentIdx > 0) {
+                        assessState.currentIdx -= 1;
+                        renderQuizQuestion();
+                        if (assessBody) assessBody.scrollTop = 0;
+                    }
+                });
+            }
+            if (nextQBtn) {
+                nextQBtn.addEventListener('click', () => {
+                    if (assessState.currentIdx < assessState.questions.length - 1) {
+                        assessState.currentIdx += 1;
+                        renderQuizQuestion();
+                        if (assessBody) assessBody.scrollTop = 0;
+                    }
+                });
+            }
+            if (submitQBtn) {
+                submitQBtn.addEventListener('click', () => finishAssessment(false));
+            }
+            const handleCloseAssess = () => {
+                if (assessState.isRunning) {
+                    const ok = window.confirm('Pengerjaan sedang berlangsung. Yakin ingin menutup tanpa mengumpulkan?');
+                    if (!ok) return;
+                }
+                stopAssessTimer();
+                closeAllModals();
+            };
+            if (closeAssessBtn) closeAssessBtn.addEventListener('click', handleCloseAssess);
+            if (cancelIntroBtn) cancelIntroBtn.addEventListener('click', handleCloseAssess);
+
+            if (assessViewSavedBtn) {
+                assessViewSavedBtn.addEventListener('click', () => {
+                    const saved = getSavedResult(assessState.mode);
+                    if (saved) renderAssessmentResult(saved);
+                });
+            }
+
+            const resToggleReviewBtn = document.getElementById('res-toggle-review-btn');
+            const resReviewWrap = document.getElementById('res-review-wrap');
+            if (resToggleReviewBtn && resReviewWrap) {
+                resToggleReviewBtn.addEventListener('click', () => {
+                    const hidden = resReviewWrap.classList.toggle('hidden');
+                    resToggleReviewBtn.textContent = hidden ? 'Lihat Pembahasan (16 Soal)' : 'Sembunyikan Pembahasan';
+                });
+            }
+
+            const resRetakeBtn = document.getElementById('res-retake-btn');
+            if (resRetakeBtn) {
+                resRetakeBtn.addEventListener('click', () => openAssessment(assessState.mode));
+            }
+
+            const resCopyBtn = document.getElementById('res-copy-btn');
+            if (resCopyBtn) {
+                resCopyBtn.addEventListener('click', async () => {
+                    if (!assessState.lastResult) return;
+                    const txt = buildReportText(assessState.lastResult);
+                    try {
+                        await navigator.clipboard.writeText(txt);
+                        showToast('Ringkasan hasil berhasil disalin ke clipboard.');
+                    } catch (_) {
+                        showToast('Gagal menyalin otomatis. Gunakan tombol Unduh Laporan (.txt).');
+                    }
+                });
+            }
+
+            const resDownloadBtn = document.getElementById('res-download-btn');
+            if (resDownloadBtn) {
+                resDownloadBtn.addEventListener('click', () => {
+                    if (!assessState.lastResult) return;
+                    const r = assessState.lastResult;
+                    const txt = buildReportText(r);
+                    const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    const safeName = (r.student.nama || 'siswa').replace(/[^a-zA-Z0-9_-]+/g, '_');
+                    a.href = url;
+                    a.download = `Hasil_${r.mode === 'pretest' ? 'PreTest' : 'PostTest'}_${safeName}.txt`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                    showToast('Laporan hasil berhasil diunduh.');
+                });
+            }
         })();
     </script>
 </body>
