@@ -1965,7 +1965,7 @@
                         <div id="pretest" class="rounded-3xl bg-ink-900 text-white p-7 flex flex-col justify-between gap-5 shadow-gallery">
                             <div>
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[10px] uppercase tracking-[0.22em] text-white/55">Asesmen Awal · 16 Soal · 30 Menit</span>
+                                    <span class="text-[10px] uppercase tracking-[0.22em] text-white/55">Asesmen Awal · 16 Soal · 20 Menit</span>
                                     <span id="badge-score-pretest" class="hidden px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold text-white"></span>
                                 </div>
                                 <h3 class="font-display font-bold text-xl mt-2">Pre-Test Berpikir Kritis (Facione)</h3>
@@ -1982,7 +1982,7 @@
                         <div id="postest" class="rounded-3xl bg-ink-100 border border-ink-200 text-ink-900 p-7 flex flex-col justify-between gap-5">
                             <div>
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[10px] uppercase tracking-[0.22em] text-ink-400">Asesmen Akhir · Versi Acak · 16 Soal</span>
+                                    <span class="text-[10px] uppercase tracking-[0.22em] text-ink-400">Asesmen Akhir · Versi Acak · 16 Soal · 20 Menit</span>
                                     <span id="badge-score-postest" class="hidden px-3 py-1 rounded-full bg-ink-900 text-[11px] font-bold text-white"></span>
                                 </div>
                                 <h3 class="font-display font-bold text-xl mt-2">Post-Test Berpikir Kritis (Facione)</h3>
@@ -2006,6 +2006,82 @@
                         <div class="flex flex-wrap gap-2 shrink-0">
                             <button type="button" data-open-assessment="pretest" class="px-4 py-2 rounded-full border border-ink-200 text-xs font-semibold text-ink-900 hover:border-ink-900 transition">Buka Pre-Test</button>
                             <button type="button" data-open-assessment="postest" class="px-4 py-2 rounded-full bg-ink-900 text-white text-xs font-semibold hover:bg-ink-700 transition">Buka Post-Test</button>
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- PAPAN PERINGKAT (RANK) SEMUA PESERTA       -->
+                    <!-- Terhubung ke Supabase                      -->
+                    <!-- ========================================== -->
+                    <div id="papan-peringkat" class="rounded-[2rem] border border-ink-200 bg-white p-6 sm:p-8 shadow-sm space-y-6 scroll-mt-24">
+                        <!-- Top Header -->
+                        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-ink-100">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                                    <span class="px-3 py-1 rounded-full bg-ink-900 text-white text-[10px] font-bold uppercase tracking-[0.18em]">Live Ranking · Supabase</span>
+                                    <span id="lb-status-pill" class="px-3 py-1 rounded-full bg-ink-100 text-ink-600 text-[11px] font-medium">Memuat data peringkat...</span>
+                                </div>
+                                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink-900 tracking-tight">Papan Peringkat Pre-Test &amp; Post-Test</h3>
+                                <p class="text-xs sm:text-sm text-ink-500 mt-1">Menampilkan peringkat seluruh peserta yang telah mengerjakan secara langsung berdasarkan nilai tertinggi dan durasi tercepat.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" id="lb-refresh-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-ink-200 text-xs font-semibold text-ink-900 hover:border-ink-900 transition">
+                                    ↻ Muat Ulang
+                                </button>
+                                <button type="button" id="lb-export-csv-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold hover:bg-ink-700 transition">
+                                    Ekspor CSV ↓
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tabs + Class Filter + Search -->
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-ink-100 border border-ink-200/80 w-fit" role="tablist" aria-label="Filter jenis peringkat">
+                                <button type="button" data-lb-tab="pretest" aria-selected="true" class="lb-tab-btn px-4 py-2 rounded-full text-xs font-bold transition bg-ink-900 text-white">
+                                    Pre-Test (<span id="lb-count-pretest">0</span>)
+                                </button>
+                                <button type="button" data-lb-tab="postest" aria-selected="false" class="lb-tab-btn px-4 py-2 rounded-full text-xs font-bold transition text-ink-600 hover:text-ink-900">
+                                    Post-Test (<span id="lb-count-postest">0</span>)
+                                </button>
+                                <button type="button" data-lb-tab="compare" aria-selected="false" class="lb-tab-btn px-4 py-2 rounded-full text-xs font-bold transition text-ink-600 hover:text-ink-900">
+                                    Pre → Post (<span id="lb-count-compare">0</span>)
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="lb-class-filter" aria-label="Filter kelas" class="px-4 py-2 rounded-full border border-ink-200 bg-white text-xs font-semibold text-ink-900 focus:outline-none focus:border-ink-900">
+                                    <option value="all">Semua Kelas</option>
+                                </select>
+                                <input id="lb-search-input" type="search" placeholder="Cari nama / absen..." class="px-4 py-2 rounded-full border border-ink-200 bg-white text-xs text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-ink-900 w-44 sm:w-52">
+                            </div>
+                        </div>
+
+                        <!-- 4 KPI Stats -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="rounded-2xl bg-ink-50 border border-ink-200/80 p-4">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-ink-400">Total Peserta</span>
+                                <p id="lb-stat-total" class="font-display font-bold text-2xl text-ink-900 mt-1">0</p>
+                            </div>
+                            <div class="rounded-2xl bg-ink-50 border border-ink-200/80 p-4">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-ink-400">Rata-Rata Nilai</span>
+                                <p id="lb-stat-avg" class="font-display font-bold text-2xl text-ink-900 mt-1">-</p>
+                            </div>
+                            <div class="rounded-2xl bg-ink-50 border border-ink-200/80 p-4">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-ink-400">Nilai Tertinggi</span>
+                                <p id="lb-stat-max" class="font-display font-bold text-2xl text-ink-900 mt-1">-</p>
+                            </div>
+                            <div class="rounded-2xl bg-ink-50 border border-ink-200/80 p-4">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-ink-400">Kategori Kritis (≥70)</span>
+                                <p id="lb-stat-pass" class="font-display font-bold text-2xl text-ink-900 mt-1">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Table Wrapper (Menampilkan Seluruh Data Peserta) -->
+                        <div class="overflow-x-auto rounded-2xl border border-ink-200">
+                            <table class="w-full text-left border-collapse">
+                                <thead id="lb-thead" class="bg-ink-50 border-b border-ink-200 text-[10px] font-bold uppercase tracking-[0.16em] text-ink-500"></thead>
+                                <tbody id="lb-tbody" class="divide-y divide-ink-100 text-xs sm:text-sm text-ink-700 bg-white"></tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -3598,7 +3674,7 @@
                 <div class="flex items-center gap-2.5 shrink-0">
                     <div id="assess-timer-pill" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ink-900 text-white text-xs font-mono font-bold">
                         <span>⏱</span>
-                        <span id="assess-timer-text">30:00</span>
+                        <span id="assess-timer-text">20:00</span>
                     </div>
                     <button type="button" id="assess-close-btn" aria-label="Tutup Asesmen" class="w-9 h-9 rounded-full border border-ink-200 bg-white flex items-center justify-center text-ink-700 hover:bg-ink-900 hover:text-white transition">✕</button>
                 </div>
@@ -3611,7 +3687,7 @@
                     <div class="rounded-3xl bg-ink-900 text-white p-6 sm:p-7 space-y-3">
                         <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
                             <span class="px-3 py-1 rounded-full bg-white/15">16 Soal Pilihan Ganda (A–E)</span>
-                            <span class="px-3 py-1 rounded-full bg-white/15">Waktu: 30 Menit</span>
+                            <span class="px-3 py-1 rounded-full bg-white/15">Waktu: 20 Menit</span>
                             <span class="px-3 py-1 rounded-full bg-white/15">8 Kerajaan · 6 Indikator Facione</span>
                         </div>
                         <p id="assess-intro-desc" class="text-xs sm:text-sm text-white/80 leading-relaxed"></p>
@@ -3722,7 +3798,11 @@
                             <span id="res-mode-label" class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Hasil Asesmen</span>
                             <h4 id="res-student-name" class="font-display font-bold text-xl sm:text-2xl"></h4>
                             <p id="res-meta" class="text-xs text-white/70"></p>
-                            <span id="res-category-badge" class="inline-block mt-1 px-4 py-1.5 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-wider"></span>
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <span id="res-category-badge" class="inline-block px-4 py-1.5 rounded-full bg-white text-ink-900 text-xs font-bold uppercase tracking-wider"></span>
+                                <span id="res-rank-badge" class="hidden inline-block px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-white text-xs font-bold"></span>
+                            </div>
+                            <p id="res-sync-status" class="text-[11px] text-white/65 pt-0.5"></p>
                         </div>
                         <div class="flex items-center gap-5 shrink-0">
                             <div class="text-center px-6 py-4 rounded-2xl bg-white/10 border border-white/15">
@@ -3753,10 +3833,13 @@
 
                     <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <button type="button" id="res-copy-btn" class="px-5 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold hover:bg-ink-700 transition">
-                            Salin Ringkasan Hasil
+                        <button type="button" id="res-goto-rank-btn" class="px-5 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold hover:bg-ink-700 transition">
+                            Lihat Papan Peringkat ↓
                         </button>
-                        <button type="button" id="res-download-btn" class="px-5 py-2.5 rounded-full border border-ink-900 text-ink-900 text-xs font-semibold hover:bg-ink-900 hover:text-white transition">
+                        <button type="button" id="res-copy-btn" class="px-5 py-2.5 rounded-full border border-ink-900 text-ink-900 text-xs font-semibold hover:bg-ink-900 hover:text-white transition">
+                            Salin Ringkasan
+                        </button>
+                        <button type="button" id="res-download-btn" class="px-5 py-2.5 rounded-full border border-ink-200 text-ink-900 text-xs font-semibold hover:border-ink-900 transition">
                             Unduh Laporan (.txt) ↓
                         </button>
                         <button type="button" id="res-toggle-review-btn" class="px-5 py-2.5 rounded-full border border-ink-200 text-ink-900 text-xs font-semibold hover:border-ink-900 transition">
@@ -4191,236 +4274,237 @@
                 btn.addEventListener('click', () => showToast(btn.dataset.toast));
             });
 
-            /* 11. Interactive Pre-Test & Post-Test Facione Engine (16 Soal + Versi Acak) */
+            /* 11. Interactive Pre-Test & Post-Test Facione Engine (Edisi Revisi v2: Opsi Seimbang & 20 Menit) */
+            const ASSESS_DURATION_SEC = 1200; // 20 menit
             const PRETEST_QUESTIONS = [
                 {
-                    no: 1, topic: 'Kerajaan Samudra Pasai', indicator: 'Interpretation', level: 'C4', answer: 'A',
-                    stimulus: 'Kerajaan Samudra Pasai berdiri pada abad ke-13 di pesisir utara Aceh yang berhadapan langsung dengan Selat Malaka. Dalam aktivitas ekonominya, kesultanan ini mencetak dan menggunakan mata uang emas (dirham) yang mencantumkan nama penguasa setempat, sehingga transaksi tidak lagi bergantung sepenuhnya pada sistem barter.',
-                    stem: 'Berdasarkan stimulus tersebut, makna utama penerbitan mata uang dirham emas oleh Samudra Pasai dalam perspektif ekonomi dan politik adalah ...',
+                    no: 1, topic: 'Kerajaan Samudra Pasai', indicator: 'Interpretation', level: 'C4', answer: 'C',
+                    stimulus: 'Kerajaan Samudra Pasai berdiri pada abad ke-13 di pesisir utara Aceh yang menghadap langsung ke Selat Malaka. Dalam aktivitas ekonominya, kesultanan ini mencetak mata uang emas (dirham) yang mencantumkan nama penguasa setempat sehingga transaksi tidak lagi bergantung pada barter.',
+                    stem: 'Makna utama penerbitan mata uang dirham emas oleh Samudra Pasai dalam perspektif ekonomi dan politik adalah ...',
                     options: {
-                        A: 'Menunjukkan kemajuan sistem perdagangan internasional sekaligus menegaskan kedaulatan dan identitas politik penguasa.',
-                        B: 'Menggambarkan upaya penguasa Pasai menghapuskan peran pelabuhan dagang agar pajak hanya ditarik dari sektor agraris.',
-                        C: 'Menunjukkan ketergantungan penuh Samudra Pasai pada sistem keuangan dan pemerintahan kerajaan-kerajaan di Eropa.',
-                        D: 'Menandakan bahwa masyarakat pesisir Aceh telah menolak seluruh komoditas pertanian dari wilayah pedalaman Sumatera.',
-                        E: 'Membuktikan bahwa Samudra Pasai mengisolasi diri dari jaringan dagang pedagang India, Arab, dan Tiongkok.'
+                        A: 'memperlihatkan ketergantungan penuh keuangan Pasai pada kebijakan dagang kerajaan Eropa',
+                        B: 'menggambarkan upaya penguasa Pasai menghapus peran bandar laut demi menarik pajak agraris',
+                        C: 'menunjukkan kemajuan sistem niaga internasional sekaligus menegaskan kedaulatan politik penguasa',
+                        D: 'membuktikan bahwa Samudra Pasai menutup jaringan niaga dengan saudagar India, Arab, dan Tiongkok',
+                        E: 'menandakan penolakan masyarakat pesisir Aceh terhadap hasil pertanian dari wilayah pedalaman Sumatera'
                     },
-                    explanation: 'Dirham emas berfungsi sebagai alat tukar standar dalam perdagangan internasional (ekonomi), sedangkan pencantuman nama penguasa pada mata uang menegaskan kewenangan dan identitas kedaulatan pemerintahan (politik).'
+                    explanation: 'Dirham emas berperan sebagai alat tukar standar dalam perdagangan internasional (ekonomi), sedangkan pencantuman nama penguasa pada koin menegaskan kewenangan serta kedaulatan pemerintahan (politik).'
                 },
                 {
-                    no: 2, topic: 'Kerajaan Samudra Pasai', indicator: 'Evaluation', level: 'C5', answer: 'B',
-                    stimulus: 'Untuk merekonstruksi sejarah Samudra Pasai, sejarawan menggunakan bukti arkeologis berupa batu nisan Sultan Malik al-Saleh serta catatan perjalanan dan naskah klasik seperti Hikayat Raja-Raja Pasai. Namun, setiap jenis sumber sejarah memiliki karakteristik dan keterbatasan masing-masing.',
-                    stem: 'Langkah metodologis yang paling tepat untuk menilai kredibilitas kesimpulan sejarah mengenai hubungan perdagangan dan Islamisasi di Samudra Pasai adalah ...',
+                    no: 2, topic: 'Kerajaan Samudra Pasai', indicator: 'Evaluation', level: 'C5', answer: 'A',
+                    stimulus: 'Untuk merekonstruksi sejarah Samudra Pasai, sejarawan memanfaatkan bukti arkeologis berupa batu nisan Sultan Malik al-Saleh serta catatan perjalanan dan naskah klasik seperti Hikayat Raja-Raja Pasai. Namun, setiap jenis sumber sejarah memiliki karakteristik dan keterbatasan masing-masing.',
+                    stem: 'Langkah metodologis yang paling tepat untuk menilai kredibilitas kesimpulan sejarah mengenai Samudra Pasai adalah ...',
                     options: {
-                        A: 'Mengabaikan seluruh naskah hikayat lokal karena hanya bukti fisik berupa mata uang yang dapat dipercaya dalam sejarah.',
-                        B: 'Membandingkan secara kritis bukti arkeologis, catatan perjalanan asing, dan naskah lokal guna membedakan fakta dan penafsiran.',
-                        C: 'Menyamakan seluruh penafsiran sejarawan modern sebagai fakta primer tanpa perlu verifikasi terhadap sumber sezaman.',
-                        D: 'Menyimpulkan proses Islamisasi semata-mata dari letak geografis Selat Malaka tanpa memeriksa bukti aktivitas pedagang.',
-                        E: 'Mengandalkan satu sumber tradisi lisan saja karena dianggap paling mewakili sudut pandang masyarakat asli Nusantara.'
+                        A: 'membandingkan bukti arkeologis, catatan asing, dan naskah lokal untuk memilah fakta serta penafsiran',
+                        B: 'mengandalkan satu sumber tradisi lisan saja karena dinilai paling mencerminkan sudut pandang masyarakat asli',
+                        C: 'menyamakan seluruh pendapat sejarawan modern sebagai fakta primer tanpa verifikasi terhadap sumber lama',
+                        D: 'mengabaikan seluruh naskah hikayat lokal karena hanya bukti fisik berupa koin emas yang dipercaya',
+                        E: 'menyimpulkan proses Islamisasi hanya dari posisi geografis Selat Malaka tanpa memeriksa aktivitas pedagang'
                     },
-                    explanation: 'Kajian sejarah kritis menuntut perbandingan lintas sumber (arkeologi, catatan perjalanan, naskah) untuk memverifikasi data dan membedakan fakta objektif dari penafsiran.'
+                    explanation: 'Kajian sejarah kritis menuntut perbandingan lintas sumber (arkeologi, catatan perjalanan, naskah) untuk memverifikasi keabsahan data dan membedakan fakta objektif dari penafsiran.'
                 },
                 {
-                    no: 3, topic: 'Kerajaan Malaka', indicator: 'Analysis', level: 'C4', answer: 'C',
+                    no: 3, topic: 'Kerajaan Malaka', indicator: 'Analysis', level: 'C4', answer: 'E',
                     stimulus: 'Kesultanan Malaka terletak di pesisir barat Semenanjung Malaya yang menghubungkan Samudra Hindia dan Laut Cina Selatan. Pola angin monsun mengatur waktu pelayaran kapal dagang dari India, Arab, Persia, Nusantara, dan Cina, sementara pemerintah Malaka menerapkan tata kelola pelabuhan yang teratur.',
-                    stem: 'Keterkaitan sebab-akibat yang paling tepat antara faktor geografis dan kebijakan pemerintahan dalam mendorong kejayaan Malaka sebagai poros niaga abad ke-15 adalah ...',
+                    stem: 'Keterkaitan sebab-akibat antara faktor geografis dan kebijakan pemerintahan dalam mendorong kejayaan Malaka adalah ...',
                     options: {
-                        A: 'Keberadaan angin monsun memutus komunikasi antara pedagang Muslim dari Gujarat dan masyarakat lokal Semenanjung Malaya.',
-                        B: 'Letak di muara Sungai Bertam membuat Malaka hanya mengandalkan pertanian padi untuk membiayai ekspansi militer ke Cina.',
-                        C: 'Posisi persinggahan angin monsun yang didukung keamanan dan tata kelola pelabuhan menumbuhkan kepercayaan pedagang lintas benua.',
-                        D: 'Pola angin monsun memaksa seluruh kapal dagang asing meninggalkan barang dagangannya secara gratis kepada pejabat bandar.',
-                        E: 'Kebijakan penutupan pelabuhan bagi pedagang non-Melayu membuat komoditas timah dan rempah hanya beredar di pasar lokal.'
+                        A: 'pola angin monsun memaksa kapal asing menyerahkan sebagian barang dagangan secara gratis kepada pejabat',
+                        B: 'letak di muara Sungai Bertam membuat Malaka hanya mengandalkan pertanian padi guna membiayai militer',
+                        C: 'perubahan angin monsun memutus jalur komunikasi antara pedagang Gujarat dan penduduk Semenanjung Malaya',
+                        D: 'kebijakan penutupan pelabuhan bagi pedagang non-Melayu membuat rempah hanya beredar di pasar lokal',
+                        E: 'posisi persinggahan angin monsun dan keamanan pelabuhan menumbuhkan kepercayaan saudagar lintas benua'
                     },
-                    explanation: 'Letak strategis di pertemuan angin monsun menjadi modal geografis, sedangkan regulasi dan keamanan pelabuhan menciptakan kepercayaan saudagar internasional sehingga Malaka tumbuh menjadi emporium utama.'
+                    explanation: 'Letak strategis di pertemuan angin monsun menjadi modal geografis, sedangkan regulasi dan keamanan pelabuhan menciptakan kepercayaan pedagang internasional sehingga Malaka tumbuh menjadi emporium utama.'
                 },
                 {
-                    no: 4, topic: 'Kerajaan Malaka', indicator: 'Explanation', level: 'C4', answer: 'E',
+                    no: 4, topic: 'Kerajaan Malaka', indicator: 'Explanation', level: 'C4', answer: 'B',
                     stimulus: 'Pada tahun 1511, armada Portugis berhasil menaklukkan Kesultanan Malaka meskipun Malaka dikenal sebagai kerajaan maritim besar yang kaya. Kajian sejarah menyoroti adanya konflik internal antara Sultan Mahmud Syah dan Bendahara Seri Maharaja Tun Mutahir menjelang serangan tersebut.',
                     stem: 'Penjelasan historis yang paling komprehensif mengenai jatuhnya Kesultanan Malaka ke tangan Portugis pada 1511 adalah ...',
                     options: {
-                        A: 'Portugis menguasai Malaka karena seluruh pedagang Muslim di Asia Tenggara memilih mendukung monopoli perdagangan Eropa.',
-                        B: 'Penaklukan Portugis berhasil karena Sultan Mahmud Syah secara sukarela menyerahkan kendali Selat Malaka demi aliansi dagang.',
-                        C: 'Kejatuhan Malaka semata-mata disebabkan oleh ketiadaan senjata api di pelabuhan tanpa ada kaitan dengan kondisi pemerintahan istana.',
-                        D: 'Runtuhnya Malaka murni diakibatkan oleh krisis pangan berkepanjangan setelah Dinasti Ming memutus hubungan diplomatik.',
-                        E: 'Kejatuhan Malaka dipicu oleh kombinasi perpecahan politik internal yang melemahkan soliditas pertahanan serta keunggulan operasi laut dan ambisi monopoli Portugis.'
+                        A: 'dukungan penuh seluruh saudagar Muslim Asia Tenggara terhadap kebijakan monopoli perdagangan Portugis',
+                        B: 'perpecahan politik internal melemahkan pertahanan saat menghadapi keunggulan laut dan monopoli Portugis',
+                        C: 'krisis pangan berkepanjangan di Semenanjung Malaya setelah Dinasti Ming memutus hubungan diplomatik',
+                        D: 'ketiadaan senjata api di seluruh pelabuhan Malaka tanpa adanya pengaruh kondisi pemerintahan istana',
+                        E: 'keputusan sukarela Sultan Mahmud Syah menyerahkan kendali Selat Malaka demi aliansi dagang Eropa'
                     },
-                    explanation: 'Peristiwa sejarah bersifat multikausal: konflik elite internal melemahkan persatuan pertahanan Malaka saat menghadapi keunggulan militer laut dan kepentingan ekonomi Portugis.'
+                    explanation: 'Peristiwa sejarah bersifat multikausal: konflik elite internal melemahkan persatuan pertahanan Malaka saat menghadapi keunggulan operasi laut serta ambisi monopoli Portugis.'
                 },
                 {
-                    no: 5, topic: 'Kerajaan Aceh Darussalam', indicator: 'Inference', level: 'C4', answer: 'E',
-                    stimulus: 'Setelah Portugis menguasai Malaka pada tahun 1511 dan menerapkan monopoli perdagangan, para pedagang Muslim dari Arab, India, Persia, dan Nusantara mengalihkan jalur pelayarannya. Di bawah Sultan Ali Mughayat Syah hingga puncak kejayaan Sultan Iskandar Muda (1607–1636), Aceh menguasai wilayah penghasil lada serta menjalin hubungan diplomatik dengan Kesultanan Utsmaniyah.',
-                    stem: 'Kesimpulan logis yang paling tepat ditarik dari dinamika geopolitik di kawasan Selat Malaka pasca-1511 tersebut adalah ...',
+                    no: 5, topic: 'Kerajaan Aceh Darussalam', indicator: 'Inference', level: 'C4', answer: 'D',
+                    stimulus: 'Setelah Portugis menguasai Malaka pada tahun 1511 dan menerapkan monopoli perdagangan, para pedagang Muslim dari Arab, India, Persia, dan Nusantara mengalihkan jalur pelayarannya. Di bawah Sultan Ali Mughayat Syah hingga Sultan Iskandar Muda (1607–1636), Aceh menguasai wilayah penghasil lada serta menjalin hubungan diplomatik dengan Kesultanan Utsmaniyah.',
+                    stem: 'Kesimpulan logis yang paling tepat ditarik dari dinamika geopolitik di kawasan Selat Malaka pasca-1511 adalah ...',
                     options: {
-                        A: 'Kejatuhan Malaka menyebabkan seluruh jaringan perdagangan maritim di bagian barat Nusantara terhenti total selama abad ke-16.',
-                        B: 'Kebijakan diplomasi luar negeri Aceh hanya bertujuan untuk mengisolasi masyarakat Aceh dari pengaruh ulama Timur Tengah.',
-                        C: 'Hubungan Aceh dengan Kesultanan Utsmaniyah membuktikan bahwa Aceh tidak memiliki komoditas lokal yang bernilai ekonomi tinggi.',
-                        D: 'Penguasaan Portugis di Malaka membuat Sultan Iskandar Muda memilih memindahkan pusat perdagangan Aceh ke pedalaman pegunungan.',
-                        E: 'Monopoli Portugis di Malaka justru mempercepat kebangkitan Aceh sebagai pusat perdagangan lada alternatif dan kekuatan diplomasi Islam global.'
+                        A: 'penguasaan Portugis di Malaka mendorong Sultan Iskandar Muda memindahkan pusat niaga ke pegunungan',
+                        B: 'kebijakan diplomasi luar negeri Aceh bertujuan memisahkan rakyat Aceh dari jaringan ulama Timur Tengah',
+                        C: 'hubungan Aceh dengan Utsmaniyah membuktikan ketiadaan komoditas Aceh yang bernilai ekonomi tinggi',
+                        D: 'monopoli Portugis di Malaka mempercepat kebangkitan Aceh sebagai pusat lada dan diplomasi Islam',
+                        E: 'kejatuhan Malaka menghentikan seluruh pelayaran maritim di wilayah barat Nusantara selama seabad'
                     },
-                    explanation: 'Beralihnya pedagang Muslim dari Malaka ke bandar Aceh, dipadukan dengan kontrol wilayah lada dan diplomasi dengan Utsmaniyah, menjadikan Aceh kekuatan ekonomi-politik utama di barat Nusantara.'
+                    explanation: 'Beralihnya pedagang Muslim dari Malaka ke bandar Aceh, dipadukan kontrol wilayah lada dan diplomasi dengan Utsmaniyah, menjadikan Aceh kekuatan ekonomi-politik utama di barat Nusantara.'
                 },
                 {
-                    no: 6, topic: 'Kerajaan Aceh Darussalam', indicator: 'Interpretation', level: 'C4', answer: 'E',
+                    no: 6, topic: 'Kerajaan Aceh Darussalam', indicator: 'Interpretation', level: 'C4', answer: 'A',
                     stimulus: 'Pada abad ke-17, Kesultanan Aceh Darussalam melahirkan ulama besar seperti Hamzah Fansuri, Syamsuddin as-Sumatrani, Nuruddin ar-Raniri, dan Abdurrauf as-Singkili. Selain itu, setelah wafatnya Sultan Iskandar Thani, Aceh dipimpin oleh penguasa perempuan, yakni Sultanah Tajul Alam Safiatuddin Syah (1641–1675).',
-                    stem: 'Berdasarkan fakta sejarah tersebut, gambaran yang paling tepat mengenai karakteristik peradaban Kesultanan Aceh Darussalam pada abad ke-17 adalah ...',
+                    stem: 'Berdasarkan fakta sejarah tersebut, gambaran karakteristik peradaban Kesultanan Aceh pada abad ke-17 adalah ...',
                     options: {
-                        A: 'Munculnya empat ulama besar menandakan bahwa seluruh tradisi lokal masyarakat Aceh dihapuskan secara paksa oleh kesultanan.',
-                        B: 'Kehidupan politik Aceh sepenuhnya dikendalikan oleh kekuatan militer tanpa melibatkan kontribusi pemikiran para ulama istana.',
-                        C: 'Kepemimpinan Sultanah Tajul Alam Safiatuddin Syah membuktikan bahwa hukum Islam tidak lagi dijadikan rujukan dalam pemerintahan Aceh.',
-                        D: 'Perkembangan ilmu pengetahuan di Aceh hanya berlangsung secara tertutup tanpa ada interaksi dengan jaringan ulama internasional.',
-                        E: 'Aceh berkembang sebagai pusat intelektual Islam kosmopolitan yang terbuka pada jaringan keilmuan global serta mengakui peran penting perempuan dalam politik.'
+                        A: 'pusat intelektual Islam kosmopolitan yang terbuka serta mengakui kepemimpinan politik perempuan',
+                        B: 'pemerintahan yang meninggalkan hukum Islam sejak naik takhtanya Sultanah Safiatuddin Syah',
+                        C: 'kesultanan yang menghapus seluruh tradisi lokal Aceh melalui paksaan para cendekiawan istana',
+                        D: 'kerajaan militer tertutup yang menyusun kebijakan tanpa melibatkan kontribusi pemikiran para ulama',
+                        E: 'pusat kajian keagamaan yang berkembang terisolasi tanpa hubungan dengan jaringan ulama global'
                     },
-                    explanation: 'Hadirnya ulama terkemuka yang terhubung dengan jaringan keilmuan dunia Islam serta naiknya Sultanah Safiatuddin Syah menunjukkan kematangan intelektual dan peran penting perempuan dalam politik Aceh.'
+                    explanation: 'Hadirnya empat ulama besar yang terhubung dengan jaringan keilmuan dunia Islam serta kepemimpinan Sultanah Safiatuddin Syah mencerminkan kematangan intelektual dan peran penting perempuan dalam politik Aceh.'
                 },
                 {
                     no: 7, topic: 'Kerajaan Demak', indicator: 'Analysis', level: 'C4', answer: 'C',
                     stimulus: 'Kesultanan Demak berdiri di pesisir utara Jawa yang dahulu berada di sekitar Selat Muria. Wilayah pesisirnya terhubung dengan pelabuhan Jepara dan Tuban, sementara kawasan pedalamannya menghasilkan beras dalam jumlah besar. Di sisi lain, Raden Patah membangun kemitraan erat dengan para ulama dan Wali Songo.',
-                    stem: 'Analisis yang paling tepat mengenai faktor pendorong utama kebangkitan Kesultanan Demak sebagai pusat kekuatan baru pasca-kemunduran Majapahit adalah ...',
+                    stem: 'Analisis yang paling tepat mengenai faktor pendorong utama kebangkitan Kesultanan Demak di Pulau Jawa adalah ...',
                     options: {
-                        A: 'Bantuan pasukan bersenjata dari kerajaan-kerajaan di Sumatera untuk mengalahkan seluruh kadipaten pesisir utara Jawa.',
-                        B: 'Keterisolasian wilayah Demak dari jalur perdagangan laut Jawa sehingga terhindar dari persaingan ekonomi antarbandar.',
-                        C: 'Sinergi antara jalur pelayaran Selat Muria, integrasi produksi beras pedalaman dengan pelabuhan pesisir, serta legitimasi sosial-keagamaan dari Wali Songo.',
-                        D: 'Penguasaan mutlak jalur rempah di Kepulauan Maluku melalui perjanjian dagang eksklusif antara Raden Patah dan Portugis.',
-                        E: 'Penghapusan seluruh aktivitas pertanian di pedalaman Jawa agar masyarakat beralih sepenuhnya menjadi pelaut.'
+                        A: 'bantuan pasukan bersenjata dari kerajaan Sumatera untuk menaklukkan seluruh kadipaten di pesisir Jawa',
+                        B: 'keterisolasian wilayah Demak dari Laut Jawa sehingga bebas dari persaingan antarbandar pesisir',
+                        C: 'sinergi jalur Selat Muria, pasokan beras pedalaman ke pelabuhan pesisir, serta dukungan Wali Songo',
+                        D: 'penguasaan mutlak rempah Kepulauan Maluku melalui perjanjian dagang Raden Patah dan Portugis',
+                        E: 'penghapusan sektor pertanian pedalaman Jawa agar seluruh penduduk beralih menjadi pelaut penuh'
                     },
-                    explanation: 'Kejayaan Demak ditopang oleh keunggulan sosio-ekologis (Selat Muria dan surplus beras pedalaman yang didistribusikan melalui pelabuhan pesisir) serta kolaborasi erat antara penguasa (Raden Patah) dan ulama (Wali Songo).'
+                    explanation: 'Kejayaan Demak ditopang oleh keunggulan sosio-ekologis (Selat Muria dan surplus beras pedalaman yang didistribusikan via pelabuhan pesisir) serta kolaborasi erat penguasa (Raden Patah) dengan Wali Songo.'
                 },
                 {
-                    no: 8, topic: 'Kerajaan Demak', indicator: 'Inference', level: 'C4', answer: 'B',
+                    no: 8, topic: 'Kerajaan Demak', indicator: 'Inference', level: 'C4', answer: 'E',
                     stimulus: 'Setelah Sultan Trenggana wafat pada tahun 1546 dalam ekspedisi ke Jawa Timur, terjadi persaingan tajam di lingkungan keluarga kerajaan Demak yang melibatkan pembunuhan Pangeran Sekar dan Sunan Prawata, hingga perebutan takhta oleh Arya Penangsang. Konflik ini berakhir setelah Hadiwijaya mengalahkan Arya Penangsang dan memindahkan pusat kekuasaan ke Pajang.',
-                    stem: 'Dampak strategis jangka panjang yang dapat disimpulkan dari konflik suksesi internal Kesultanan Demak tersebut adalah ...',
+                    stem: 'Dampak strategis jangka panjang yang dapat disimpulkan dari konflik suksesi internal Kesultanan Demak adalah ...',
                     options: {
-                        A: 'Meningkatnya kerja sama militer antara Kesultanan Demak dan VOC dalam menguasai perdagangan beras Nusantara.',
-                        B: 'Melemahnya hegemoni politik maritim pesisir utara Jawa dan bergesernya pusat kekuasaan Islam Jawa menuju wilayah pedalaman.',
-                        C: 'Menguatnya ekspedisi laut Demak untuk merebut kembali Malaka dari kekuasaan Portugis pada pertengahan abad ke-16.',
-                        D: 'Terbentuknya sistem pemerintahan federasi maritim yang menyatukan seluruh pelabuhan Jawa di bawah kendali Arya Penangsang.',
-                        E: 'Berakhirnya seluruh peran pesantren dan masjid sebagai pusat penyebaran agama Islam di Pulau Jawa.'
+                        A: 'menguatnya ekspedisi armada laut Demak untuk merebut kembali Malaka dari Portugis pada abad ke-16',
+                        B: 'meningkatnya aliansi militer Kesultanan Demak dan VOC dalam menguasai perdagangan beras',
+                        C: 'terbentuknya federasi maritim yang menyatukan seluruh pelabuhan Jawa di bawah Arya Penangsang',
+                        D: 'berakhirnya peran pesantren serta masjid sebagai lembaga penyebaran agama Islam di Pulau Jawa',
+                        E: 'melemahnya hegemoni maritim pesisir utara dan bergesernya pusat kekuasaan Islam ke pedalaman'
                     },
-                    explanation: 'Konflik keluarga kerajaan melemahkan struktur politik Demak hingga akhirnya pusat kekuasaan berpindah ke Pajang di pedalaman, menandai pergeseran orientasi kekuasaan Jawa dari pesisir ke pedalaman.'
+                    explanation: 'Konflik keluarga kerajaan melemahkan struktur politik Demak hingga pusat kekuasaan berpindah ke Pajang di pedalaman, menandai pergeseran orientasi kekuasaan Jawa dari pesisir ke pedalaman.'
                 },
                 {
-                    no: 9, topic: 'Kerajaan Mataram Islam', indicator: 'Evaluation', level: 'C5', answer: 'C',
-                    stimulus: 'Pada masa Sultan Agung (1613–1645), Mataram Islam menolak keras kehadiran VOC di Batavia dan memadukan budaya Jawa-Islam seperti kalender Jawa-Islam (1633). Namun, pada masa Amangkurat I dan Amangkurat II, kebijakan sentralisasi yang keras terhadap penguasa daerah serta ketergantungan pada bantuan VOC untuk meredam pemberontakan Trunojoyo memperbesar campur tangan asing hingga berujung pada Perjanjian Giyanti (1755).',
-                    stem: 'Evaluasi historis yang paling tepat terhadap perubahan arah kebijakan politik Mataram Islam pasca-Sultan Agung adalah ...',
+                    no: 9, topic: 'Kerajaan Mataram Islam', indicator: 'Evaluation', level: 'C5', answer: 'B',
+                    stimulus: 'Pada masa Sultan Agung (1613–1645), Mataram Islam menolak kehadiran VOC di Batavia dan memadukan budaya Jawa-Islam seperti kalender Jawa-Islam (1633). Namun, pada masa Amangkurat I dan Amangkurat II, kebijakan sentralisasi yang keras terhadap penguasa daerah serta ketergantungan pada bantuan VOC untuk meredam pemberontakan Trunojoyo memperbesar campur tangan asing hingga berujung pada Perjanjian Giyanti (1755).',
+                    stem: 'Evaluasi historis yang paling tepat terhadap perubahan kebijakan politik Mataram Islam pasca-Sultan Agung adalah ...',
                     options: {
-                        A: 'Kegagalan serangan Sultan Agung ke Batavia pada 1628–1629 menjadi penyebab tunggal pecahnya Mataram menjadi Surakarta dan Yogyakarta.',
-                        B: 'Kebijakan sentralisasi Amangkurat I terbukti paling efektif dalam menghilangkan seluruh konflik suksesi keluarga keraton.',
-                        C: 'Sentralisasi kekuasaan yang mengabaikan aspirasi daerah dan pelibatan VOC dalam konflik internal justru menggerus kedaulatan hingga memecah Mataram.',
-                        D: 'Kerja sama dengan VOC sejak tahun 1646 berhasil mengembalikan kedaulatan penuh pelabuhan pesisir utara kepada raja-raja Mataram.',
-                        E: 'Perjanjian Giyanti 1755 merupakan strategi politik Mataram untuk memperluas wilayah kekuasaan hingga ke luar Pulau Jawa.'
+                        A: 'kebijakan sentralisasi Amangkurat I efektif menghilangkan seluruh konflik suksesi keluarga keraton',
+                        B: 'sentralisasi kaku dan pelibatan VOC dalam konflik domestik menggerus kedaulatan hingga memecah Mataram',
+                        C: 'kerja sama dagang dengan VOC sejak 1646 berhasil mengembalikan kedaulatan pelabuhan pesisir utara',
+                        D: 'Perjanjian Giyanti 1755 dirancang sebagai strategi politik Mataram untuk memperluas wilayah luar Jawa',
+                        E: 'kegagalan serangan Sultan Agung ke Batavia menjadi penyebab tunggal terpecahnya Mataram menjadi dua wilayah'
                     },
-                    explanation: 'Pemusatan administrasi yang kaku memicu ketidakpuasan elite daerah (pemberontakan Trunojoyo), sementara ketergantungan pada bantuan VOC membuka campur tangan asing hingga memecah Mataram melalui Perjanjian Giyanti 1755.'
+                    explanation: 'Pemusatan administrasi yang mengabaikan daerah memicu pemberontakan Trunojoyo, lalu ketergantungan pada bantuan VOC membuka intervensi asing hingga memecah Mataram dalam Perjanjian Giyanti 1755.'
                 },
                 {
-                    no: 10, topic: 'Kerajaan Mataram Islam', indicator: 'Self-Regulation', level: 'C5', answer: 'C',
+                    no: 10, topic: 'Kerajaan Mataram Islam', indicator: 'Self-Regulation', level: 'C5', answer: 'D',
                     stimulus: 'Kebudayaan Mataram Islam menunjukkan integrasi erat antara nilai keislaman dan tradisi lokal Jawa, seperti perayaan Grebeg Maulud dan Grebeg Syawal dengan gunungan hasil bumi, karya Sastra Gending, serta peran pesantren, langgar, dan surau dalam membina moral dan solidaritas sosial masyarakat.',
-                    stem: 'Jika direfleksikan dalam kehidupan masyarakat Indonesia yang majemuk saat ini, sikap kritis dan konstruktif yang paling relevan dari warisan budaya Mataram Islam tersebut adalah ...',
+                    stem: 'Sikap kritis dan konstruktif yang paling relevan bagi masyarakat majemuk masa kini dari warisan Mataram Islam adalah ...',
                     options: {
-                        A: 'Menolak seluruh tradisi budaya daerah karena dianggap bertentangan secara mutlak dengan perkembangan ilmu pengetahuan modern.',
-                        B: 'Menganggap akulturasi budaya hanya relevan pada masa kerajaan tradisional dan tidak lagi dibutuhkan di era globalisasi.',
-                        C: 'Menghindari sikap eksklusif dengan memandang kearifan lokal dan nilai keagamaan sebagai unsur yang dapat berdialog untuk memperkuat solidaritas sosial.',
-                        D: 'Memaksakan penyeragaman tradisi budaya Jawa kepada seluruh daerah di Indonesia agar tercipta identitas nasional tunggal.',
-                        E: 'Memisahkan lembaga pendidikan keagamaan sepenuhnya dari kehidupan sosial masyarakat agar tidak terpengaruh budaya lokal.'
+                        A: 'menganggap akulturasi budaya hanya relevan pada masa kerajaan lama dan tidak berguna sekarang',
+                        B: 'memaksakan penyeragaman budaya Jawa ke seluruh daerah agar terbentuk identitas nasional tunggal',
+                        C: 'menolak seluruh tradisi budaya daerah karena dianggap bertentangan dengan ilmu pengetahuan modern',
+                        D: 'menghindari sikap eksklusif dengan memadukan kearifan lokal dan nilai agama demi solidaritas',
+                        E: 'memisahkan lembaga pendidikan agama dari kehidupan sosial agar terbebas dari pengaruh budaya'
                     },
-                    explanation: 'Indikator Self-Regulation melatih peserta didik merefleksikan bias eksklusivisme dan menerapkan semangat harmoni nilai keagamaan dengan kearifan lokal dalam kehidupan multikultural masa kini.'
+                    explanation: 'Indikator Self-Regulation melatih siswa memeriksa bias eksklusivisme dan menerapkan semangat harmoni nilai keagamaan dengan kearifan lokal dalam kehidupan multikultural masa kini.'
                 },
                 {
-                    no: 11, topic: 'Kerajaan Banten', indicator: 'Analysis', level: 'C4', answer: 'B',
+                    no: 11, topic: 'Kerajaan Banten', indicator: 'Analysis', level: 'C4', answer: 'A',
                     stimulus: 'Terletak strategis di tepi Selat Sunda, Kesultanan Banten tumbuh menjadi pusat perdagangan lada internasional. Pada masa Sultan Ageng Tirtayasa (1651–1683), Banten membuka pelabuhannya secara bebas bagi pedagang berbagai bangsa untuk mencegah ketergantungan pada satu kekuatan dagang, sekaligus memperkuat irigasi pertanian dan pertahanan kerajaan.',
-                    stem: 'Analisis yang paling tepat mengenai hubungan antara kebijakan ekonomi Sultan Ageng Tirtayasa dan ketegangan politik dengan VOC adalah ...',
+                    stem: 'Analisis yang paling tepat mengenai hubungan kebijakan ekonomi Sultan Ageng Tirtayasa dengan konflik VOC adalah ...',
                     options: {
-                        A: 'Persaingan Banten dan VOC hanya berkaitan dengan sengketa batas wilayah pedalaman tanpa menyangkut jalur perdagangan Selat Sunda.',
-                        B: 'Kebijakan perdagangan bebas Banten secara langsung mengancam ambisi monopoli lada VOC sehingga memicu persaingan ekonomi-politik yang tajam.',
-                        C: 'VOC mendukung penuh kebijakan perdagangan bebas Banten asalkan Sultan Ageng Tirtayasa bersedia memindahkan keraton ke Batavia.',
-                        D: 'Penguatan sektor irigasi pertanian membuat Banten menghentikan ekspor lada dan tidak lagi membutuhkan pelabuhan di Selat Sunda.',
-                        E: 'Pembukaan pelabuhan bagi pedagang asing melemahkan pendapatan Banten sehingga sultan terpaksa meminta perlindungan militer VOC.'
+                        A: 'kebijakan perdagangan bebas Banten mengancam ambisi monopoli lada VOC sehingga memicu persaingan',
+                        B: 'ketegangan Banten dan VOC hanya dipicu sengketa batas pedalaman tanpa menyangkut jalur Selat Sunda',
+                        C: 'pembukaan pelabuhan bagi pedagang asing melemahkan ekonomi Banten hingga meminta perlindungan VOC',
+                        D: 'penguatan irigasi pertanian membuat Banten menghentikan ekspor lada dan menutup Selat Sunda',
+                        E: 'VOC mendukung perdagangan bebas Banten dengan syarat Sultan Ageng memindahkan keraton ke Batavia'
                     },
-                    explanation: 'Kemandirian ekonomi Banten melalui kebijakan pelabuhan bebas bagi banyak bangsa bertentangan langsung dengan kepentingan monopoli VOC, membuktikan keterkaitan erat ekonomi dan kedaulatan politik.'
+                    explanation: 'Kemandirian ekonomi Banten melalui pelabuhan bebas bagi banyak bangsa bertentangan langsung dengan ambisi monopoli VOC, membuktikan keterkaitan erat ekonomi dan kedaulatan politik.'
                 },
                 {
-                    no: 12, topic: 'Kerajaan Banten', indicator: 'Self-Regulation', level: 'C5', answer: 'A',
+                    no: 12, topic: 'Kerajaan Banten', indicator: 'Self-Regulation', level: 'C5', answer: 'E',
                     stimulus: 'Kejayaan Kesultanan Banten mulai merosot ketika terjadi konflik internal antara Sultan Ageng Tirtayasa dan putranya, Sultan Haji. VOC memanfaatkan perbedaan kepentingan tersebut dengan mendukung Sultan Haji, yang akhirnya memberi VOC dominasi atas perdagangan lada dan urusan pemerintahan hingga kekuasaan kesultanan dihapuskan pada tahun 1813.',
-                    stem: 'Pelajaran reflektif yang paling esensial dari peristiwa kemunduran Kesultanan Banten bagi pengelolaan kedaulatan bangsa di masa kini dan masa depan adalah ...',
+                    stem: 'Pelajaran reflektif yang paling esensial dari kemunduran Kesultanan Banten bagi kedaulatan bangsa masa kini adalah ...',
                     options: {
-                        A: 'Persatuan internal dan kemandirian ekonomi harus dijaga agar perpecahan domestik tidak dimanfaatkan pihak luar untuk menguasai kepentingan strategis nasional.',
-                        B: 'Kerja sama ekonomi dengan pihak asing tidak perlu diatur oleh regulasi kedaulatan karena pasar bebas selalu menguntungkan pihak lokal.',
-                        C: 'Kedaulatan suatu negara hanya ditentukan oleh letak geografis yang strategis tanpa memerlukan kepemimpinan yang solid dan visioner.',
-                        D: 'Konflik antargenerasi pemimpin merupakan hal wajar yang selalu membawa keuntungan strategis jika diselesaikan dengan bantuan kekuatan asing.',
-                        E: 'Negara berkembang sebaiknya menutup diri secara total dari perdagangan internasional agar terhindar dari segala bentuk persaingan ekonomi.'
+                        A: 'kerja sama ekonomi internasional tidak perlu diatur regulasi kedaulatan karena selalu menguntungkan',
+                        B: 'konflik antargenerasi pemimpin selalu membawa keuntungan bila diselesaikan lewat bantuan asing',
+                        C: 'negara berkembang perlu menutup diri total dari perdagangan global agar terbebas dari persaingan',
+                        D: 'kedaulatan negara hanya ditentukan letak geografis strategis tanpa memerlukan kepemimpinan solid',
+                        E: 'persatuan internal dan kemandirian ekonomi harus dijaga agar perpecahan tidak dimanfaatkan asing'
                     },
-                    explanation: 'Refleksi sejarah Banten menegaskan pentingnya persatuan internal, kepemimpinan visioner, kemandirian ekonomi, serta kewaspadaan terhadap campur tangan asing dalam politik dan ekonomi.'
+                    explanation: 'Refleksi sejarah Banten menegaskan pentingnya persatuan internal, kepemimpinan berintegritas, kemandirian ekonomi, serta kewaspadaan terhadap campur tangan asing.'
                 },
                 {
-                    no: 13, topic: 'Kerajaan Gowa-Tallo', indicator: 'Evaluation', level: 'C5', answer: 'D',
+                    no: 13, topic: 'Kerajaan Gowa-Tallo', indicator: 'Evaluation', level: 'C5', answer: 'C',
                     stimulus: 'Setelah Raja Tallo dan Raja Gowa ke-14 (Sultan Alauddin) memeluk Islam melalui dakwah Datuk ri Bandang, proses Islamisasi menyebar ke kerajaan-kerajaan Bugis di pedalaman. Namun, penolakan beberapa kerajaan tetangga memicu serangkaian perang yang dikenal sebagai Musu Selleng (1608–1611) terhadap Sidenreng, Soppeng, Wajo, dan Bone.',
                     stem: 'Penilaian historis yang paling objektif dan kritis dalam memahami peristiwa Musu Selleng di Sulawesi Selatan adalah ...',
                     options: {
-                        A: 'Seluruh proses penyebaran Islam di Sulawesi Selatan berlangsung tanpa pernah melibatkan gesekan politik antarkerajaan lokal.',
-                        B: 'Peristiwa Musu Selleng murni merupakan konflik dagang antara pedagang Eropa dan kerajaan-kerajaan Bugis di pedalaman.',
-                        C: 'Keterlibatan unsur politik dalam Musu Selleng membuktikan bahwa para ulama seperti Datuk Tallua tidak memiliki peran apa pun di Gowa-Tallo.',
-                        D: 'Islamisasi di Sulawesi Selatan tidak dapat dilihat secara tunggal sebagai dakwah semata, melainkan berkelindan dengan dinamika politik dan ekspansi kekuasaan Gowa-Tallo.',
-                        E: 'Penolakan kerajaan-kerajaan Bugis terhadap ajakan Gowa disebabkan oleh larangan VOC terhadap aktivitas pelayaran di Makassar.'
+                        A: 'seluruh penyebaran Islam di Sulawesi Selatan berlangsung damai tanpa gesekan politik antarkerajaan',
+                        B: 'penolakan kerajaan Bugis terhadap ajakan Gowa dipicu larangan VOC atas aktivitas pelayaran di Makassar',
+                        C: 'Islamisasi tidak berdiri tunggal sebagai dakwah, melainkan berkelindan dengan ekspansi politik Gowa-Tallo',
+                        D: 'peristiwa Musu Selleng murni merupakan sengketa dagang antara pedagang Eropa dan kerajaan pedalaman',
+                        E: 'keterlibatan politik dalam Musu Selleng membuktikan ulama Datuk Tallua tidak berperan di Gowa-Tallo'
                     },
-                    explanation: 'Pendekatan interdisipliner menilai Musu Selleng secara kritis: penyebaran agama Islam pada periode tersebut berlangsung bersamaan dengan kepentingan politik dan perluasan hegemoni Gowa-Tallo.'
+                    explanation: 'Pendekatan interdisipliner menilai Musu Selleng secara objektif: penyebaran Islam pada periode tersebut berlangsung bersamaan dengan kepentingan politik dan perluasan hegemoni Gowa-Tallo.'
                 },
                 {
-                    no: 14, topic: 'Kerajaan Gowa-Tallo', indicator: 'Explanation', level: 'C4', answer: 'D',
+                    no: 14, topic: 'Kerajaan Gowa-Tallo', indicator: 'Explanation', level: 'C4', answer: 'B',
                     stimulus: 'Pelabuhan Somba Opu menjadikan Makassar sebagai bandar internasional penghubung perdagangan Indonesia bagian barat dan timur yang terbuka bagi pedagang asing. Sultan Hasanuddin gigih mempertahankan kebebasan perdagangan tersebut dari tuntutan monopoli VOC, hingga pecah perang yang melibatkan dukungan Arung Palakka dari Bone dan berujung pada Perjanjian Bongaya (1667).',
-                    stem: 'Alasan rasional yang paling tepat menjelaskan mengapa VOC memandang penaklukan Gowa-Tallo dan Benteng Somba Opu sebagai prioritas strategis adalah ...',
+                    stem: 'Alasan rasional utama mengapa VOC memandang penaklukan Gowa-Tallo dan Benteng Somba Opu sebagai prioritas strategis adalah ...',
                     options: {
-                        A: 'Wilayah Makassar merupakan satu-satunya daerah penghasil tanaman cengkih dan pala terbesar di seluruh kepulauan Nusantara.',
-                        B: 'Sultan Hasanuddin melarang seluruh kapal dagang dari Jawa dan Sumatera singgah di perairan Sulawesi Selatan.',
-                        C: 'Benteng Somba Opu berada di jalur utama Selat Malaka yang memutus akses pelayaran VOC menuju India dan Eropa.',
-                        D: 'Keterbukaan Pelabuhan Somba Opu sebagai bandar dagang bebas meruntuhkan upaya VOC memonopoli jalur rempah dari Indonesia timur.',
-                        E: 'Kerajaan Gowa-Tallo menolak seluruh bentuk interaksi sosial dan pertukaran budaya dengan pedagang dari luar Sulawesi.'
+                        A: 'Kerajaan Gowa-Tallo menolak seluruh bentuk interaksi sosial dan pertukaran budaya dengan pedagang luar',
+                        B: 'keterbukaan Pelabuhan Somba Opu sebagai bandar bebas mengganggu monopoli rempah VOC di timur',
+                        C: 'Benteng Somba Opu berada di jalur utama Selat Malaka yang memutus pelayaran VOC ke India',
+                        D: 'Sultan Hasanuddin melarang kapal dagang dari Jawa serta Sumatera berlabuh di Sulawesi Selatan',
+                        E: 'wilayah Makassar merupakan satu-satunya daerah penghasil tanaman cengkih dan pala terbesar'
                     },
-                    explanation: 'Makassar dengan Pelabuhan Somba Opu berfungsi sebagai bandar dagang bebas internasional yang menjadi celah bagi pedagang luar untuk membeli rempah di luar monopoli VOC.'
+                    explanation: 'Makassar dengan Pelabuhan Somba Opu menjadi bandar dagang bebas internasional yang memberi celah bagi pedagang luar untuk membeli rempah tanpa melalui monopoli VOC.'
                 },
                 {
-                    no: 15, topic: 'Kerajaan Ternate dan Tidore', indicator: 'Interpretation', level: 'C4', answer: 'A',
+                    no: 15, topic: 'Kerajaan Ternate dan Tidore', indicator: 'Interpretation', level: 'C4', answer: 'D',
                     stimulus: 'Kedekatan geografis Ternate dan Tidore di Kepulauan Maluku Utara memicu persaingan pengaruh politik dan perdagangan cengkih. Pada abad ke-16, persaingan ini semakin kompleks ketika Ternate menjalin aliansi dengan Portugis dan Tidore bersekutu dengan Spanyol, sebelum akhirnya ketegangan memuncak lewat pembunuhan Sultan Khairun (1570) dan pengusiran Portugis oleh Sultan Baabullah (1575).',
-                    stem: 'Makna utama yang tergambar dari pola hubungan antara Ternate-Tidore dengan bangsa Eropa pada abad ke-16 tersebut adalah ...',
+                    stem: 'Makna utama yang tergambar dari pola aliansi Ternate-Tidore dengan bangsa Eropa pada abad ke-16 adalah ...',
                     options: {
-                        A: 'Aliansi dengan kekuatan Eropa awalnya dimanfaatkan penguasa lokal untuk unggul dalam persaingan regional, namun berisiko tinggi menggerogoti kedaulatan kesultanan.',
-                        B: 'Kerajaan Ternate dan Tidore tidak memiliki struktur politik lokal sebelum bangsa Eropa membangun benteng di Maluku.',
-                        C: 'Persaingan Ternate dan Tidore sepenuhnya dipicu oleh perbedaan agama setelah kedatangan pedagang Arab dan Persia.',
-                        D: 'Perlawanan Sultan Baabullah pada 1570–1575 membuktikan bahwa Ternate tidak pernah menjalin hubungan dagang dengan pihak asing.',
-                        E: 'Kedatangan Portugis dan Spanyol berhasil mendamaikan persaingan ekonomi antara Ternate dan Tidore secara permanen.'
+                        A: 'persaingan Ternate dan Tidore sepenuhnya dipicu perbedaan agama sejak kedatangan saudagar Persia',
+                        B: 'perlawanan Sultan Baabullah membuktikan Ternate tidak pernah menjalin hubungan niaga dengan asing',
+                        C: 'Kerajaan Ternate dan Tidore belum memiliki struktur politik lokal sebelum Eropa mendirikan benteng',
+                        D: 'aliansi Eropa dimanfaatkan demi keunggulan regional, namun berisiko menggerogoti kedaulatan lokal',
+                        E: 'kedatangan Portugis dan Spanyol berhasil mendamaikan persaingan ekonomi Ternate-Tidore permanen'
                     },
-                    explanation: 'Aliansi dengan bangsa Eropa memberi dukungan militer dan dagang jangka pendek dalam persaingan lokal, tetapi campur tangan dan ambisi monopoli Eropa pada akhirnya bertentangan dengan kedaulatan lokal.'
+                    explanation: 'Aliansi dengan bangsa Eropa memberi dukungan militer dan dagang jangka pendek dalam persaingan lokal, tetapi campur tangan dan ambisi monopoli Eropa pada akhirnya mengancam kedaulatan kesultanan.'
                 },
                 {
-                    no: 16, topic: 'Kerajaan Ternate dan Tidore', indicator: 'Inference', level: 'C4', answer: 'D',
+                    no: 16, topic: 'Kerajaan Ternate dan Tidore', indicator: 'Inference', level: 'C4', answer: 'A',
                     stimulus: 'Menghadapi campur tangan Belanda dalam pergantian penguasa serta monopoli perdagangan rempah yang merugikan rakyat Tidore, Sultan Nuku tidak hanya mengandalkan pertempuran fisik. Ia membangun jaringan dukungan lintas wilayah dan budaya bersama masyarakat Maluku dan Papua, serta memanfaatkan persaingan kolonial dengan menjalin hubungan bersama Inggris hingga berhasil merebut Tidore pada 1797.',
                     stem: 'Kesimpulan yang paling tepat mengenai karakter perjuangan Sultan Nuku dalam mempertahankan kedaulatan Tidore adalah ...',
                     options: {
-                        A: 'Kemenangan Sultan Nuku pada 1797 disebabkan oleh keputusan sukarela Belanda meninggalkan seluruh perdagangan rempah di Nusantara.',
-                        B: 'Strategi diplomasi Sultan Nuku menunjukkan bahwa perlawanan bersenjata tidak pernah terjadi di perairan Maluku pada akhir abad ke-18.',
-                        C: 'Perlawanan rakyat Maluku hanya dapat berhasil apabila seluruh kerajaan lokal tunduk sepenuhnya di bawah kekuasaan pemerintah kolonial Inggris.',
-                        D: 'Keberhasilan perlawanan terhadap kolonialisme ditentukan oleh perpaduan solidaritas lintas budaya, kecerdikan diplomasi, penguasaan informasi, dan pemanfaatan rivalitas kekuatan asing.',
-                        E: 'Sultan Nuku hanya memusatkan kekuatannya di dalam Pulau Tidore tanpa membangun jejaring komunikasi dengan wilayah Papua dan sekitarnya.'
+                        A: 'perlawanan sukses memadukan solidaritas lintas budaya, diplomasi cerdas, dan pemanfaatan rivalitas asing',
+                        B: 'perjuangan rakyat Maluku hanya berhasil jika seluruh kerajaan lokal tunduk penuh pada kolonial Inggris',
+                        C: 'Sultan Nuku memusatkan kekuatannya di Pulau Tidore tanpa membangun jejaring komunikasi ke Papua',
+                        D: 'strategi diplomasi Sultan Nuku menandakan tidak pernah terjadi pertempuran fisik di perairan Maluku',
+                        E: 'kemenangan Sultan Nuku pada 1797 terjadi karena Belanda sukarela meninggalkan monopoli rempah'
                     },
-                    explanation: 'Perjuangan Sultan Nuku menunjukkan bahwa mempertahankan kedaulatan melawan kolonialisme menuntut kecerdasan geopolitik: diplomasi, aliansi lintas etnis/wilayah (Maluku-Papua), dan memanfaatkan persaingan Belanda-Inggris.'
+                    explanation: 'Perjuangan Sultan Nuku membuktikan bahwa mempertahankan kedaulatan menuntut kecerdasan geopolitik: diplomasi, aliansi lintas wilayah (Maluku-Papua), dan memanfaatkan persaingan Belanda-Inggris.'
                 }
             ];
 
-            // Post-Test (Versi Acak / Bolak-Balik) — Urutan Nomor & Opsi Persis Sesuai Bagian 3 & 4 Dokumen Asesmen Facione
+            // Post-Test (Versi Bolak-Balik v2) — Urutan Nomor & Opsi Seimbang Persis Sesuai Bagian 3 & 4 Dokumen v2
             const POSTTEST_MAP = [
-                { postNo: 1,  preIdx: 6,  order: ['A', 'C', 'B', 'E', 'D'], answer: 'B' },
-                { postNo: 2,  preIdx: 0,  order: ['E', 'C', 'A', 'B', 'D'], answer: 'C' },
-                { postNo: 3,  preIdx: 10, order: ['D', 'A', 'C', 'B', 'E'], answer: 'D' },
-                { postNo: 4,  preIdx: 5,  order: ['E', 'A', 'B', 'C', 'D'], answer: 'A' },
-                { postNo: 5,  preIdx: 15, order: ['E', 'C', 'B', 'A', 'D'], answer: 'E' },
-                { postNo: 6,  preIdx: 11, order: ['B', 'E', 'A', 'C', 'D'], answer: 'C' },
-                { postNo: 7,  preIdx: 8,  order: ['A', 'E', 'D', 'C', 'B'], answer: 'D' },
-                { postNo: 8,  preIdx: 4,  order: ['A', 'D', 'C', 'E', 'B'], answer: 'D' },
-                { postNo: 9,  preIdx: 9,  order: ['E', 'C', 'D', 'A', 'B'], answer: 'B' },
-                { postNo: 10, preIdx: 12, order: ['E', 'D', 'B', 'A', 'C'], answer: 'B' },
-                { postNo: 11, preIdx: 1,  order: ['E', 'A', 'C', 'D', 'B'], answer: 'E' },
-                { postNo: 12, preIdx: 3,  order: ['E', 'C', 'D', 'B', 'A'], answer: 'A' },
-                { postNo: 13, preIdx: 14, order: ['D', 'B', 'E', 'C', 'A'], answer: 'E' },
-                { postNo: 14, preIdx: 2,  order: ['A', 'C', 'D', 'B', 'E'], answer: 'B' },
-                { postNo: 15, preIdx: 7,  order: ['B', 'D', 'A', 'C', 'E'], answer: 'A' },
-                { postNo: 16, preIdx: 13, order: ['E', 'C', 'D', 'A', 'B'], answer: 'C' }
+                { postNo: 1,  preIdx: 1,  order: ['E', 'C', 'B', 'D', 'A'], answer: 'E' },
+                { postNo: 2,  preIdx: 0,  order: ['C', 'E', 'B', 'D', 'A'], answer: 'A' },
+                { postNo: 3,  preIdx: 5,  order: ['E', 'D', 'A', 'B', 'C'], answer: 'C' },
+                { postNo: 4,  preIdx: 13, order: ['E', 'C', 'A', 'B', 'D'], answer: 'D' },
+                { postNo: 5,  preIdx: 8,  order: ['A', 'E', 'D', 'C', 'B'], answer: 'E' },
+                { postNo: 6,  preIdx: 9,  order: ['A', 'D', 'E', 'C', 'B'], answer: 'B' },
+                { postNo: 7,  preIdx: 14, order: ['D', 'A', 'E', 'C', 'B'], answer: 'A' },
+                { postNo: 8,  preIdx: 3,  order: ['E', 'D', 'B', 'A', 'C'], answer: 'C' },
+                { postNo: 9,  preIdx: 11, order: ['C', 'B', 'D', 'E', 'A'], answer: 'D' },
+                { postNo: 10, preIdx: 4,  order: ['A', 'D', 'B', 'C', 'E'], answer: 'B' },
+                { postNo: 11, preIdx: 7,  order: ['A', 'D', 'E', 'C', 'B'], answer: 'C' },
+                { postNo: 12, preIdx: 10, order: ['E', 'C', 'B', 'D', 'A'], answer: 'E' },
+                { postNo: 13, preIdx: 2,  order: ['E', 'C', 'A', 'D', 'B'], answer: 'A' },
+                { postNo: 14, preIdx: 6,  order: ['A', 'B', 'D', 'C', 'E'], answer: 'D' },
+                { postNo: 15, preIdx: 15, order: ['D', 'A', 'B', 'C', 'E'], answer: 'B' },
+                { postNo: 16, preIdx: 12, order: ['A', 'D', 'C', 'B', 'E'], answer: 'C' }
             ];
             const LETTERS = ['A', 'B', 'C', 'D', 'E'];
             const POSTTEST_QUESTIONS = POSTTEST_MAP.map((m) => {
@@ -4442,8 +4526,8 @@
                 };
             });
 
-            const STORAGE_KEY_PRE = 'nusantara_facione_pretest_v1';
-            const STORAGE_KEY_POST = 'nusantara_facione_postest_v1';
+            const STORAGE_KEY_PRE = 'nusantara_facione_pretest_v2';
+            const STORAGE_KEY_POST = 'nusantara_facione_postest_v2';
             const STORAGE_KEY_PROFILE = 'nusantara_facione_profile_v1';
 
             const assessModal = document.getElementById('modal-assessment');
@@ -4471,7 +4555,7 @@
                 currentIdx: 0,
                 answers: {},
                 student: { nama: '', kelas: '', absen: '' },
-                remainingSec: 1800,
+                remainingSec: ASSESS_DURATION_SEC,
                 timerId: null,
                 isRunning: false,
                 lastResult: null
@@ -4565,29 +4649,29 @@
                 assessState.questions = mode === 'pretest' ? PRETEST_QUESTIONS : POSTTEST_QUESTIONS;
                 assessState.currentIdx = 0;
                 assessState.answers = {};
-                assessState.remainingSec = 1800;
+                assessState.remainingSec = ASSESS_DURATION_SEC;
 
                 const isPre = mode === 'pretest';
-                if (assessBadge) assessBadge.textContent = isPre ? 'BAGIAN 2 · LAYAR DEPAN · ASESMEN AWAL' : 'BAGIAN 3 · HALAMAN AKHIR · VERSI ACAK';
+                if (assessBadge) assessBadge.textContent = isPre ? 'BAGIAN 2 · ASESMEN AWAL · OPSI SEIMBANG' : 'BAGIAN 3 · ASESMEN AKHIR · VERSI BOLAK-BALIK';
                 if (assessTitle) assessTitle.textContent = isPre ? 'Soal Pre-Test Keterampilan Berpikir Kritis (Facione)' : 'Soal Post-Test Keterampilan Berpikir Kritis (Versi Acak)';
                 if (assessIntroDesc) {
                     assessIntroDesc.textContent = isPre
-                        ? 'Kerjakan Pre-Test ini sebelum mempelajari materi 8 Kerajaan Islam di Nusantara untuk memetakan kemampuan awal berpikir kritis Anda berdasarkan 6 indikator Facione.'
-                        : 'Kerjakan Post-Test ini setelah menyelesaikan seluruh materi dan aktivitas pembelajaran. Urutan nomor soal dan pilihan jawaban telah diacak dari versi Pre-Test.';
+                        ? 'Kerjakan Pre-Test ini dalam waktu 20 menit sebelum mempelajari materi 8 Kerajaan Islam di Nusantara untuk memetakan kemampuan awal berpikir kritis Anda berdasarkan 6 indikator Facione.'
+                        : 'Kerjakan Post-Test ini dalam waktu 20 menit setelah menyelesaikan seluruh materi dan aktivitas pembelajaran. Urutan nomor soal dan huruf pilihan jawaban telah diacak penuh dari versi Pre-Test.';
                 }
                 if (assessInstructions) {
                     const steps = isPre
                         ? [
                             'Isilah identitas diri (Nama Lengkap, Kelas, dan Nomor Absen) pada kolom yang tersedia sebelum memulai.',
-                            'Bacalah setiap stimulus (kutipan sejarah/studi kasus) dan pokok soal dengan cermat.',
-                            'Pilihlah satu jawaban yang paling tepat di antara opsi A, B, C, D, atau E berdasarkan penalaran kritis Anda.',
-                            'Kerjakan soal secara mandiri dan jujur untuk mengukur pemahaman awal Anda terhadap materi Kerajaan Islam di Nusantara.'
+                            'Bacalah setiap stimulus sejarah dan pertanyaan dengan cermat sebelum menentukan pilihan jawaban.',
+                            'Pilihlah satu jawaban yang paling tepat (A, B, C, D, atau E) berdasarkan penalaran kritis dan bukti sejarah.',
+                            'Seluruh pilihan jawaban dirancang dengan panjang kalimat yang setara; evaluasilah makna substansinya secara objektif dalam batas waktu 20 menit.'
                         ]
                         : [
                             'Isilah identitas diri (Nama Lengkap, Kelas, dan Nomor Absen) dengan lengkap dan benar.',
-                            'Soal Post-Test dirancang untuk mengukur peningkatan keterampilan berpikir kritis Anda setelah mempelajari seluruh bahan ajar digital.',
-                            'Bacalah kembali setiap stimulus dan opsi jawaban dengan teliti karena urutan soal dan pilihan jawaban telah diacak.',
-                            'Pilihlah satu jawaban yang paling tepat (A, B, C, D, atau E), lalu periksa kembali sebelum mengumpulkan.'
+                            'Soal Post-Test dirancang setara dengan Pre-Test untuk mengukur peningkatan keterampilan berpikir kritis Anda setelah mempelajari seluruh bahan ajar digital.',
+                            'Bacalah kembali setiap stimulus dan opsi jawaban dengan teliti karena urutan nomor soal dan huruf opsi telah dibolak-balik secara sistematis.',
+                            'Seluruh opsi memiliki panjang kalimat yang seimbang; pilihlah jawaban terbaik (A–E) berdasarkan penalaran objektif dalam batas waktu 20 menit.'
                         ];
                     assessInstructions.innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
                 }
@@ -4803,6 +4887,16 @@
                     }).join('');
                 }
 
+                const syncEl = document.getElementById('res-sync-status');
+                if (syncEl) {
+                    syncEl.textContent = resultData.supabaseId
+                        ? '✓ Hasil ini sudah tersimpan di Papan Peringkat Supabase.'
+                        : '';
+                }
+                if (typeof updateResultRankBadge === 'function') {
+                    updateResultRankBadge(resultData);
+                }
+
                 showAssessScreen('result');
             };
 
@@ -4818,7 +4912,7 @@
                     }
                 }
 
-                const usedSec = Math.max(1, 1800 - assessState.remainingSec);
+                const usedSec = Math.max(1, ASSESS_DURATION_SEC - assessState.remainingSec);
                 stopAssessTimer();
 
                 let correct = 0;
@@ -4844,6 +4938,7 @@
                     score,
                     category: cat.label,
                     byIndicator,
+                    durationSec: usedSec,
                     durationText: formatTime(usedSec),
                     timestamp: now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
                 };
@@ -4854,6 +4949,9 @@
 
                 refreshHomeAssessmentBadges();
                 renderAssessmentResult(resultData);
+                if (typeof syncResultToSupabase === 'function') {
+                    syncResultToSupabase(resultData);
+                }
             };
 
             const buildReportText = (r) => {
@@ -4910,7 +5008,7 @@
 
                     assessState.currentIdx = 0;
                     assessState.answers = {};
-                    assessState.remainingSec = 1800;
+                    assessState.remainingSec = ASSESS_DURATION_SEC;
                     assessState.isRunning = true;
 
                     if (assessTimerPill && assessTimerText) {
@@ -4922,7 +5020,7 @@
                         assessState.remainingSec -= 1;
                         if (assessTimerText) assessTimerText.textContent = formatTime(Math.max(0, assessState.remainingSec));
                         if (assessState.remainingSec <= 0) {
-                            showToast('Waktu pengerjaan 30 menit telah habis. Jawaban otomatis dikumpulkan.');
+                            showToast('Waktu pengerjaan 20 menit telah habis. Jawaban otomatis dikumpulkan.');
                             finishAssessment(true);
                         }
                     }, 1000);
@@ -5023,6 +5121,506 @@
                     URL.revokeObjectURL(url);
                     showToast('Laporan hasil berhasil diunduh.');
                 });
+            }
+
+            /* 12. Supabase Live Ranking & Leaderboard Engine (Pre-Test, Post-Test, & Pre->Post) */
+            const SUPABASE_URL = 'https://mhnqgbvnrbcolzcngakd.supabase.co';
+            const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_wZuAQYogop6luem-DdxTCw_rXj8aESc';
+            const SUPABASE_TABLE = 'assessment_results';
+
+            const lbState = {
+                activeTab: 'pretest',
+                selectedClass: 'all',
+                search: '',
+                rows: [],
+                loading: false,
+                needsSetup: false,
+                errorMsg: ''
+            };
+
+            const escapeHtml = (str) => String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
+            const normalizeKey = (nama, kelas, absen) =>
+                `${String(nama || '').trim().toLowerCase()}|${String(kelas || '').trim().toLowerCase()}|${String(absen || '').trim().toLowerCase()}`;
+
+            const formatIndoDateTime = (iso) => {
+                if (!iso) return '-';
+                try {
+                    return new Date(iso).toLocaleString('id-ID', {
+                        day: '2-digit', month: 'short', year: 'numeric',
+                        hour: '2-digit', minute: '2-digit'
+                    });
+                } catch (_) { return iso; }
+            };
+
+            const getCurrentProfileKey = () => {
+                try {
+                    const p = JSON.parse(localStorage.getItem(STORAGE_KEY_PROFILE) || '{}');
+                    if (p && p.nama) return normalizeKey(p.nama, p.kelas, p.absen);
+                } catch (_) {}
+                return '';
+            };
+
+            const sortRankRows = (list) => [...list].sort((a, b) => {
+                const sDiff = Number(b.score) - Number(a.score);
+                if (sDiff !== 0) return sDiff;
+                const dDiff = Number(a.duration_sec ?? 99999) - Number(b.duration_sec ?? 99999);
+                if (dDiff !== 0) return dDiff;
+                return String(a.created_at || '').localeCompare(String(b.created_at || ''));
+            });
+
+            const buildCompareRows = (allRows) => {
+                const map = new Map();
+                allRows.forEach((r) => {
+                    const k = normalizeKey(r.nama, r.kelas, r.absen);
+                    if (!map.has(k)) {
+                        map.set(k, {
+                            key: k,
+                            nama: r.nama,
+                            kelas: r.kelas,
+                            absen: r.absen,
+                            pre: null,
+                            post: null
+                        });
+                    }
+                    const entry = map.get(k);
+                    if (r.mode === 'pretest') {
+                        if (!entry.pre || Number(r.score) > Number(entry.pre.score)) entry.pre = r;
+                    } else if (r.mode === 'postest') {
+                        if (!entry.post || Number(r.score) > Number(entry.post.score)) entry.post = r;
+                    }
+                });
+                return Array.from(map.values())
+                    .map((item) => {
+                        const preScore = item.pre ? Number(item.pre.score) : null;
+                        const postScore = item.post ? Number(item.post.score) : null;
+                        const gain = (preScore !== null && postScore !== null)
+                            ? Number((postScore - preScore).toFixed(1))
+                            : null;
+                        return { ...item, preScore, postScore, gain };
+                    })
+                    .sort((a, b) => {
+                        const ap = a.postScore ?? -1;
+                        const bp = b.postScore ?? -1;
+                        if (bp !== ap) return bp - ap;
+                        const ag = a.gain ?? -999;
+                        const bg = b.gain ?? -999;
+                        if (bg !== ag) return bg - ag;
+                        return (b.preScore ?? -1) - (a.preScore ?? -1);
+                    });
+            };
+
+            const updateResultRankBadge = (resultData) => {
+                const badge = document.getElementById('res-rank-badge');
+                if (!badge || !resultData) return;
+                const modeRows = sortRankRows(lbState.rows.filter((r) => r.mode === resultData.mode));
+                if (modeRows.length === 0) {
+                    badge.classList.add('hidden');
+                    return;
+                }
+                let idx = -1;
+                if (resultData.supabaseId) {
+                    idx = modeRows.findIndex((r) => r.id === resultData.supabaseId);
+                }
+                if (idx === -1) {
+                    const myKey = normalizeKey(resultData.student.nama, resultData.student.kelas, resultData.student.absen);
+                    idx = modeRows.findIndex((r) => normalizeKey(r.nama, r.kelas, r.absen) === myKey);
+                }
+                if (idx !== -1) {
+                    badge.textContent = `Peringkat #${idx + 1} dari ${modeRows.length} peserta`;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            };
+
+            const populateClassFilter = () => {
+                const select = document.getElementById('lb-class-filter');
+                if (!select) return;
+                const prev = lbState.selectedClass;
+                const classes = Array.from(new Set(lbState.rows.map((r) => String(r.kelas || '').trim()).filter(Boolean)))
+                    .sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+                select.innerHTML = '<option value="all">Semua Kelas</option>' +
+                    classes.map((c) => `<option value="${escapeHtml(c)}">Kelas ${escapeHtml(c)}</option>`).join('');
+                select.value = classes.includes(prev) ? prev : 'all';
+                lbState.selectedClass = select.value;
+            };
+
+            const renderLeaderboard = () => {
+                const statusPill = document.getElementById('lb-status-pill');
+                const countPre = document.getElementById('lb-count-pretest');
+                const countPost = document.getElementById('lb-count-postest');
+                const countComp = document.getElementById('lb-count-compare');
+                const statTotal = document.getElementById('lb-stat-total');
+                const statAvg = document.getElementById('lb-stat-avg');
+                const statMax = document.getElementById('lb-stat-max');
+                const statPass = document.getElementById('lb-stat-pass');
+                const thead = document.getElementById('lb-thead');
+                const tbody = document.getElementById('lb-tbody');
+                if (!thead || !tbody) return;
+
+                const preAll = sortRankRows(lbState.rows.filter((r) => r.mode === 'pretest'));
+                const postAll = sortRankRows(lbState.rows.filter((r) => r.mode === 'postest'));
+                const compAll = buildCompareRows(lbState.rows);
+
+                if (countPre) countPre.textContent = String(preAll.length);
+                if (countPost) countPost.textContent = String(postAll.length);
+                if (countComp) countComp.textContent = String(compAll.length);
+
+                // Update Tab Styling
+                document.querySelectorAll('[data-lb-tab]').forEach((btn) => {
+                    const active = btn.dataset.lbTab === lbState.activeTab;
+                    btn.setAttribute('aria-selected', String(active));
+                    btn.className = active
+                        ? 'lb-tab-btn px-4 py-2 rounded-full text-xs font-bold transition bg-ink-900 text-white'
+                        : 'lb-tab-btn px-4 py-2 rounded-full text-xs font-bold transition text-ink-600 hover:text-ink-900';
+                });
+
+                if (statusPill) {
+                    if (lbState.loading) {
+                        statusPill.textContent = 'Memuat data dari Supabase...';
+                    } else if (lbState.needsSetup) {
+                        statusPill.textContent = 'Tabel Supabase belum dibuat (jalankan supabase_setup.sql)';
+                    } else if (lbState.errorMsg) {
+                        statusPill.textContent = 'Gagal memuat: ' + lbState.errorMsg;
+                    } else {
+                        statusPill.textContent = `Terhubung · ${lbState.rows.length} total kiriman`;
+                    }
+                }
+
+                const q = lbState.search.trim().toLowerCase();
+                const clsFilter = lbState.selectedClass;
+                const myKey = getCurrentProfileKey();
+
+                const matchesFilter = (item) => {
+                    if (clsFilter !== 'all' && String(item.kelas || '').trim() !== clsFilter) return false;
+                    if (!q) return true;
+                    return String(item.nama || '').toLowerCase().includes(q)
+                        || String(item.absen || '').toLowerCase().includes(q)
+                        || String(item.kelas || '').toLowerCase().includes(q);
+                };
+
+                if (lbState.activeTab === 'compare') {
+                    thead.innerHTML = `
+                        <tr>
+                            <th class="px-4 py-3.5 w-16">Rank</th>
+                            <th class="px-4 py-3.5">Nama Peserta</th>
+                            <th class="px-4 py-3.5">Kelas / Absen</th>
+                            <th class="px-4 py-3.5 text-center">Pre-Test</th>
+                            <th class="px-4 py-3.5 text-center">Post-Test</th>
+                            <th class="px-4 py-3.5 text-center">Selisih (Gain)</th>
+                            <th class="px-4 py-3.5">Status</th>
+                        </tr>
+                    `;
+                } else {
+                    thead.innerHTML = `
+                        <tr>
+                            <th class="px-4 py-3.5 w-16">Rank</th>
+                            <th class="px-4 py-3.5">Nama Peserta</th>
+                            <th class="px-4 py-3.5">Kelas / Absen</th>
+                            <th class="px-4 py-3.5 text-center">Benar</th>
+                            <th class="px-4 py-3.5 text-center">Nilai</th>
+                            <th class="px-4 py-3.5">Kategori Facione</th>
+                            <th class="px-4 py-3.5 text-center">Durasi</th>
+                            <th class="px-4 py-3.5">Waktu Selesai</th>
+                        </tr>
+                    `;
+                }
+
+                if (lbState.loading && lbState.rows.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="px-6 py-10 text-center text-ink-400">Sedang mengambil data peringkat dari Supabase...</td></tr>`;
+                    return;
+                }
+
+                if (lbState.needsSetup) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="8" class="px-6 py-8 text-center space-y-2">
+                                <p class="font-display font-bold text-ink-900">Database Supabase Belum Memiliki Tabel <code class="px-2 py-0.5 rounded bg-ink-100 text-xs">assessment_results</code></p>
+                                <p class="text-xs text-ink-500 max-w-xl mx-auto leading-relaxed">Buka <strong>Supabase Dashboard → SQL Editor</strong> lalu jalankan file <code>supabase_setup.sql</code> sekali saja. Setelah itu klik <strong>Muat Ulang</strong> dan seluruh peringkat peserta akan tampil otomatis.</p>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                if (lbState.activeTab === 'compare') {
+                    const filtered = compAll.filter(matchesFilter);
+                    const withPost = filtered.filter((r) => r.postScore !== null);
+                    const avgVal = withPost.length ? (withPost.reduce((a, b) => a + b.postScore, 0) / withPost.length).toFixed(1) : '-';
+                    const maxVal = withPost.length ? Math.max(...withPost.map((r) => r.postScore)) : '-';
+                    const passCnt = withPost.filter((r) => r.postScore >= 70).length;
+
+                    if (statTotal) statTotal.textContent = String(filtered.length);
+                    if (statAvg) statAvg.textContent = String(avgVal);
+                    if (statMax) statMax.textContent = String(maxVal);
+                    if (statPass) statPass.textContent = withPost.length ? `${passCnt}/${withPost.length} (${Math.round((passCnt / withPost.length) * 100)}%)` : '-';
+
+                    if (filtered.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="7" class="px-6 py-10 text-center text-ink-400">Belum ada data peserta pada filter ini.</td></tr>`;
+                        return;
+                    }
+
+                    tbody.innerHTML = filtered.map((r, i) => {
+                        const rank = i + 1;
+                        const isMe = myKey && r.key === myKey;
+                        const rankBadge = rank <= 3
+                            ? `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ink-900 text-white font-display font-bold text-xs">#${rank}</span>`
+                            : `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ink-100 text-ink-700 font-mono font-bold text-xs">#${rank}</span>`;
+                        const gainTxt = r.gain === null ? '-' : (r.gain > 0 ? `+${r.gain}` : String(r.gain));
+                        const statusTxt = (r.preScore !== null && r.postScore !== null)
+                            ? 'Lengkap (Pre & Post)'
+                            : (r.preScore !== null ? 'Baru Pre-Test' : 'Baru Post-Test');
+                        return `
+                            <tr class="${isMe ? 'bg-ink-50 font-semibold' : 'hover:bg-ink-50/60'} transition">
+                                <td class="px-4 py-3">${rankBadge}</td>
+                                <td class="px-4 py-3 text-ink-900 font-semibold">
+                                    ${escapeHtml(r.nama)}
+                                    ${isMe ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-ink-900 text-white text-[10px] font-bold uppercase">Anda</span>' : ''}
+                                </td>
+                                <td class="px-4 py-3 text-ink-500">${escapeHtml(r.kelas)} · No. ${escapeHtml(r.absen)}</td>
+                                <td class="px-4 py-3 text-center font-mono font-bold text-ink-900">${r.preScore !== null ? r.preScore : '-'}</td>
+                                <td class="px-4 py-3 text-center font-mono font-bold text-ink-900">${r.postScore !== null ? r.postScore : '-'}</td>
+                                <td class="px-4 py-3 text-center font-mono font-bold ${r.gain > 0 ? 'text-ink-900' : 'text-ink-500'}">${gainTxt}</td>
+                                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-ink-100 text-ink-700 text-[11px] font-semibold">${statusTxt}</span></td>
+                            </tr>
+                        `;
+                    }).join('');
+                    return;
+                }
+
+                // Pre-Test or Post-Test Mode
+                const source = lbState.activeTab === 'pretest' ? preAll : postAll;
+                const filtered = source.filter(matchesFilter);
+
+                if (statTotal) statTotal.textContent = String(filtered.length);
+                if (filtered.length > 0) {
+                    const scores = filtered.map((r) => Number(r.score));
+                    const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
+                    const max = Math.max(...scores);
+                    const passCnt = scores.filter((s) => s >= 70).length;
+                    if (statAvg) statAvg.textContent = String(avg);
+                    if (statMax) statMax.textContent = String(max);
+                    if (statPass) statPass.textContent = `${passCnt}/${filtered.length} (${Math.round((passCnt / filtered.length) * 100)}%)`;
+                } else {
+                    if (statAvg) statAvg.textContent = '-';
+                    if (statMax) statMax.textContent = '-';
+                    if (statPass) statPass.textContent = '-';
+                }
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="px-6 py-10 text-center text-ink-400">Belum ada peserta yang mengerjakan ${lbState.activeTab === 'pretest' ? 'Pre-Test' : 'Post-Test'} pada filter ini. Jadilah yang pertama!</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map((r, i) => {
+                    const rank = i + 1;
+                    const isMe = myKey && normalizeKey(r.nama, r.kelas, r.absen) === myKey;
+                    const rankBadge = rank <= 3
+                        ? `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ink-900 text-white font-display font-bold text-xs">#${rank}</span>`
+                        : `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-ink-100 text-ink-700 font-mono font-bold text-xs">#${rank}</span>`;
+                    return `
+                        <tr class="${isMe ? 'bg-ink-50' : 'hover:bg-ink-50/60'} transition">
+                            <td class="px-4 py-3">${rankBadge}</td>
+                            <td class="px-4 py-3 text-ink-900 font-semibold">
+                                ${escapeHtml(r.nama)}
+                                ${isMe ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-ink-900 text-white text-[10px] font-bold uppercase">Anda</span>' : ''}
+                            </td>
+                            <td class="px-4 py-3 text-ink-500 whitespace-nowrap">${escapeHtml(r.kelas)} · No. ${escapeHtml(r.absen)}</td>
+                            <td class="px-4 py-3 text-center font-mono text-ink-600">${escapeHtml(r.correct_count)}/${escapeHtml(r.total_questions || 16)}</td>
+                            <td class="px-4 py-3 text-center font-display font-bold text-base text-ink-900">${Number(r.score)}</td>
+                            <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full ${Number(r.score) >= 70 ? 'bg-ink-900 text-white' : 'bg-ink-100 text-ink-700'} text-[11px] font-semibold">${escapeHtml(r.category)}</span></td>
+                            <td class="px-4 py-3 text-center font-mono text-xs text-ink-500 whitespace-nowrap">${escapeHtml(r.duration_text || '-')}</td>
+                            <td class="px-4 py-3 text-xs text-ink-400 whitespace-nowrap">${escapeHtml(formatIndoDateTime(r.created_at))}</td>
+                        </tr>
+                    `;
+                }).join('');
+            };
+
+            const fetchLeaderboardData = async (silent = false) => {
+                lbState.loading = true;
+                lbState.errorMsg = '';
+                lbState.needsSetup = false;
+                if (!silent) renderLeaderboard();
+
+                try {
+                    const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=id,mode,nama,kelas,absen,score,correct_count,total_questions,category,duration_sec,duration_text,created_at&order=score.desc,duration_sec.asc,created_at.asc&limit=1000`;
+                    const resp = await fetch(url, {
+                        headers: {
+                            apikey: SUPABASE_PUBLISHABLE_KEY,
+                            Accept: 'application/json'
+                        }
+                    });
+                    if (!resp.ok) {
+                        const errJson = await resp.json().catch(() => ({}));
+                        if (resp.status === 404 || errJson.code === 'PGRST205' || errJson.code === '42P01') {
+                            lbState.needsSetup = true;
+                        } else {
+                            lbState.errorMsg = errJson.message || `HTTP ${resp.status}`;
+                        }
+                        lbState.rows = [];
+                    } else {
+                        const data = await resp.json();
+                        lbState.rows = Array.isArray(data) ? data : [];
+                        populateClassFilter();
+                    }
+                } catch (err) {
+                    lbState.errorMsg = 'Koneksi jaringan terganggu';
+                } finally {
+                    lbState.loading = false;
+                    renderLeaderboard();
+                    if (assessState.lastResult) {
+                        updateResultRankBadge(assessState.lastResult);
+                    }
+                }
+            };
+
+            const syncResultToSupabase = async (resultData) => {
+                const syncEl = document.getElementById('res-sync-status');
+                const rankBadge = document.getElementById('res-rank-badge');
+                if (rankBadge) rankBadge.classList.add('hidden');
+                if (syncEl) syncEl.textContent = 'Menyimpan hasil ke papan peringkat Supabase...';
+
+                try {
+                    const payload = {
+                        mode: resultData.mode,
+                        nama: resultData.student.nama,
+                        kelas: resultData.student.kelas,
+                        absen: resultData.student.absen,
+                        score: resultData.score,
+                        correct_count: resultData.correct,
+                        total_questions: resultData.total,
+                        category: resultData.category,
+                        duration_sec: resultData.durationSec || 0,
+                        duration_text: resultData.durationText || '00:00',
+                        by_indicator: resultData.byIndicator || {}
+                    };
+                    const resp = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+                        method: 'POST',
+                        headers: {
+                            apikey: SUPABASE_PUBLISHABLE_KEY,
+                            'Content-Type': 'application/json',
+                            Prefer: 'return=representation'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!resp.ok) {
+                        const errJson = await resp.json().catch(() => ({}));
+                        if (resp.status === 404 || errJson.code === 'PGRST205') {
+                            if (syncEl) syncEl.textContent = 'Tersimpan lokal. Jalankan supabase_setup.sql di Supabase agar muncul di Papan Peringkat.';
+                        } else {
+                            if (syncEl) syncEl.textContent = `Tersimpan lokal (Supabase: ${errJson.message || 'HTTP ' + resp.status}).`;
+                        }
+                        return;
+                    }
+                    const inserted = await resp.json().catch(() => []);
+                    if (Array.isArray(inserted) && inserted[0] && inserted[0].id) {
+                        resultData.supabaseId = inserted[0].id;
+                        try {
+                            localStorage.setItem(resultData.mode === 'pretest' ? STORAGE_KEY_PRE : STORAGE_KEY_POST, JSON.stringify(resultData));
+                        } catch (_) {}
+                    }
+                    if (syncEl) syncEl.textContent = '✓ Hasil tersimpan di Supabase & masuk ke Papan Peringkat.';
+                    lbState.activeTab = resultData.mode;
+                    await fetchLeaderboardData(true);
+                    updateResultRankBadge(resultData);
+                } catch (_) {
+                    if (syncEl) syncEl.textContent = 'Tersimpan di perangkat (offline). Cek koneksi internet untuk sinkronisasi Supabase.';
+                }
+            };
+
+            // Leaderboard UI Event Listeners
+            document.querySelectorAll('[data-lb-tab]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    lbState.activeTab = btn.dataset.lbTab;
+                    renderLeaderboard();
+                });
+            });
+
+            const lbClassFilter = document.getElementById('lb-class-filter');
+            if (lbClassFilter) {
+                lbClassFilter.addEventListener('change', () => {
+                    lbState.selectedClass = lbClassFilter.value;
+                    renderLeaderboard();
+                });
+            }
+
+            const lbSearchInput = document.getElementById('lb-search-input');
+            if (lbSearchInput) {
+                lbSearchInput.addEventListener('input', () => {
+                    lbState.search = lbSearchInput.value;
+                    renderLeaderboard();
+                });
+            }
+
+            const lbRefreshBtn = document.getElementById('lb-refresh-btn');
+            if (lbRefreshBtn) {
+                lbRefreshBtn.addEventListener('click', () => {
+                    fetchLeaderboardData(false);
+                    showToast('Memperbarui papan peringkat dari Supabase...');
+                });
+            }
+
+            const lbExportCsvBtn = document.getElementById('lb-export-csv-btn');
+            if (lbExportCsvBtn) {
+                lbExportCsvBtn.addEventListener('click', () => {
+                    if (lbState.rows.length === 0) {
+                        showToast('Belum ada data peringkat untuk diekspor.');
+                        return;
+                    }
+                    const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+                    let headers = [];
+                    let dataRows = [];
+                    if (lbState.activeTab === 'compare') {
+                        headers = ['Rank', 'Nama', 'Kelas', 'No Absen', 'Nilai Pre-Test', 'Nilai Post-Test', 'Selisih (Gain)'];
+                        dataRows = buildCompareRows(lbState.rows).map((r, i) => [
+                            i + 1, r.nama, r.kelas, r.absen,
+                            r.preScore ?? '', r.postScore ?? '', r.gain ?? ''
+                        ]);
+                    } else {
+                        const list = sortRankRows(lbState.rows.filter((r) => r.mode === lbState.activeTab));
+                        headers = ['Rank', 'Jenis Tes', 'Nama', 'Kelas', 'No Absen', 'Benar', 'Total Soal', 'Nilai Akhir', 'Kategori Facione', 'Durasi', 'Waktu Submit'];
+                        dataRows = list.map((r, i) => [
+                            i + 1, r.mode === 'pretest' ? 'Pre-Test' : 'Post-Test',
+                            r.nama, r.kelas, r.absen, r.correct_count, r.total_questions || 16,
+                            r.score, r.category, r.duration_text, formatIndoDateTime(r.created_at)
+                        ]);
+                    }
+                    const csvContent = '\uFEFF' + [headers, ...dataRows].map((row) => row.map(csvEscape).join(',')).join('\n');
+                    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `Peringkat_${lbState.activeTab}_Nusantara_Islam.csv`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                    showToast('Data peringkat berhasil diekspor ke CSV (siap dibuka di Excel).');
+                });
+            }
+
+            const resGotoRankBtn = document.getElementById('res-goto-rank-btn');
+            if (resGotoRankBtn) {
+                resGotoRankBtn.addEventListener('click', () => {
+                    if (assessState.lastResult) {
+                        lbState.activeTab = assessState.lastResult.mode;
+                        renderLeaderboard();
+                    }
+                    closeAllModals();
+                    const el = document.getElementById('papan-peringkat');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            // Initial leaderboard fetch on page load (home view)
+            if (view === 'home') {
+                fetchLeaderboardData(true);
             }
         })();
     </script>
