@@ -2022,7 +2022,7 @@
                                     <span id="lb-status-pill" class="px-3 py-1 rounded-full bg-ink-100 text-ink-600 text-[11px] font-medium">Memuat data peringkat...</span>
                                 </div>
                                 <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink-900 tracking-tight">Papan Peringkat Pre-Test &amp; Post-Test</h3>
-                                <p class="text-xs sm:text-sm text-ink-500 mt-1">Menampilkan peringkat seluruh peserta yang telah mengerjakan secara langsung berdasarkan nilai tertinggi dan durasi tercepat.</p>
+                                <p class="text-xs sm:text-sm text-ink-500 mt-1">Menampilkan peringkat seluruh peserta berdasarkan nilai tertinggi &amp; durasi tercepat. Nama peserta disensor (<code class="px-1.5 py-0.5 rounded bg-ink-100 text-ink-700 text-[11px]">A***** ***</code>) untuk menjaga privasi.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
                                 <button type="button" id="lb-refresh-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-ink-200 text-xs font-semibold text-ink-900 hover:border-ink-900 transition">
@@ -2049,10 +2049,13 @@
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2">
+                                <select id="lb-school-filter" aria-label="Filter sekolah" class="px-4 py-2 rounded-full border border-ink-200 bg-white text-xs font-semibold text-ink-900 focus:outline-none focus:border-ink-900">
+                                    <option value="all">Semua Sekolah</option>
+                                </select>
                                 <select id="lb-class-filter" aria-label="Filter kelas" class="px-4 py-2 rounded-full border border-ink-200 bg-white text-xs font-semibold text-ink-900 focus:outline-none focus:border-ink-900">
                                     <option value="all">Semua Kelas</option>
                                 </select>
-                                <input id="lb-search-input" type="search" placeholder="Cari nama / absen..." class="px-4 py-2 rounded-full border border-ink-200 bg-white text-xs text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-ink-900 w-44 sm:w-52">
+                                <input id="lb-search-input" type="search" placeholder="Cari inisial / kelas..." class="px-4 py-2 rounded-full border border-ink-200 bg-white text-xs text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-ink-900 w-40 sm:w-48">
                             </div>
                         </div>
 
@@ -3699,18 +3702,57 @@
                     </div>
 
                     <form id="assess-identity-form" class="space-y-4">
+                        <!-- Step 1: Pilih Sekolah -->
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
                             <div class="sm:col-span-6">
+                                <label for="assess-sekolah" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">1. Asal Sekolah *</label>
+                                <select id="assess-sekolah" required class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
+                                    <option value="">-- Pilih Asal Sekolah --</option>
+                                    <option value="SMA Negeri Jumapolo">SMA Negeri Jumapolo</option>
+                                    <option value="__OTHER__">Sekolah Lainnya (Tulis Manual)</option>
+                                </select>
+                            </div>
+                            <div id="assess-sekolah-manual-wrap" class="sm:col-span-6 hidden">
+                                <label for="assess-sekolah-manual" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">Tulis Nama Sekolah *</label>
+                                <input id="assess-sekolah-manual" type="text" placeholder="Contoh: SMA Negeri 1 Karanganyar" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
+                            </div>
+
+                            <!-- Step 2: Pilih Kelas (Terfilter setelah Sekolah dipilih) -->
+                            <div id="assess-roster-kelas-wrap" class="sm:col-span-6">
+                                <label for="assess-kelas-select" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">2. Pilih Kelas *</label>
+                                <select id="assess-kelas-select" disabled class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-ink-50 text-sm text-ink-900 focus:outline-none focus:border-ink-900 disabled:opacity-60 disabled:cursor-not-allowed">
+                                    <option value="">-- Pilih sekolah terlebih dahulu --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Pilih Nama Siswa (Roster Terfilter) -->
+                        <div id="assess-roster-nama-wrap" class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                            <div class="sm:col-span-9">
+                                <label for="assess-nama-select" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">3. Pilih Nama Anda *</label>
+                                <select id="assess-nama-select" disabled class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-ink-50 text-sm text-ink-900 focus:outline-none focus:border-ink-900 disabled:opacity-60 disabled:cursor-not-allowed">
+                                    <option value="">-- Pilih kelas terlebih dahulu --</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label for="assess-absen-auto" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">No. Absen</label>
+                                <input id="assess-absen-auto" type="text" readonly placeholder="Otomatis" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-ink-100 text-sm font-mono font-bold text-ink-900 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Fallback Input Manual (khusus jika memilih "Sekolah Lainnya") -->
+                        <div id="assess-manual-fields" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-4">
+                            <div class="sm:col-span-6">
                                 <label for="assess-nama" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">Nama Lengkap *</label>
-                                <input id="assess-nama" type="text" required placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
+                                <input id="assess-nama" type="text" placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
                             </div>
                             <div class="sm:col-span-3">
                                 <label for="assess-kelas" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">Kelas *</label>
-                                <input id="assess-kelas" type="text" required placeholder="Contoh: X-1" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
+                                <input id="assess-kelas" type="text" placeholder="Contoh: X.4" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
                             </div>
                             <div class="sm:col-span-3">
                                 <label for="assess-absen" class="block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5">No. Absen *</label>
-                                <input id="assess-absen" type="text" required placeholder="Contoh: 12" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
+                                <input id="assess-absen" type="text" placeholder="Contoh: 12" class="w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-sm text-ink-900 focus:outline-none focus:border-ink-900">
                             </div>
                         </div>
 
@@ -4528,7 +4570,88 @@
 
             const STORAGE_KEY_PRE = 'nusantara_facione_pretest_v2';
             const STORAGE_KEY_POST = 'nusantara_facione_postest_v2';
-            const STORAGE_KEY_PROFILE = 'nusantara_facione_profile_v1';
+            const STORAGE_KEY_PROFILE = 'nusantara_facione_profile_v2';
+
+            // Daftar Siswa Default (Offline Fallback — akan disinkronkan otomatis dari tabel Supabase `students`)
+            let SCHOOL_ROSTER = {
+                'SMA Negeri Jumapolo': {
+                    'X.4': [
+                        { absen: '1',  nama: 'Aditya Abi Yudhistira' },
+                        { absen: '2',  nama: 'Afzal Satria Utama' },
+                        { absen: '3',  nama: 'Alfan Rachmad Tullah' },
+                        { absen: '4',  nama: 'Alia Ramadhani Nur Salihah' },
+                        { absen: '5',  nama: 'Ardita Gustav Ramdhani' },
+                        { absen: '6',  nama: 'Asyafiah Aprilia Asmaul Husna' },
+                        { absen: '7',  nama: 'Azzahro Ruzana Khoirani' },
+                        { absen: '8',  nama: 'Belvana Nazwa Muzhiroh' },
+                        { absen: '9',  nama: 'Bianca Aurellia Shaloom' },
+                        { absen: '10', nama: 'Citra Hiba Azzahra' },
+                        { absen: '11', nama: 'Danang Mohamad Riski' },
+                        { absen: '12', nama: 'Diky Afriyanto' },
+                        { absen: '13', nama: 'Filza Khalishah Amalina' },
+                        { absen: '14', nama: 'Hasna Khoirunnisa' },
+                        { absen: '15', nama: 'Hayu Saputri' },
+                        { absen: '16', nama: 'Julia Anggita Devy' },
+                        { absen: '17', nama: 'Kinanthi Lam Haq' },
+                        { absen: '18', nama: 'Kinanti Ayu Pratama' },
+                        { absen: '19', nama: 'Mely Oktaviana' },
+                        { absen: '20', nama: 'Mohammad Fathurrahman' },
+                        { absen: '21', nama: 'Mohammad Rifki Saputra' },
+                        { absen: '22', nama: 'Mukhlis Nur Huda' },
+                        { absen: '23', nama: 'Niswa Aulia Putri' },
+                        { absen: '24', nama: 'Nurashila Rosidina' },
+                        { absen: '25', nama: 'Putri Desita Ningrum' },
+                        { absen: '26', nama: 'Rama Alfa Rizki Ananta' },
+                        { absen: '27', nama: 'Rasya Alfirdaus' },
+                        { absen: '28', nama: 'Robi Khoirul Muksin' },
+                        { absen: '29', nama: 'Roshanara Arsyakayla' },
+                        { absen: '30', nama: 'Sigit Kurniawan' },
+                        { absen: '31', nama: 'Siwi Albina Ikhtilafi' },
+                        { absen: '32', nama: 'Syarif Hidayatullah' },
+                        { absen: '33', nama: 'Tiko Zalfari Muhamad Farhan' },
+                        { absen: '34', nama: 'Vina Aulia Apriliani' },
+                        { absen: '35', nama: 'Wahyu Khoirul Huda' },
+                        { absen: '36', nama: 'Zakia Lintang Hapsari' }
+                    ],
+                    'X.6': [
+                        { absen: '1',  nama: 'Afifah Miftakhul Janah' },
+                        { absen: '2',  nama: 'Agnes Nabila Aurelia' },
+                        { absen: '3',  nama: 'Aji Seno' },
+                        { absen: '4',  nama: 'Alea Firstyandika Atha Hernowo' },
+                        { absen: '5',  nama: 'Amanda Fellys Pramesti' },
+                        { absen: '6',  nama: 'Anjani Icha Maharani' },
+                        { absen: '7',  nama: 'Asiffa Tri Ika Yekti' },
+                        { absen: '8',  nama: 'Awan Kurnia Chandra' },
+                        { absen: '9',  nama: 'Awwaliah Ramadhani' },
+                        { absen: '10', nama: 'Basuki Andhika Mahendra' },
+                        { absen: '11', nama: 'Belva Athaya Putriavara' },
+                        { absen: '12', nama: 'Cika Nur Fatimah' },
+                        { absen: '13', nama: 'Danish Anggi Aryana' },
+                        { absen: '14', nama: 'Emir Irsyadu Akbar' },
+                        { absen: '15', nama: 'Fatihah Salsabila Zahiyyah' },
+                        { absen: '16', nama: 'Fatimah Azzahradita' },
+                        { absen: '17', nama: 'Frizca Putri Mey Linda' },
+                        { absen: '18', nama: 'Gisella Yasmine Al Masyita' },
+                        { absen: '19', nama: 'Haita Juniar Harlaini' },
+                        { absen: '20', nama: 'Ibnu Ramadhan' },
+                        { absen: '21', nama: 'Joe Fatir Yuswadi' },
+                        { absen: '22', nama: 'Margaretha Putri Santa Clara' },
+                        { absen: '23', nama: 'Mhestiara Najwa Elfreda' },
+                        { absen: '24', nama: 'Mochamad Rivai' },
+                        { absen: '25', nama: 'Mufidah Afnan Shabihah' },
+                        { absen: '26', nama: 'Muhammad Akbar Maulana' },
+                        { absen: '27', nama: 'Muhammad Khoerul Ibadurrahman' },
+                        { absen: '28', nama: 'Nadia Tri Lestari' },
+                        { absen: '29', nama: 'Qory Sandioreva Xinema Navarette' },
+                        { absen: '30', nama: 'Qq Bayu Dwipha' },
+                        { absen: '31', nama: 'Rahmawati' },
+                        { absen: '32', nama: 'Ridwan Setyawan Raharjo' },
+                        { absen: '33', nama: 'Ruktiana' },
+                        { absen: '34', nama: 'Vinsensius Satrio Jati Utomo' },
+                        { absen: '35', nama: 'Wahyu Arif Prasetyo' }
+                    ]
+                }
+            };
 
             const assessModal = document.getElementById('modal-assessment');
             const assessBadge = document.getElementById('assess-badge');
@@ -4541,6 +4664,15 @@
             const assessScreenQuiz = document.getElementById('assess-screen-quiz');
             const assessScreenResult = document.getElementById('assess-screen-result');
             const assessIdentityForm = document.getElementById('assess-identity-form');
+            const assessSekolah = document.getElementById('assess-sekolah');
+            const assessSekolahManualWrap = document.getElementById('assess-sekolah-manual-wrap');
+            const assessSekolahManual = document.getElementById('assess-sekolah-manual');
+            const assessRosterKelasWrap = document.getElementById('assess-roster-kelas-wrap');
+            const assessRosterNamaWrap = document.getElementById('assess-roster-nama-wrap');
+            const assessManualFields = document.getElementById('assess-manual-fields');
+            const assessKelasSelect = document.getElementById('assess-kelas-select');
+            const assessNamaSelect = document.getElementById('assess-nama-select');
+            const assessAbsenAuto = document.getElementById('assess-absen-auto');
             const assessNama = document.getElementById('assess-nama');
             const assessKelas = document.getElementById('assess-kelas');
             const assessAbsen = document.getElementById('assess-absen');
@@ -4549,12 +4681,133 @@
             const assessViewSavedBtn = document.getElementById('assess-view-saved-btn');
             const assessBody = document.getElementById('assess-body');
 
+            const populateSchoolSelectOptions = (preserveVal = null) => {
+                if (!assessSekolah) return;
+                const current = preserveVal !== null ? preserveVal : assessSekolah.value;
+                const schools = Object.keys(SCHOOL_ROSTER).sort((a, b) => a.localeCompare(b, 'id'));
+                assessSekolah.innerHTML =
+                    '<option value="">-- Pilih Asal Sekolah --</option>' +
+                    schools.map((s) => `<option value="${s.replace(/"/g, '&quot;')}">${s}</option>`).join('') +
+                    '<option value="__OTHER__">Sekolah Lainnya (Tulis Manual)</option>';
+                if (current === '__OTHER__' || schools.includes(current)) {
+                    assessSekolah.value = current;
+                }
+            };
+
+            const syncRosterDropdowns = (prefill = null) => {
+                if (!assessSekolah) return;
+                const schoolVal = assessSekolah.value;
+                const isManual = schoolVal === '__OTHER__';
+                const schoolData = SCHOOL_ROSTER[schoolVal] || null;
+
+                if (assessSekolahManualWrap) assessSekolahManualWrap.classList.toggle('hidden', !isManual);
+                if (assessRosterKelasWrap) assessRosterKelasWrap.classList.toggle('hidden', isManual);
+                if (assessRosterNamaWrap) assessRosterNamaWrap.classList.toggle('hidden', isManual);
+                if (assessManualFields) assessManualFields.classList.toggle('hidden', !isManual);
+
+                if (assessSekolahManual) assessSekolahManual.required = isManual;
+                if (assessNama) assessNama.required = isManual;
+                if (assessKelas) assessKelas.required = isManual;
+                if (assessAbsen) assessAbsen.required = isManual;
+
+                if (isManual) {
+                    if (assessKelasSelect) assessKelasSelect.required = false;
+                    if (assessNamaSelect) assessNamaSelect.required = false;
+                    return;
+                }
+
+                if (assessKelasSelect) {
+                    assessKelasSelect.required = true;
+                    if (!schoolData) {
+                        assessKelasSelect.disabled = true;
+                        assessKelasSelect.classList.add('bg-ink-50');
+                        assessKelasSelect.classList.remove('bg-white');
+                        assessKelasSelect.innerHTML = '<option value="">-- Pilih sekolah terlebih dahulu --</option>';
+                    } else {
+                        const classes = Object.keys(schoolData).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+                        assessKelasSelect.disabled = false;
+                        assessKelasSelect.classList.remove('bg-ink-50');
+                        assessKelasSelect.classList.add('bg-white');
+                        assessKelasSelect.innerHTML = '<option value="">-- Pilih Kelas --</option>' +
+                            classes.map((c) => `<option value="${c}">Kelas ${c} (${schoolData[c].length} Siswa)</option>`).join('');
+                        if (prefill && prefill.kelas && schoolData[prefill.kelas]) {
+                            assessKelasSelect.value = prefill.kelas;
+                        }
+                    }
+                }
+
+                const syncStudentsForClass = () => {
+                    if (!assessNamaSelect || !assessKelasSelect) return;
+                    const kelasVal = assessKelasSelect.value;
+                    const students = (schoolData && kelasVal && schoolData[kelasVal]) ? schoolData[kelasVal] : null;
+                    assessNamaSelect.required = true;
+                    if (!students) {
+                        assessNamaSelect.disabled = true;
+                        assessNamaSelect.classList.add('bg-ink-50');
+                        assessNamaSelect.classList.remove('bg-white');
+                        assessNamaSelect.innerHTML = '<option value="">-- Pilih kelas terlebih dahulu --</option>';
+                        if (assessAbsenAuto) assessAbsenAuto.value = '';
+                        return;
+                    }
+                    assessNamaSelect.disabled = false;
+                    assessNamaSelect.classList.remove('bg-ink-50');
+                    assessNamaSelect.classList.add('bg-white');
+                    assessNamaSelect.innerHTML = '<option value="">-- Pilih Nama Anda --</option>' +
+                        students.map((st) => `<option value="${st.nama.replace(/"/g, '&quot;')}" data-absen="${st.absen}" data-student-id="${st.id || ''}">${String(st.absen).padStart(2, '0')}. ${st.nama}</option>`).join('');
+                    if (prefill && prefill.nama) {
+                        const match = students.find((st) => st.nama === prefill.nama);
+                        if (match) {
+                            assessNamaSelect.value = match.nama;
+                            if (assessAbsenAuto) assessAbsenAuto.value = match.absen;
+                        } else if (assessAbsenAuto) {
+                            assessAbsenAuto.value = '';
+                        }
+                    } else if (assessAbsenAuto) {
+                        assessAbsenAuto.value = '';
+                    }
+                };
+
+                syncStudentsForClass();
+            };
+
+            if (assessSekolah) {
+                assessSekolah.addEventListener('change', () => syncRosterDropdowns(null));
+            }
+            if (assessKelasSelect) {
+                assessKelasSelect.addEventListener('change', () => {
+                    const schoolData = SCHOOL_ROSTER[assessSekolah ? assessSekolah.value : ''] || null;
+                    const kelasVal = assessKelasSelect.value;
+                    const students = (schoolData && kelasVal && schoolData[kelasVal]) ? schoolData[kelasVal] : null;
+                    if (!assessNamaSelect) return;
+                    if (!students) {
+                        assessNamaSelect.disabled = true;
+                        assessNamaSelect.classList.add('bg-ink-50');
+                        assessNamaSelect.classList.remove('bg-white');
+                        assessNamaSelect.innerHTML = '<option value="">-- Pilih kelas terlebih dahulu --</option>';
+                        if (assessAbsenAuto) assessAbsenAuto.value = '';
+                        return;
+                    }
+                    assessNamaSelect.disabled = false;
+                    assessNamaSelect.classList.remove('bg-ink-50');
+                    assessNamaSelect.classList.add('bg-white');
+                    assessNamaSelect.innerHTML = '<option value="">-- Pilih Nama Anda --</option>' +
+                        students.map((st) => `<option value="${st.nama.replace(/"/g, '&quot;')}" data-absen="${st.absen}" data-student-id="${st.id || ''}">${String(st.absen).padStart(2, '0')}. ${st.nama}</option>`).join('');
+                    if (assessAbsenAuto) assessAbsenAuto.value = '';
+                });
+            }
+            if (assessNamaSelect) {
+                assessNamaSelect.addEventListener('change', () => {
+                    const opt = assessNamaSelect.options[assessNamaSelect.selectedIndex];
+                    if (assessAbsenAuto) assessAbsenAuto.value = opt && opt.dataset.absen ? opt.dataset.absen : '';
+                });
+            }
+
             let assessState = {
                 mode: 'pretest',
                 questions: PRETEST_QUESTIONS,
                 currentIdx: 0,
                 answers: {},
-                student: { nama: '', kelas: '', absen: '' },
+                student: { sekolah: '', nama: '', kelas: '', absen: '' },
                 remainingSec: ASSESS_DURATION_SEC,
                 timerId: null,
                 isRunning: false,
@@ -4662,13 +4915,13 @@
                 if (assessInstructions) {
                     const steps = isPre
                         ? [
-                            'Isilah identitas diri (Nama Lengkap, Kelas, dan Nomor Absen) pada kolom yang tersedia sebelum memulai.',
+                            'Pilih Asal Sekolah terlebih dahulu, kemudian pilih Kelas, lalu pilih Nama Anda sendiri.',
                             'Bacalah setiap stimulus sejarah dan pertanyaan dengan cermat sebelum menentukan pilihan jawaban.',
                             'Pilihlah satu jawaban yang paling tepat (A, B, C, D, atau E) berdasarkan penalaran kritis dan bukti sejarah.',
                             'Seluruh pilihan jawaban dirancang dengan panjang kalimat yang setara; evaluasilah makna substansinya secara objektif dalam batas waktu 20 menit.'
                         ]
                         : [
-                            'Isilah identitas diri (Nama Lengkap, Kelas, dan Nomor Absen) dengan lengkap dan benar.',
+                            'Pilih Asal Sekolah terlebih dahulu, kemudian pilih Kelas, lalu pilih Nama Anda sendiri dengan benar.',
                             'Soal Post-Test dirancang setara dengan Pre-Test untuk mengukur peningkatan keterampilan berpikir kritis Anda setelah mempelajari seluruh bahan ajar digital.',
                             'Bacalah kembali setiap stimulus dan opsi jawaban dengan teliti karena urutan nomor soal dan huruf opsi telah dibolak-balik secara sistematis.',
                             'Seluruh opsi memiliki panjang kalimat yang seimbang; pilihlah jawaban terbaik (A–E) berdasarkan penalaran objektif dalam batas waktu 20 menit.'
@@ -4676,13 +4929,28 @@
                     assessInstructions.innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
                 }
 
-                // Prefill saved student profile
+                // Prefill saved student profile (School -> Class -> Name cascading)
                 try {
                     const prof = JSON.parse(localStorage.getItem(STORAGE_KEY_PROFILE) || '{}');
-                    if (assessNama && prof.nama) assessNama.value = prof.nama;
-                    if (assessKelas && prof.kelas) assessKelas.value = prof.kelas;
-                    if (assessAbsen && prof.absen) assessAbsen.value = prof.absen;
-                } catch (_) {}
+                    if (assessSekolah) {
+                        if (prof.sekolah && SCHOOL_ROSTER[prof.sekolah]) {
+                            assessSekolah.value = prof.sekolah;
+                            syncRosterDropdowns(prof);
+                        } else if (prof.sekolah) {
+                            assessSekolah.value = '__OTHER__';
+                            syncRosterDropdowns(null);
+                            if (assessSekolahManual) assessSekolahManual.value = prof.sekolah;
+                            if (assessNama && prof.nama) assessNama.value = prof.nama;
+                            if (assessKelas && prof.kelas) assessKelas.value = prof.kelas;
+                            if (assessAbsen && prof.absen) assessAbsen.value = prof.absen;
+                        } else {
+                            assessSekolah.value = '';
+                            syncRosterDropdowns(null);
+                        }
+                    }
+                } catch (_) {
+                    syncRosterDropdowns(null);
+                }
 
                 // Show previous saved result option if exists
                 const saved = getSavedResult(mode);
@@ -4705,7 +4973,7 @@
 
                 const studentLabel = document.getElementById('assess-student-label');
                 const answeredCount = document.getElementById('assess-answered-count');
-                if (studentLabel) studentLabel.textContent = `${assessState.student.nama} · ${assessState.student.kelas} (No. ${assessState.student.absen})`;
+                if (studentLabel) studentLabel.textContent = `${assessState.student.nama} · ${assessState.student.kelas} (No. ${assessState.student.absen})${assessState.student.sekolah ? ' · ' + assessState.student.sekolah : ''}`;
                 if (answeredCount) answeredCount.textContent = `${answeredKeys.length} / ${assessState.questions.length}`;
 
                 // Render 1-16 number grid
@@ -4793,7 +5061,7 @@
 
                 if (modeLbl) modeLbl.textContent = isPre ? 'HASIL PRE-TEST BERPIKIR KRITIS (FACIONE)' : 'HASIL POST-TEST BERPIKIR KRITIS (VERSI ACAK)';
                 if (nameEl) nameEl.textContent = resultData.student.nama;
-                if (metaEl) metaEl.textContent = `Kelas ${resultData.student.kelas} · No. Absen ${resultData.student.absen} · Durasi ${resultData.durationText} · ${resultData.timestamp}`;
+                if (metaEl) metaEl.textContent = `${resultData.student.sekolah ? resultData.student.sekolah + ' · ' : ''}Kelas ${resultData.student.kelas} · No. Absen ${resultData.student.absen} · Durasi ${resultData.durationText} · ${resultData.timestamp}`;
                 if (catBadge) catBadge.textContent = `Kategori: ${resultData.category}`;
                 if (scoreEl) scoreEl.textContent = String(resultData.score);
                 if (ratioEl) ratioEl.textContent = `${resultData.correct} / 16 Benar`;
@@ -4960,6 +5228,7 @@
                     `LAPORAN HASIL ${title}`,
                     'Bahan Ajar Digital: Kerajaan-Kerajaan Islam di Nusantara (Pendidikan Sejarah UNS)',
                     '============================================================',
+                    `Sekolah      : ${r.student.sekolah || 'SMA Negeri Jumapolo'}`,
                     `Nama Lengkap : ${r.student.nama}`,
                     `Kelas        : ${r.student.kelas}`,
                     `No. Absen    : ${r.student.absen}`,
@@ -4994,14 +5263,39 @@
             if (assessIdentityForm) {
                 assessIdentityForm.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    const nama = (assessNama ? assessNama.value : '').trim();
-                    const kelas = (assessKelas ? assessKelas.value : '').trim();
-                    const absen = (assessAbsen ? assessAbsen.value : '').trim();
-                    if (!nama || !kelas || !absen) {
-                        showToast('Mohon lengkapi Nama Lengkap, Kelas, dan Nomor Absen terlebih dahulu.');
+                    const schoolPick = assessSekolah ? assessSekolah.value : '';
+                    let sekolah = '';
+                    let kelas = '';
+                    let nama = '';
+                    let absen = '';
+                    let studentId = null;
+
+                    if (!schoolPick) {
+                        showToast('Mohon pilih Asal Sekolah terlebih dahulu.');
                         return;
                     }
-                    assessState.student = { nama, kelas, absen };
+                    if (schoolPick === '__OTHER__') {
+                        sekolah = (assessSekolahManual ? assessSekolahManual.value : '').trim();
+                        nama = (assessNama ? assessNama.value : '').trim();
+                        kelas = (assessKelas ? assessKelas.value : '').trim();
+                        absen = (assessAbsen ? assessAbsen.value : '').trim();
+                    } else {
+                        sekolah = schoolPick;
+                        kelas = (assessKelasSelect ? assessKelasSelect.value : '').trim();
+                        nama = (assessNamaSelect ? assessNamaSelect.value : '').trim();
+                        absen = (assessAbsenAuto ? assessAbsenAuto.value : '').trim();
+                        const selOpt = assessNamaSelect && assessNamaSelect.options[assessNamaSelect.selectedIndex];
+                        if (selOpt && selOpt.dataset.studentId) {
+                            const parsedId = Number(selOpt.dataset.studentId);
+                            if (Number.isFinite(parsedId) && parsedId > 0) studentId = parsedId;
+                        }
+                    }
+
+                    if (!sekolah || !kelas || !nama || !absen) {
+                        showToast('Mohon lengkapi Asal Sekolah, Kelas, dan Nama Anda terlebih dahulu.');
+                        return;
+                    }
+                    assessState.student = { studentId, sekolah, nama, kelas, absen };
                     try {
                         localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(assessState.student));
                     } catch (_) {}
@@ -5130,6 +5424,7 @@
 
             const lbState = {
                 activeTab: 'pretest',
+                selectedSchool: 'all',
                 selectedClass: 'all',
                 search: '',
                 rows: [],
@@ -5144,6 +5439,21 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+
+            // Sensor nama peserta pada Papan Peringkat (contoh: "Aditya Abi Yudhistira" -> "A***** *** *****")
+            const maskStudentName = (fullName) => {
+                const clean = String(fullName || '').trim().replace(/\s+/g, ' ');
+                if (!clean) return '***';
+                const parts = clean.split(' ');
+                return parts.map((word, idx) => {
+                    if (idx === 0) {
+                        const first = word.charAt(0).toUpperCase();
+                        const restLen = Math.max(3, word.length - 1);
+                        return first + '*'.repeat(restLen);
+                    }
+                    return '*'.repeat(Math.min(Math.max(3, word.length), 5));
+                }).join(' ');
+            };
 
             const normalizeKey = (nama, kelas, absen) =>
                 `${String(nama || '').trim().toLowerCase()}|${String(kelas || '').trim().toLowerCase()}|${String(absen || '').trim().toLowerCase()}`;
@@ -5181,6 +5491,7 @@
                     if (!map.has(k)) {
                         map.set(k, {
                             key: k,
+                            sekolah: r.sekolah || 'SMA Negeri Jumapolo',
                             nama: r.nama,
                             kelas: r.kelas,
                             absen: r.absen,
@@ -5239,11 +5550,25 @@
                 }
             };
 
-            const populateClassFilter = () => {
+            const populateSchoolAndClassFilters = () => {
+                const schoolSelect = document.getElementById('lb-school-filter');
+                if (schoolSelect) {
+                    const prevSchool = lbState.selectedSchool;
+                    const schools = Array.from(new Set(lbState.rows.map((r) => String(r.sekolah || 'SMA Negeri Jumapolo').trim()).filter(Boolean)))
+                        .sort((a, b) => a.localeCompare(b, 'id'));
+                    schoolSelect.innerHTML = '<option value="all">Semua Sekolah</option>' +
+                        schools.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+                    schoolSelect.value = schools.includes(prevSchool) ? prevSchool : 'all';
+                    lbState.selectedSchool = schoolSelect.value;
+                }
+
                 const select = document.getElementById('lb-class-filter');
                 if (!select) return;
                 const prev = lbState.selectedClass;
-                const classes = Array.from(new Set(lbState.rows.map((r) => String(r.kelas || '').trim()).filter(Boolean)))
+                const scopedRows = lbState.selectedSchool === 'all'
+                    ? lbState.rows
+                    : lbState.rows.filter((r) => String(r.sekolah || 'SMA Negeri Jumapolo').trim() === lbState.selectedSchool);
+                const classes = Array.from(new Set(scopedRows.map((r) => String(r.kelas || '').trim()).filter(Boolean)))
                     .sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
                 select.innerHTML = '<option value="all">Semua Kelas</option>' +
                     classes.map((c) => `<option value="${escapeHtml(c)}">Kelas ${escapeHtml(c)}</option>`).join('');
@@ -5294,23 +5619,27 @@
                 }
 
                 const q = lbState.search.trim().toLowerCase();
+                const schoolFilter = lbState.selectedSchool;
                 const clsFilter = lbState.selectedClass;
                 const myKey = getCurrentProfileKey();
 
                 const matchesFilter = (item) => {
+                    const itemSchool = String(item.sekolah || 'SMA Negeri Jumapolo').trim();
+                    if (schoolFilter !== 'all' && itemSchool !== schoolFilter) return false;
                     if (clsFilter !== 'all' && String(item.kelas || '').trim() !== clsFilter) return false;
                     if (!q) return true;
-                    return String(item.nama || '').toLowerCase().includes(q)
-                        || String(item.absen || '').toLowerCase().includes(q)
-                        || String(item.kelas || '').toLowerCase().includes(q);
+                    const masked = maskStudentName(item.nama).toLowerCase();
+                    return masked.includes(q)
+                        || String(item.kelas || '').toLowerCase().includes(q)
+                        || itemSchool.toLowerCase().includes(q);
                 };
 
                 if (lbState.activeTab === 'compare') {
                     thead.innerHTML = `
                         <tr>
                             <th class="px-4 py-3.5 w-16">Rank</th>
-                            <th class="px-4 py-3.5">Nama Peserta</th>
-                            <th class="px-4 py-3.5">Kelas / Absen</th>
+                            <th class="px-4 py-3.5">Peserta (Disensor)</th>
+                            <th class="px-4 py-3.5">Sekolah &amp; Kelas</th>
                             <th class="px-4 py-3.5 text-center">Pre-Test</th>
                             <th class="px-4 py-3.5 text-center">Post-Test</th>
                             <th class="px-4 py-3.5 text-center">Selisih (Gain)</th>
@@ -5321,8 +5650,8 @@
                     thead.innerHTML = `
                         <tr>
                             <th class="px-4 py-3.5 w-16">Rank</th>
-                            <th class="px-4 py-3.5">Nama Peserta</th>
-                            <th class="px-4 py-3.5">Kelas / Absen</th>
+                            <th class="px-4 py-3.5">Peserta (Disensor)</th>
+                            <th class="px-4 py-3.5">Sekolah &amp; Kelas</th>
                             <th class="px-4 py-3.5 text-center">Benar</th>
                             <th class="px-4 py-3.5 text-center">Nilai</th>
                             <th class="px-4 py-3.5">Kategori Facione</th>
@@ -5379,11 +5708,14 @@
                         return `
                             <tr class="${isMe ? 'bg-ink-50 font-semibold' : 'hover:bg-ink-50/60'} transition">
                                 <td class="px-4 py-3">${rankBadge}</td>
-                                <td class="px-4 py-3 text-ink-900 font-semibold">
-                                    ${escapeHtml(r.nama)}
-                                    ${isMe ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-ink-900 text-white text-[10px] font-bold uppercase">Anda</span>' : ''}
+                                <td class="px-4 py-3 text-ink-900 font-semibold font-mono tracking-wide">
+                                    ${escapeHtml(maskStudentName(r.nama))}
+                                    ${isMe ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-ink-900 text-white text-[10px] font-sans font-bold uppercase tracking-normal">Anda</span>' : ''}
                                 </td>
-                                <td class="px-4 py-3 text-ink-500">${escapeHtml(r.kelas)} · No. ${escapeHtml(r.absen)}</td>
+                                <td class="px-4 py-3 text-ink-500">
+                                    <span class="font-semibold text-ink-800">Kelas ${escapeHtml(r.kelas)}</span>
+                                    <span class="block text-[11px] text-ink-400">${escapeHtml(r.sekolah || 'SMA Negeri Jumapolo')}</span>
+                                </td>
                                 <td class="px-4 py-3 text-center font-mono font-bold text-ink-900">${r.preScore !== null ? r.preScore : '-'}</td>
                                 <td class="px-4 py-3 text-center font-mono font-bold text-ink-900">${r.postScore !== null ? r.postScore : '-'}</td>
                                 <td class="px-4 py-3 text-center font-mono font-bold ${r.gain > 0 ? 'text-ink-900' : 'text-ink-500'}">${gainTxt}</td>
@@ -5427,11 +5759,14 @@
                     return `
                         <tr class="${isMe ? 'bg-ink-50' : 'hover:bg-ink-50/60'} transition">
                             <td class="px-4 py-3">${rankBadge}</td>
-                            <td class="px-4 py-3 text-ink-900 font-semibold">
-                                ${escapeHtml(r.nama)}
-                                ${isMe ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-ink-900 text-white text-[10px] font-bold uppercase">Anda</span>' : ''}
+                            <td class="px-4 py-3 text-ink-900 font-semibold font-mono tracking-wide whitespace-nowrap">
+                                ${escapeHtml(maskStudentName(r.nama))}
+                                ${isMe ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-ink-900 text-white text-[10px] font-sans font-bold uppercase tracking-normal">Anda</span>' : ''}
                             </td>
-                            <td class="px-4 py-3 text-ink-500 whitespace-nowrap">${escapeHtml(r.kelas)} · No. ${escapeHtml(r.absen)}</td>
+                            <td class="px-4 py-3 text-ink-500 whitespace-nowrap">
+                                <span class="font-semibold text-ink-800">Kelas ${escapeHtml(r.kelas)}</span>
+                                <span class="block text-[11px] text-ink-400">${escapeHtml(r.sekolah || 'SMA Negeri Jumapolo')}</span>
+                            </td>
                             <td class="px-4 py-3 text-center font-mono text-ink-600">${escapeHtml(r.correct_count)}/${escapeHtml(r.total_questions || 16)}</td>
                             <td class="px-4 py-3 text-center font-display font-bold text-base text-ink-900">${Number(r.score)}</td>
                             <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full ${Number(r.score) >= 70 ? 'bg-ink-900 text-white' : 'bg-ink-100 text-ink-700'} text-[11px] font-semibold">${escapeHtml(r.category)}</span></td>
@@ -5449,7 +5784,7 @@
                 if (!silent) renderLeaderboard();
 
                 try {
-                    const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=id,mode,nama,kelas,absen,score,correct_count,total_questions,category,duration_sec,duration_text,created_at&order=score.desc,duration_sec.asc,created_at.asc&limit=1000`;
+                    const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=id,mode,sekolah,nama,kelas,absen,score,correct_count,total_questions,category,duration_sec,duration_text,created_at&order=score.desc,duration_sec.asc,created_at.asc&limit=1000`;
                     const resp = await fetch(url, {
                         headers: {
                             apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -5467,7 +5802,7 @@
                     } else {
                         const data = await resp.json();
                         lbState.rows = Array.isArray(data) ? data : [];
-                        populateClassFilter();
+                        populateSchoolAndClassFilters();
                     }
                 } catch (err) {
                     lbState.errorMsg = 'Koneksi jaringan terganggu';
@@ -5488,7 +5823,9 @@
 
                 try {
                     const payload = {
+                        student_id: resultData.student.studentId || null,
                         mode: resultData.mode,
+                        sekolah: resultData.student.sekolah || 'SMA Negeri Jumapolo',
                         nama: resultData.student.nama,
                         kelas: resultData.student.kelas,
                         absen: resultData.student.absen,
@@ -5542,6 +5879,15 @@
                 });
             });
 
+            const lbSchoolFilter = document.getElementById('lb-school-filter');
+            if (lbSchoolFilter) {
+                lbSchoolFilter.addEventListener('change', () => {
+                    lbState.selectedSchool = lbSchoolFilter.value;
+                    populateSchoolAndClassFilters();
+                    renderLeaderboard();
+                });
+            }
+
             const lbClassFilter = document.getElementById('lb-class-filter');
             if (lbClassFilter) {
                 lbClassFilter.addEventListener('change', () => {
@@ -5577,17 +5923,17 @@
                     let headers = [];
                     let dataRows = [];
                     if (lbState.activeTab === 'compare') {
-                        headers = ['Rank', 'Nama', 'Kelas', 'No Absen', 'Nilai Pre-Test', 'Nilai Post-Test', 'Selisih (Gain)'];
+                        headers = ['Rank', 'Peserta (Disensor)', 'Sekolah', 'Kelas', 'Nilai Pre-Test', 'Nilai Post-Test', 'Selisih (Gain)'];
                         dataRows = buildCompareRows(lbState.rows).map((r, i) => [
-                            i + 1, r.nama, r.kelas, r.absen,
+                            i + 1, maskStudentName(r.nama), r.sekolah || 'SMA Negeri Jumapolo', r.kelas,
                             r.preScore ?? '', r.postScore ?? '', r.gain ?? ''
                         ]);
                     } else {
                         const list = sortRankRows(lbState.rows.filter((r) => r.mode === lbState.activeTab));
-                        headers = ['Rank', 'Jenis Tes', 'Nama', 'Kelas', 'No Absen', 'Benar', 'Total Soal', 'Nilai Akhir', 'Kategori Facione', 'Durasi', 'Waktu Submit'];
+                        headers = ['Rank', 'Jenis Tes', 'Peserta (Disensor)', 'Sekolah', 'Kelas', 'Benar', 'Total Soal', 'Nilai Akhir', 'Kategori Facione', 'Durasi', 'Waktu Submit'];
                         dataRows = list.map((r, i) => [
                             i + 1, r.mode === 'pretest' ? 'Pre-Test' : 'Post-Test',
-                            r.nama, r.kelas, r.absen, r.correct_count, r.total_questions || 16,
+                            maskStudentName(r.nama), r.sekolah || 'SMA Negeri Jumapolo', r.kelas, r.correct_count, r.total_questions || 16,
                             r.score, r.category, r.duration_text, formatIndoDateTime(r.created_at)
                         ]);
                     }
@@ -5618,8 +5964,46 @@
                 });
             }
 
-            // Initial leaderboard fetch on page load (home view)
+            // Load live master student roster from Supabase `public.students`
+            const fetchStudentsRosterFromSupabase = async () => {
+                try {
+                    const url = `${SUPABASE_URL}/rest/v1/students?select=id,sekolah,kelas,absen,nama&order=sekolah.asc,kelas.asc,absen.asc&limit=1000`;
+                    const resp = await fetch(url, {
+                        headers: {
+                            apikey: SUPABASE_PUBLISHABLE_KEY,
+                            Accept: 'application/json'
+                        }
+                    });
+                    if (!resp.ok) return;
+                    const rows = await resp.json();
+                    if (!Array.isArray(rows) || rows.length === 0) return;
+
+                    const dynamicRoster = {};
+                    rows.forEach((r) => {
+                        const sch = String(r.sekolah || '').trim();
+                        const kls = String(r.kelas || '').trim();
+                        if (!sch || !kls) return;
+                        if (!dynamicRoster[sch]) dynamicRoster[sch] = {};
+                        if (!dynamicRoster[sch][kls]) dynamicRoster[sch][kls] = [];
+                        dynamicRoster[sch][kls].push({
+                            id: r.id,
+                            absen: String(r.absen),
+                            nama: String(r.nama || '').trim()
+                        });
+                    });
+
+                    if (Object.keys(dynamicRoster).length > 0) {
+                        SCHOOL_ROSTER = dynamicRoster;
+                        populateSchoolSelectOptions();
+                    }
+                } catch (_) {
+                    // Tetap gunakan SCHOOL_ROSTER fallback lokal saat offline
+                }
+            };
+
+            // Initial leaderboard & student roster fetch on page load (home view)
             if (view === 'home') {
+                fetchStudentsRosterFromSupabase();
                 fetchLeaderboardData(true);
             }
         })();
