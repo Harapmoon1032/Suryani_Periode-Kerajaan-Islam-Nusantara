@@ -749,9 +749,9 @@
                         <!-- Kartu 0: Sampul Buku Digital -->
                         <div class="fan-card" data-pos="0" data-deck-card="0" role="button" tabindex="0" aria-label="Fokuskan kartu Sampul Buku Digital">
                             <img src="./cover-buku-digital.jpg" alt="Sampul Buku Digital Jelajah Kerajaan-Kerajaan Islam di Nusantara" class="w-full h-full object-cover">
-                            <a href="https://canva.link/4swfls07563dt3y" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-ink-900/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider whitespace-nowrap border border-white/25 hover:bg-white hover:text-ink-900 transition shadow-lg">
-                                Buka Bahan Ajar ↗
-                            </a>
+                            <button type="button" data-open-pdf-reader onclick="event.stopPropagation()" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-ink-900/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider whitespace-nowrap border border-white/25 hover:bg-white hover:text-ink-900 transition shadow-lg">
+                                Baca Bahan Ajar
+                            </button>
                         </div>
 
                         <!-- Kartu 1: Pertemuan 01 -->
@@ -1788,21 +1788,21 @@
         <section id="buku-digital" class="home-section py-12 sm:py-20 bg-ink-50 border-y border-ink-200/80 scroll-mt-24">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <!-- Interactive 3D Book Mockup (Clickable -> Opens Canva Bahan Ajar Digital) -->
+                    <!-- Interactive 3D Book Mockup (Clickable -> Opens Read-Only PDF Reader) -->
                     <div class="lg:col-span-5 flex flex-col items-center reveal">
                         <div class="book-scene">
-                            <a href="https://canva.link/4swfls07563dt3y" target="_blank" rel="noopener noreferrer" id="interactive-book" class="book-3d block" title="Klik untuk membuka Bahan Ajar Digital di Canva" aria-label="Buka Bahan Ajar Digital di Canva">
+                            <button type="button" data-open-pdf-reader id="interactive-book" class="book-3d block text-left" title="Klik untuk membaca Pratinjau Bahan Ajar Digital (Read-Only)" aria-label="Baca Pratinjau Bahan Ajar Digital">
                                 <div class="book-pages"></div>
                                 <div class="book-cover">
                                     <img src="./cover-buku-digital.jpg" alt="Sampul Buku Bahan Ajar Digital: Jelajah Kerajaan-Kerajaan Islam di Nusantara" class="w-full h-full object-cover block">
                                     <div class="book-glare"></div>
                                     <div class="absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none"></div>
                                 </div>
-                            </a>
+                            </button>
                         </div>
-                        <a href="https://canva.link/4swfls07563dt3y" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-500 hover:text-ink-900 transition">
-                            Klik Sampul Buku 3D untuk Membuka Bahan Ajar ↗
-                        </a>
+                        <button type="button" data-open-pdf-reader class="mt-6 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-500 hover:text-ink-900 transition">
+                            Klik Sampul Buku 3D untuk Membaca Bahan Ajar (Read-Only)
+                        </button>
                     </div>
 
                     <!-- Book Description + Action Hub -->
@@ -1824,10 +1824,10 @@
 
                         <!-- Action Pill Hub -->
                         <div class="flex flex-wrap gap-3 pt-1">
-                            <a href="https://canva.link/4swfls07563dt3y" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink-900 text-white text-xs sm:text-sm font-semibold hover:bg-ink-700 hover:-translate-y-0.5 transition-all shadow-sm">
+                            <button type="button" data-open-pdf-reader class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink-900 text-white text-xs sm:text-sm font-semibold hover:bg-ink-700 hover:-translate-y-0.5 transition-all shadow-sm">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                                Buka Bahan Ajar Digital ↗
-                            </a>
+                                Baca Bahan Ajar Digital
+                            </button>
 
                             <button type="button" data-open-modal="modal-pedoman" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-ink-900 text-ink-900 bg-white text-xs sm:text-sm font-semibold hover:bg-ink-900 hover:text-white transition-all">
                                 Pedoman Penggunaan
@@ -3418,7 +3418,7 @@
                 <div>
                     <h3 class="font-display text-xs font-bold uppercase tracking-[0.2em] text-white/80 mb-4">Perangkat Belajar</h3>
                     <ul class="space-y-2.5 text-sm text-white/60">
-                        <li><a href="https://canva.link/4swfls07563dt3y" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:underline underline-offset-4">Buka Bahan Ajar Digital (Canva) ↗</a></li>
+                        <li><button type="button" data-open-pdf-reader class="text-white font-semibold hover:underline underline-offset-4 text-left">Baca Bahan Ajar Digital (PDF)</button></li>
                         <li><button type="button" data-open-modal="modal-pedoman" class="hover:text-white transition text-left">Pedoman Penggunaan</button></li>
                         <li><button type="button" data-open-modal="modal-sumber" class="hover:text-white transition text-left">Sumber &amp; 8 Video YouTube</button></li>
                         <li><a href="index.html#portofolio" class="hover:text-white transition">LKPD &amp; Portofolio</a></li>
@@ -3635,21 +3635,58 @@
                     <span class="px-4 py-2 rounded-full bg-white text-ink-900 text-xs font-bold shrink-0">Unduh ↓</span>
                 </a>
 
-                <a href="https://mhnqgbvnrbcolzcngakd.supabase.co/storage/v1/object/public/bahan-ajar/Bahan-Ajar-Digital-Kerajaan-Islam-Nusantara.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-ink-900 text-ink-900 hover:bg-ink-50 transition">
+                <button type="button" data-open-pdf-reader class="w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-ink-200 hover:border-ink-900 transition">
                     <div>
-                        <p class="font-display font-bold text-sm">Baca Langsung PDF di Browser</p>
-                        <p class="text-[11px] text-ink-500">Pratinjau dokumen PDF tanpa perlu mengunduh terlebih dahulu</p>
+                        <p class="font-display font-bold text-sm text-ink-900">Baca Pratinjau Saja (Read-Only)</p>
+                        <p class="text-[11px] text-ink-500">Membaca bahan ajar langsung di layar tanpa mengunduh file</p>
                     </div>
-                    <span class="text-xs font-bold shrink-0">Buka ↗</span>
-                </a>
+                    <span class="text-xs font-semibold text-ink-600 shrink-0">Baca →</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
-                <a href="https://canva.link/4swfls07563dt3y" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-ink-200 hover:border-ink-900 transition">
-                    <div>
-                        <p class="font-display font-bold text-sm text-ink-900">Buka Versi Interaktif (Canva)</p>
-                        <p class="text-[11px] text-ink-500">Tampilan buku digital online di Canva</p>
+    <!-- ========================================== -->
+    <!-- MODAL 3A: READ-ONLY PDF PREVIEW READER     -->
+    <!-- ========================================== -->
+    <div id="modal-pdf-reader" class="modal-backdrop fixed inset-0 z-[74] bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pdf-reader-title">
+        <div class="modal-panel bg-white rounded-[1.75rem] sm:rounded-[2rem] max-w-5xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+            <!-- Reader Top Bar (Read-Only — Tanpa Tombol Download / Print) -->
+            <div class="px-4 sm:px-6 py-3.5 border-b border-ink-200 bg-ink-50 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-ink-900 text-white text-[10px] font-bold uppercase tracking-wider">Pratinjau · Read-Only</span>
+                        <span id="pdf-reader-status" class="text-[11px] text-ink-500 truncate">Menyiapkan bahan ajar...</span>
                     </div>
-                    <span class="text-xs font-semibold text-ink-500 shrink-0">Canva ↗</span>
-                </a>
+                    <h3 id="pdf-reader-title" class="font-display font-bold text-sm sm:text-base text-ink-900 truncate mt-0.5">Bahan Ajar Digital: Kerajaan-Kerajaan Islam di Nusantara</h3>
+                </div>
+
+                <!-- Page & Zoom Controls -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" id="pdf-prev-btn" aria-label="Halaman sebelumnya" class="h-8 px-3 rounded-full border border-ink-200 bg-white text-xs font-bold text-ink-900 hover:border-ink-900 disabled:opacity-40 disabled:pointer-events-none transition">←</button>
+                    <div class="flex items-center gap-1 text-xs font-mono text-ink-700 px-1.5">
+                        <input id="pdf-page-input" type="number" min="1" value="1" aria-label="Nomor halaman" class="w-12 px-1.5 py-1 text-center rounded-lg border border-ink-200 bg-white text-xs font-bold text-ink-900 focus:outline-none focus:border-ink-900">
+                        <span>/ <span id="pdf-page-total">46</span></span>
+                    </div>
+                    <button type="button" id="pdf-next-btn" aria-label="Halaman berikutnya" class="h-8 px-3 rounded-full border border-ink-200 bg-white text-xs font-bold text-ink-900 hover:border-ink-900 disabled:opacity-40 disabled:pointer-events-none transition">→</button>
+
+                    <span class="hidden sm:inline-block w-px h-5 bg-ink-200 mx-1"></span>
+                    <button type="button" id="pdf-zoom-out" aria-label="Perkecil" class="hidden sm:inline-flex h-8 w-8 rounded-full border border-ink-200 bg-white text-xs font-bold text-ink-900 hover:border-ink-900 items-center justify-center transition">−</button>
+                    <span id="pdf-zoom-label" class="hidden sm:inline-block text-[11px] font-mono text-ink-500 w-10 text-center">100%</span>
+                    <button type="button" id="pdf-zoom-in" aria-label="Perbesar" class="hidden sm:inline-flex h-8 w-8 rounded-full border border-ink-200 bg-white text-xs font-bold text-ink-900 hover:border-ink-900 items-center justify-center transition">+</button>
+
+                    <button type="button" data-close-modal aria-label="Tutup Pratinjau" class="ml-1 w-8 h-8 rounded-full border border-ink-200 bg-white flex items-center justify-center text-ink-700 hover:bg-ink-900 hover:text-white transition">✕</button>
+                </div>
+            </div>
+
+            <!-- Reader Viewport (Canvas Read-Only) -->
+            <div id="pdf-reader-viewport" class="flex-1 overflow-auto bg-ink-100 p-3 sm:p-6 flex flex-col items-center justify-start select-none" oncontextmenu="return false;">
+                <div id="pdf-reader-loader" class="my-auto text-center space-y-3 py-12">
+                    <div class="w-10 h-10 rounded-full border-2 border-ink-300 border-t-ink-900 animate-spin mx-auto"></div>
+                    <p class="text-xs sm:text-sm font-medium text-ink-600">Memuat halaman bahan ajar digital...</p>
+                </div>
+                <canvas id="pdf-reader-canvas" class="hidden max-w-full h-auto rounded-xl shadow-gallery bg-white"></canvas>
+                <p id="pdf-reader-error" class="hidden my-auto text-center text-xs sm:text-sm text-ink-600 max-w-md py-10"></p>
             </div>
         </div>
     </div>
@@ -6165,7 +6202,287 @@
                 fetchStudentsRosterFromSupabase();
                 fetchLeaderboardData(true);
             }
-        })();
-    </script>
-</body>
-</html>
+
+            /* 13. Read-Only PDF Preview Reader (PDF.js Lazy-Loaded — Tanpa Download/Print) */
+            const PDF_PREVIEW_URL = 'https://mhnqgbvnrbcolzcngakd.supabase.co/storage/v1/object/public/bahan-ajar/Bahan-Ajar-Digital-Kerajaan-Islam-Nusantara.pdf';
+            const pdfReaderState = {
+                libLoaded: false,
+                pdfDoc: null,
+                pageNum: 1,
+                zoomFactor: 1.0,
+                rendering: false,
+                pendingPage: null
+            };
+
+            const pdfCanvas = document.getElementById('pdf-reader-canvas');
+            const pdfLoader = document.getElementById('pdf-reader-loader');
+            const pdfError = document.getElementById('pdf-reader-error');
+            const pdfStatus = document.getElementById('pdf-reader-status');
+            const pdfPageInput = document.getElementById('pdf-page-input');
+            const pdfPageTotal = document.getElementById('pdf-page-total');
+            const pdfPrevBtn = document.getElementById('pdf-prev-btn');
+            const pdfNextBtn = document.getElementById('pdf-next-btn');
+            const pdfZoomIn = document.getElementById('pdf-zoom-in');
+            const pdfZoomOut = document.getElementById('pdf-zoom-out');
+            const pdfZoomLabel = document.getElementById('pdf-zoom-label');
+            const pdfViewport = document.getElementById('pdf-reader-viewport');
+
+            const loadPdfJsLib = () => new Promise((resolve, reject) => {
+                if (window.pdfjsLib) {
+                    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                    resolve(window.pdfjsLib);
+                    return;
+                }
+                const s = document.createElement('script');
+                s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+                s.onload = () => {
+                    if (window.pdfjsLib) {
+                        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                        resolve(window.pdfjsLib);
+                    } else {
+                        reject(new Error('PDF.js gagal diinisialisasi.'));
+                    }
+                };
+                s.onerror = () => reject(new Error('Gagal memuat pembaca PDF. Periksa koneksi internet Anda.'));
+                document.head.appendChild(s);
+            });
+
+            const updatePdfControls = () => {
+                const total = pdfReaderState.pdfDoc ? pdfReaderState.pdfDoc.numPages : 0;
+                if (pdfPageInput) {
+                    pdfPageInput.value = String(pdfReaderState.pageNum);
+                    if (total) pdfPageInput.max = String(total);
+                }
+                if (pdfPageTotal && total) pdfPageTotal.textContent = String(total);
+                if (pdfPrevBtn) pdfPrevBtn.disabled = pdfReaderState.pageNum <= 1;
+                if (pdfNextBtn) pdfNextBtn.disabled = !total || pdfReaderState.pageNum >= total;
+                if (pdfZoomLabel) pdfZoomLabel.textContent = Math.round(pdfReaderState.zoomFactor * 100) + '%';
+            };
+
+            const renderPdfPage = async (num) => {
+                if (!pdfReaderState.pdfDoc || !pdfCanvas) return;
+                pdfReaderState.rendering = true;
+                if (pdfStatus) pdfStatus.textContent = `Memuat halaman ${num} dari ${pdfReaderState.pdfDoc.numPages}...`;
+
+                try {
+                    const page = await pdfReaderState.pdfDoc.getPage(num);
+                    const baseViewport = page.getViewport({ scale: 1 });
+                    const availW = Math.max(280, ((pdfViewport ? pdfViewport.clientWidth : 800) - 48));
+                    const fitScale = Math.min(1.6, availW / baseViewport.width);
+                    const cssScale = fitScale * pdfReaderState.zoomFactor;
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                    const renderViewport = page.getViewport({ scale: cssScale * dpr });
+                    pdfCanvas.width = Math.floor(renderViewport.width);
+                    pdfCanvas.height = Math.floor(renderViewport.height);
+                    pdfCanvas.style.width = Math.floor(baseViewport.width * cssScale) + 'px';
+                    pdfCanvas.style.height = Math.floor(baseViewport.height * cssScale) + 'px';
+
+                    const ctx = pdfCanvas.getContext('2d');
+                    await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+
+                    if (pdfLoader) pdfLoader.classList.add('hidden');
+                    if (pdfError) pdfError.classList.add('hidden');
+                    pdfCanvas.classList.remove('hidden');
+                    if (pdfStatus) pdfStatus.textContent = `Halaman ${num} dari ${pdfReaderState.pdfDoc.numPages} · Mode Baca Saja`;
+                } catch (err) {
+                    if (pdfLoader) pdfLoader.classList.add('hidden');
+                    if (pdfError) {
+                        pdfError.textContent = 'Gagal merender halaman PDF. Coba muat ulang atau periksa koneksi internet.';
+                        pdfError.classList.remove('hidden');
+                    }
+                } finally {
+                    pdfReaderState.rendering = false;
+                    updatePdfControls();
+                    if (pdfReaderState.pendingPage !== null) {
+                        const next = pdfReaderState.pendingPage;
+                        pdfReaderState.pendingPage = null;
+                        renderPdfPage(next);
+                    }
+                }
+            };
+
+            const queuePdfPage = (num) => {
+                if (!pdfReaderState.pdfDoc) return;
+                const clamped = Math.max(1, Math.min(pdfReaderState.pdfDoc.numPages, num));
+                pdfReaderState.pageNum = clamped;
+                if (pdfViewport) pdfViewport.scrollTop = 0;
+                if (pdfReaderState.rendering) {
+                    pdfReaderState.pendingPage = clamped;
+                } else {
+                    renderPdfPage(clamped);
+                }
+            };
+
+            const openPdfReader = async () => {
+                closeAllModals();
+                openModal('modal-pdf-reader');
+                if (pdfReaderState.pdfDoc) {
+                    renderPdfPage(pdfReaderState.pageNum);
+                    return;
+                }
+                if (pdfLoader) pdfLoader.classList.remove('hidden');
+                if (pdfCanvas) pdfCanvas.classList.add('hidden');
+                if (pdfError) pdfError.classList.add('hidden');
+                if (pdfStatus) pdfStatus.textContent = 'Menghubungkan ke dokumen PDF...';
+
+                try {
+                    const pdfjsLib = await loadPdfJsLib();
+                    const loadingTask = pdfjsLib.getDocument({
+                        url: PDF_PREVIEW_URL,
+                        disableStream: false,
+                        disableAutoFetch: true
+                    });
+                    pdfReaderState.pdfDoc = await loadingTask.promise;
+                    pdfReaderState.pageNum = 1;
+                    updatePdfControls();
+                    renderPdfPage(1);
+                } catch (err) {
+                    if (pdfLoader) pdfLoader.classList.add('hidden');
+                    if (pdfStatus) pdfStatus.textContent = 'Gagal memuat pratinjau';
+                    if (pdfError) {
+                        pdfError.textContent = err.message || 'Gagal membuka pratinjau bahan ajar digital. Periksa koneksi internet Anda.';
+                        pdfError.classList.remove('hidden');
+                    }
+                }
+            };
+
+            document.querySelectorAll('[data-open-pdf-reader]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openPdfReader();
+                });
+            });
+
+            if (pdfPrevBtn) pdfPrevBtn.addEventListener('click', () => queuePdfPage(pdfReaderState.pageNum - 1));
+            if (pdfNextBtn) pdfNextBtn.addEventListener('click', () => queuePdfPage(pdfReaderState.pageNum + 1));
+            if (pdfPageInput) {
+                pdfPageInput.addEventListener('change', () => {
+                    const val = parseInt(pdfPageInput.value, 10);
+                    if (Number.isFinite(val)) queuePdfPage(val);
+                });
+            }
+            if (pdfZoomIn) {
+                pdfZoomIn.addEventListener('click', () => {
+                    pdfReaderState.zoomFactor = Math.min(2.0, Number((pdfReaderState.zoomFactor + 0.15).toFixed(2)));
+                    renderPdfPage(pdfReaderState.pageNum);
+                });
+            }
+            if (pdfZoomOut) {
+                pdfZoomOut.addEventListener('click', () => {
+                    pdfReaderState.zoomFactor = Math.max(0.6, Number((pdfReaderState.zoomFactor - 0.15).toFixed(2)));
+                    renderPdfPage(pdfReaderState.pageNum);
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                const readerOpen = document.getElementById('modal-pdf-reader')?.classList.contains('is-open');
+                if (!readerOpen) return;
+                if (e.key === 'ArrowRight') queuePdfPage(pdfReaderState.pageNum + 1);
+                if (e.key === 'ArrowLeft') queuePdfPage(pdfReaderState.pageNum - 1);
+            });
+
+            /* 13. Read-Only PDF Preview Reader (PDF.js Lazy-Loaded — Tanpa Download/Print) */
+            const PDF_PREVIEW_URL = 'https://mhnqgbvnrbcolzcngakd.supabase.co/storage/v1/object/public/bahan-ajar/Bahan-Ajar-Digital-Kerajaan-Islam-Nusantara.pdf';
+            const pdfReaderState = {
+                libLoaded: false,
+                pdfDoc: null,
+                pageNum: 1,
+                zoomFactor: 1.0,
+                rendering: false,
+                pendingPage: null
+            };
+
+            const pdfCanvas = document.getElementById('pdf-reader-canvas');
+            const pdfLoader = document.getElementById('pdf-reader-loader');
+            const pdfError = document.getElementById('pdf-reader-error');
+            const pdfStatus = document.getElementById('pdf-reader-status');
+            const pdfPageInput = document.getElementById('pdf-page-input');
+            const pdfPageTotal = document.getElementById('pdf-page-total');
+            const pdfPrevBtn = document.getElementById('pdf-prev-btn');
+            const pdfNextBtn = document.getElementById('pdf-next-btn');
+            const pdfZoomIn = document.getElementById('pdf-zoom-in');
+            const pdfZoomOut = document.getElementById('pdf-zoom-out');
+            const pdfZoomLabel = document.getElementById('pdf-zoom-label');
+            const pdfViewport = document.getElementById('pdf-reader-viewport');
+
+            const loadPdfJsLib = () => new Promise((resolve, reject) => {
+                if (window.pdfjsLib) {
+                    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                    resolve(window.pdfjsLib);
+                    return;
+                }
+                const s = document.createElement('script');
+                s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+                s.onload = () => {
+                    if (window.pdfjsLib) {
+                        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                        resolve(window.pdfjsLib);
+                    } else {
+                        reject(new Error('PDF.js gagal diinisialisasi.'));
+                    }
+                };
+                s.onerror = () => reject(new Error('Gagal memuat pembaca PDF. Periksa koneksi internet Anda.'));
+                document.head.appendChild(s);
+            });
+
+            const updatePdfControls = () => {
+                const total = pdfReaderState.pdfDoc ? pdfReaderState.pdfDoc.numPages : 0;
+                if (pdfPageInput) {
+                    pdfPageInput.value = String(pdfReaderState.pageNum);
+                    if (total) pdfPageInput.max = String(total);
+                }
+                if (pdfPageTotal && total) pdfPageTotal.textContent = String(total);
+                if (pdfPrevBtn) pdfPrevBtn.disabled = pdfReaderState.pageNum <= 1;
+                if (pdfNextBtn) pdfNextBtn.disabled = !total || pdfReaderState.pageNum >= total;
+                if (pdfZoomLabel) pdfZoomLabel.textContent = Math.round(pdfReaderState.zoomFactor * 100) + '%';
+            };
+
+            const renderPdfPage = async (num) => {
+                if (!pdfReaderState.pdfDoc || !pdfCanvas) return;
+                pdfReaderState.rendering = true;
+                if (pdfStatus) pdfStatus.textContent = `Memuat halaman ${num} dari ${pdfReaderState.pdfDoc.numPages}...`;
+
+                try {
+                    const page = await pdfReaderState.pdfDoc.getPage(num);
+                    const baseViewport = page.getViewport({ scale: 1 });
+                    const availW = Math.max(280, ((pdfViewport ? pdfViewport.clientWidth : 800) - 48));
+                    const fitScale = Math.min(1.6, availW / baseViewport.width);
+                    const cssScale = fitScale * pdfReaderState.zoomFactor;
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                    const renderViewport = page.getViewport({ scale: cssScale * dpr });
+                    pdfCanvas.width = Math.floor(renderViewport.width);
+                    pdfCanvas.height = Math.floor(renderViewport.height);
+                    pdfCanvas.style.width = Math.floor(baseViewport.width * cssScale) + 'px';
+                    pdfCanvas.style.height = Math.floor(baseViewport.height * cssScale) + 'px';
+
+                    const ctx = pdfCanvas.getContext('2d');
+                    await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+
+                    if (pdfLoader) pdfLoader.classList.add('hidden');
+                    if (pdfError) pdfError.classList.add('hidden');
+                    pdfCanvas.classList.remove('hidden');
+                    if (pdfStatus) pdfStatus.textContent = `Halaman ${num} dari ${pdfReaderState.pdfDoc.numPages} · Mode Baca Saja`;
+                } catch (err) {
+                    if (pdfLoader) pdfLoader.classList.add('hidden');
+                    if (pdfError) {
+                        pdfError.textContent = 'Gagal merender halaman PDF. Coba muat ulang atau periksa koneksi internet.';
+                        pdfError.classList.remove('hidden');
+                    }
+                } finally {
+                    pdfReaderState.rendering = false;
+                    updatePdfControls();
+                    if (pdfReaderState.pendingPage !== null) {
+                        const next = pdfReaderState.pendingPage;
+                        pdfReaderState.pendingPage = null;
+                        renderPdfPage(next);
+                    }
+                }
+            };
+
+            const queuePdfPage = (num) => {
+                if (!pdfReaderState.pdfDoc) return;
+                const clamped = Math.max(1, Math.min(pdfReaderState.pdfDoc.numPages, num));
+                pdfReaderState.pageNum = clamped;
+                if (pdfViewport) pdfViewport.scrollTop = 0;
+... [truncated for diff preview]
